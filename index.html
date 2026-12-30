@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="薪跳加速，实时查看工作收入，自定义排班和发薪日，记录休息时光，养一缸像素小鱼。">
+<title>薪跳加速 · 收入看板</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080e19;--card:#111b2b;--line:#223148;--dim:#99abc1;--text:#ecf3ff;--mint:#55f4be;--blue:#72b6ff;--gold:#ffcc65;--violet:#ae9bff;--red:#ff8299;--num:"Bahnschrift","DIN Alternate","Arial",sans-serif}
+html{font:16px/1.55 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at 60% 0,#0d1a2a 0,transparent 65%);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .18s,color .18s,transform .18s,border-color .18s}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default}button:hover{color:white}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:1.65rem}h2{font-size:1.12rem}h3{font-size:1rem}small,.small{font-size:.875rem;color:var(--dim)}p{color:var(--dim);font-size:.925rem;line-height:1.7}
+strong,b{font-weight:650}svg{display:block;flex:none}.ico{width:20px;height:20px}img{image-rendering:pixelated}.container{width:min(1160px,92%);margin:auto}
+header{border-bottom:1px solid #1d293b;background:#0b1220}.top,.tools,nav,.row,.between,.actions,.title,.data,.cardline{display:flex;align-items:center}.top,.between,.title,.cardline{justify-content:space-between}
+.top{height:78px;gap:18px}.brand{gap:11px;font-size:1.37rem;font-weight:800;letter-spacing:.6px;color:white}.brand svg{width:42px;color:var(--mint)}
+nav{height:100%;gap:clamp(21px,2.8vw,44px)}nav button{font-size:.965rem;color:#a3b3c9;height:100%;position:relative;font-weight:550;gap:8px}nav .ico{width:18px;height:18px}
+nav .active,nav .active:hover,.mint{color:var(--mint)}nav .active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--mint);border-radius:5px;box-shadow:0 0 15px #55f4be44}
+.tools{gap:12px}.tools .iconbtn{width:32px}.iconbtn{width:36px;height:36px;border-radius:10px;color:#afc0d6}.iconbtn:hover{background:#ffffff0c}.divider{width:1px;height:22px;background:#263449;margin:0 3px}
+.coinpill{border:1px solid #59482d;background:#2c261d;padding:6px 12px;border-radius:30px;font-size:1rem;font-weight:700;line-height:1.4;color:var(--gold);font-family:var(--num)}
+.coinpill:hover{background:#463822;color:#ffdc76}.coin{width:20px;height:20px}.gold{color:var(--gold)}.violet{color:var(--violet)}.blue{color:var(--blue)}.red{color:var(--red)}
+main{padding-top:30px}section,article,.panel,.card{min-width:0}
+.hero,.tank{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;border:1px solid #234359;background:#0f2541}
+.hero{min-height:348px;display:flex;align-items:center}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0d1c30 0%,#0d1d31fb 20%,#0c2035eb 31%,#0b253fab 40%,#0e2a422b 53%,transparent 64%);z-index:-1}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer;z-index:-2}
+.heroCopy{padding:34px 0 36px 40px;max-width:60%;pointer-events:none}.heroCopy button{pointer-events:auto}
+.row,.actions,.between{gap:12px}.wrap{flex-wrap:wrap}.meta{font-size:.89rem;color:#acbfd4;gap:15px;letter-spacing:.25px}
+.pill{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:.86rem;line-height:1.5;padding:4px 11px;background:#103c3b;border:1px solid #1d6158;border-radius:30px}
+.pill i{background:currentColor;width:7px;height:7px;border-radius:100%;box-shadow:0 0 9px #55efbc88}.pill.idle{background:#213753;border-color:#345074;color:#b6d5ff}
+.heroLabel{font-weight:550;font-size:1.08rem;color:#dbe6f7;margin-top:21px;gap:5px}
+.heroLabel .iconbtn{height:28px;width:32px}.heroLabel .ico{width:18px}.heroAmount,.number,.digit,.big,.chartval,.timer{font-family:var(--num);font-variant-numeric:tabular-nums;line-height:1.15}
+.heroAmount{font-size:clamp(3.6rem,6.4vw,5.55rem);font-weight:650;letter-spacing:-.035em;color:var(--mint);text-shadow:0 0 34px #40ffc728;margin:3px 0 0 -3px}
+.heroAmount small{color:inherit;font-size:.64em;letter-spacing:-1px;margin-right:7px;font-weight:550}.heroAmount.wide{font-size:clamp(2.2rem,4.2vw,4rem)}
+.rate{color:#bbcadf;font-size:.94rem;margin-top:6px;gap:16px}.rate .mint{gap:6px;color:#5df2c7}.rate .divider{height:14px;background:#395065}.rate .ico{width:17px;height:17px}
+.actions{margin-top:28px}.btn{border-radius:11px;padding:0 18px;height:44px;background:#1b2a40;border:1px solid #32435a;color:#e2eaf7;font-size:.94rem;font-weight:550;gap:9px}
+.btn:hover{background:#273a54;border-color:#46617e}.primary{border-color:var(--mint);background:var(--mint);color:#06271f;font-weight:bold}.primary:hover{color:#00251e;background:#7effd4;border-color:#7effd4}.danger{background:#522635;border-color:#733444;color:#ffb9c4}
+.hero .actions .btn{height:50px;font-size:1rem;padding:0 23px}.hero .actions .primary{min-width:174px;box-shadow:0 4px 24px #26edb620;font-size:1.05rem}
+.glass{color:#f2faff;background:#081c32aa;border:1px solid #bddfff49;backdrop-filter:blur(8px);border-radius:11px;padding:8px 14px;font-size:.9rem}
+.glass:hover{background:#092339d9}.glass .ico{width:17px;height:17px}.tanktools{position:absolute;bottom:19px;right:20px;display:flex;gap:9px}.tanktools .square{padding:9px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}.cards{margin:22px 0}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.card{position:relative;overflow:hidden;min-height:180px}.cardline{font-size:.96rem;color:#cbd7e8;gap:8px}.cardline .row{gap:9px;font-weight:550}.cardline .ico{width:19px;height:19px}
+.badge{height:32px;width:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 11%,transparent)}
+.number{font-size:2.12rem;font-weight:600;letter-spacing:-.4px;margin:14px 0 12px;position:relative;z-index:1}
+.number small{font:500 .98rem "Microsoft YaHei",sans-serif;margin-left:6px;color:#c3d0e3;letter-spacing:0}
+.number.tight{font-size:1.76rem}.track{height:6px;background:#26364b;border-radius:8px;overflow:hidden}.track i{display:block;background:linear-gradient(90deg,#1ace9e,var(--mint));height:100%;border-radius:8px;transition:width .35s}
+.times{display:flex;justify-content:space-between;font-family:var(--num);color:var(--dim);font-size:.86rem;margin-top:10px}.sub{font-size:.89rem;color:var(--dim);gap:7px}.sub b{color:#cfdbeb}
+.sub .ico{width:15px;height:15px}.tweak{font-size:.86rem;color:var(--dim)}.spark{position:absolute;right:20px;width:31%;height:58px;bottom:19px}
+.calendar{position:absolute;width:72px;height:77px;right:24px;top:51px;background:#262c38;border:1px solid #5d5140;border-radius:13px;overflow:hidden;text-align:center;box-shadow:0 4px 0 #2f3644}
+.calendar span{display:block;background:#ffcd7360;color:#ffdb94;font-size:.85rem;font-weight:600;padding:2px}.calendar b{font:700 2.02rem/1.5 var(--num);color:#ffdc9d}
+.lower{display:grid;grid-template-columns:1.22fr 1fr;gap:20px}.panelhead{margin-bottom:20px}.panelhead h2{display:flex;align-items:center;gap:9px}.panelhead .ico{color:var(--mint)}
+.data{gap:16px;justify-content:space-between}.data>div{flex:1;min-width:0}.data>div+div{border-left:1px solid var(--line);padding-left:22px}.data small{display:block;margin-bottom:7px}
+.digit{font-size:1.55rem;font-weight:600;overflow-wrap:anywhere}.quick{display:flex;gap:10px;margin-top:22px}.quick button{flex:1;height:42px;border-radius:10px;color:#c6d4e8;background:#192639;border:1px solid #29394f;font-size:.92rem}.quick button:hover,.choice:hover{color:var(--mint);border-color:#3a796f}.quick .ico{width:17px}
+.bars{display:flex;height:130px;gap:12px;align-items:stretch}.bar{flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:7px;font-size:.8rem;color:var(--dim);position:relative}
+.barFill{display:block;width:60%;max-width:44px;border-radius:6px 6px 2px 2px;background:linear-gradient(#487fab,#234062);min-height:3px}.bar.today .barFill{background:linear-gradient(#5af7c0,#197e73)}.bar.today{color:var(--mint)}
+.bar:hover .barFill{filter:brightness(1.3)}.bar .tip{display:none;position:absolute;top:-8px;z-index:2;background:#070f1d;border:1px solid #2b434f;padding:5px 8px;border-radius:7px;white-space:nowrap}.bar:hover .tip,.bar:focus .tip{display:block}
+footer.container{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 28px;color:#8699b1;font-size:.84rem}footer span{display:flex;align-items:center;gap:7px}footer .ico{width:16px}kbd{font:13px var(--num);padding:2px 6px;border:1px solid #314159;border-radius:5px}
+.title{margin:0 0 22px;gap:12px}.title p{margin-top:4px}.stack{display:grid;gap:20px}.tank{height:clamp(330px,42vw,496px)}.tank canvas{z-index:0}.fishpic{width:53px;height:38px;object-fit:contain;flex:none}.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.item,.choice,.tile{background:#162337;border:1px solid #2a3a51;border-radius:13px;padding:18px}.item{display:flex;gap:13px;align-items:center}.item>div{flex:1}.item .btn{padding:0 12px}.item h3,.log b{overflow-wrap:anywhere;max-width:100%}
+.compact{height:36px;font-size:.88rem;padding:0 13px;border-radius:9px}.compact .ico{width:16px}.tabbar{background:#0c1422;padding:5px;border:1px solid var(--line);border-radius:12px;display:flex;gap:4px}
+.tabbar button{font-size:.925rem;color:var(--dim);padding:7px 16px;border-radius:8px}.tabbar button.active{color:var(--mint);background:#173438}.center{text-align:center}.timer{font-size:clamp(2.8rem,6vw,4.8rem);font-weight:650;margin:16px auto 10px}
+.choicegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{font-size:.95rem;color:#d9e2f0;flex-direction:column;gap:10px;padding:16px 5px}.choice .ico{color:var(--mint);width:25px;height:25px}
+.log{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr .8fr .8fr;align-items:center;gap:8px}.log:last-child{border:0}.log span:last-child{text-align:right}.empty{color:var(--dim);text-align:center;padding:38px 0}.empty .fishpic{display:block;margin:0 auto 14px}
+.big{font-weight:bold;font-size:2rem;margin:9px 0;overflow-wrap:anywhere}.achieve .badge{width:54px;height:54px;border-radius:16px}.achieve .ico{width:28px;height:28px}.achieve h2{margin:14px 0 4px}.achieve .track{margin:20px 0 7px}.done{border-color:#27735f;background:linear-gradient(145deg,#12352f,#101e2c)}
+dialog{padding:0;background:#111c2c;color:var(--text);border:1px solid #33455e;border-radius:21px;width:min(94%,510px);max-height:90dvh;box-shadow:0 24px 96px #0009;overflow:auto}
+dialog::backdrop{background:#020814b8;backdrop-filter:blur(5px)}dialog[open]{animation:pop .15s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.dialogbody{padding:24px}.dialogbody h2{font-size:1.22rem}.dialogbody .between:first-child{margin-bottom:18px}
+dialog.settings{width:min(94%,680px)}dialog .actions{justify-content:flex-end;margin-top:22px}dialog .timer{font-size:3rem}
+body:has(dialog[open]){overflow:hidden}.formgrid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.all{grid-column:1/-1}
+label,.field{font-size:.925rem;color:#bfcee1;display:grid;gap:7px;min-width:0}input,select{appearance:none;min-width:0;background:#0a1423;border:1px solid #30435b;padding:10px 12px;border-radius:9px;color:var(--text);width:100%;height:46px}
+select{padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23a0afca' stroke-width='1.5'/%3E%3C/svg%3E");background-size:16px;background-repeat:no-repeat;background-position:right 12px center}
+.check{display:flex;align-items:center;gap:9px;cursor:pointer}.check input{appearance:auto;accent-color:#55f4be;width:18px;height:18px;flex:none}
+.days{display:flex;gap:6px}.days button{flex:1;background:#1a273a;border:1px solid #33465d;border-radius:10px;padding:10px 2px;font-size:.9rem}.days button.on{border-color:#2d937c;background:#153e39;color:var(--mint)}
+hr{border:none;border-top:1px solid var(--line);width:100%;margin:2px 0}.settings .tabbar{margin-bottom:21px}.settings .tabbar button{flex:1}.hint{padding:12px 14px;background:#0b1626;border-radius:10px;color:#a3b7cf;font-size:.875rem;line-height:1.7}
+.inputpair{display:flex;align-items:center;gap:9px}.inputpair input{flex:1}.inputpair .iconbtn{flex:none}
+#notice{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);width:max-content;max-width:90%;background:#1f3945;border:1px solid #366157;color:#eafff6;padding:11px 21px;border-radius:12px;font-size:.95rem;pointer-events:none;opacity:0;transition:.2s;z-index:20}
+#notice.show{opacity:1;transform:translate(-50%,0)}.error{color:var(--red);font-size:.9rem;margin-top:13px}
+#cover{position:fixed;inset:0;z-index:99;background:white;color:#202020;padding-bottom:20px;font-family:Arial,sans-serif}.docbar{background:#247450;color:white;padding:14px}.sheet{display:grid;grid-template-columns:38px repeat(12,1fr);font-size:14px}.sheet span{height:28px;padding:3px 6px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}.sheet span:nth-child(13n+1),.sheet span:nth-child(-n+13){background:#f3f3f3;text-align:center}#cover button{position:absolute;bottom:0;left:0;background:#eee;color:#28583f;padding:8px 28px}
+[hidden]{display:none!important}
+@media(max-width:1050px){
+ nav{gap:24px}nav .ico{display:none}.grid,.lower{gap:14px}.card,.panel{padding:19px}.calendar{width:55px;right:14px}.data>div+div{padding-left:13px}.shop{grid-template-columns:1fr 1fr}.heroCopy{padding-left:30px}
+}
+@media(max-width:850px){
+ .top{flex-wrap:wrap;height:auto;padding:14px 0 0;gap:10px}nav{order:3;width:100%;height:46px;justify-content:space-between;gap:0}nav .ico{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:last-child{grid-column:1/-1}.lower{grid-template-columns:1fr}.heroCopy{padding:26px 0 26px 24px}.hero .actions .btn{padding:0 16px}.hero{min-height:318px}.calendar{width:76px;right:25px}
+}
+@media(max-width:700px){
+ .container{width:92%}.top{padding:14px 0}.brand{font-size:1.16rem;gap:7px}.brand svg{width:33px}.tools{gap:6px}.coinpill{padding:5px 10px;font-size:.92rem;gap:6px}.tools .iconbtn{width:30px;height:30px}.coin{width:17px;height:17px}main{padding-top:16px}
+ nav{position:fixed;bottom:0;left:0;right:0;height:calc(65px + env(safe-area-inset-bottom));padding:0 1% env(safe-area-inset-bottom);z-index:10;background:#0d1625f7;border-top:1px solid var(--line);backdrop-filter:blur(10px)}nav button{flex:1;flex-direction:column;font-size:.79rem;gap:4px}nav .active:after{display:none}nav .ico{width:21px;height:21px}
+ footer.container{padding:16px 0 calc(86px + env(safe-area-inset-bottom));font-size:.8rem}footer button{display:none}
+ .hero{min-height:460px;align-items:flex-start;border-radius:18px}.hero canvas{top:auto;bottom:0;height:66%}.hero:after{background:linear-gradient(#0d1d31 29%,#0d1e32f7 38%,#0d2035bc 50%,transparent 68%)}.heroCopy{max-width:100%;width:100%;padding:22px 20px 0}.heroLabel{font-size:1rem;margin-top:17px}.heroAmount{font-size:clamp(3rem,14vw,4.15rem)}.heroAmount.wide{font-size:clamp(1.8rem,8.5vw,3.45rem)}
+ .meta{font-size:.83rem;gap:10px}.rate{font-size:.855rem;gap:10px}.actions{margin-top:20px}.hero .actions .btn{height:45px;min-width:auto;flex:1;font-size:.94rem;padding:0 9px}.hero .actions .primary{flex:1.25}.tanktools{right:12px;bottom:12px;gap:7px}.glass{font-size:.84rem;padding:6px 12px}.tanktools .square{padding:7px}
+ .cards{margin:14px 0}.grid,.lower,.stack{gap:12px}.card,.panel{padding:16px;border-radius:15px}.card{min-height:140px}.cardline{font-size:.88rem}.badge{width:26px;height:26px;border-radius:8px}.cardline .ico{width:16px;height:16px}.number,.number.tight{font-size:clamp(1.23rem,5.7vw,1.75rem);margin:13px 0}.number small{font-size:.87rem}.spark{display:none}.times,.sub{font-size:.78rem}.cards .card:nth-child(2) .sub{flex-wrap:wrap;gap:4px}.cardline .row{gap:7px}.calendar{top:28px;right:22px;width:64px}
+ .digit{font-size:1.18rem}.data{gap:8px}.data>div+div{padding-left:10px}.quick{gap:6px}.quick button{font-size:.84rem;gap:5px}.panelhead{margin-bottom:16px}.panelhead h2{font-size:1rem}.shop{grid-template-columns:1fr}.dialogbody{padding:18px}.tabbar button{padding:7px 10px;font-size:.88rem}.settings .tabbar button{padding:7px 2px}.formgrid{gap:14px 10px}.days button{font-size:.82rem}.title{flex-wrap:wrap;margin-bottom:16px}h1{font-size:1.4rem}.big{font-size:1.36rem}.log{grid-template-columns:1fr 1fr;font-size:.9rem}.log>*:nth-child(even){text-align:right}.choicegrid{gap:8px}.item{padding:13px}.bars{gap:6px}#notice{bottom:90px}.settings label{font-size:.88rem}.tank{height:380px}.achieve{grid-column:span 2}
+}
+@media(max-width:375px){
+ .tools{gap:2px}.meta{gap:6px;font-size:.78rem}.heroCopy{padding:20px 15px}.card{padding:12px}.digit{font-size:1rem}.quick .ico,.cardline .badge{display:none}.rate{font-size:.8rem}.formgrid label{grid-column:1/-1}.tabbar button{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#time{font:inherit;letter-spacing:inherit}
+@media(max-width:435px){.cards .cardline .badge{display:none}.cardline{white-space:nowrap}.cards .card{padding:15px 12px}.cards .cardline{gap:4px}.number{letter-spacing:-.5px}}
+@media(max-width:358px){.cardline{font-size:.8rem}#progress{font-size:.75rem}.cards .card:nth-child(2) .tweak{display:none}}
+@media(min-width:701px) and (max-width:980px){#payLeft{font-size:1.73rem}.calendar{width:47px;right:12px}}
+@media(max-width:700px){.heroCopy .rate{flex-wrap:wrap}.heroCopy .row.rate{row-gap:2px}}</style>
+</head>
+<body>
+<header><div class="container top"><button class="brand" data-go="home" aria-label="薪跳加速首页"><svg viewBox="0 0 42 30" fill="currentColor" aria-hidden="true"><path d="M16 4h12v3h6v4h4v3h4v5h-5v4h-6v3H17v-4h-5v-3H9v4H3v-5h3v-6H3V7h6v4h4V8h3z"/><path d="M19 4V1h8v4H15v3H5V5h6V4zM0 13h9v3H0zm9 11h9v3H9z" fill="#27c9aa"/><path d="M29 11h4v5h-4z" fill="#071b2a"/><path d="M21 16h5v3h-5v3h-4v-6z" fill="#0ea68e"/></svg>薪跳加速</button>
+<nav id="nav"></nav><div class="tools" id="tools"></div></div></header>
+<main id="main" class="container"></main>
+<footer class="container"><span id="storage"></span><button data-act="boss" title="按 B 切换">老板键 <kbd>B</kbd></button></footer>
+<dialog id="modal"></dialog>
+<div id="notice" role="status"></div>
+<section id="cover" hidden><div class="docbar">文件　　开始　　插入　　页面布局　　公式　　数据　　审阅　　视图</div><div class="sheet" id="sheet"></div><button data-act="boss">工作表 1</button></section>
+<script>'use strict';
+const HOUR=3600000,DAY=24*HOUR;
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const date=s=>new Date(s+'T00:00:00');
+const midnight=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const add=(d,n=1)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const month=(d,n=0)=>new Date(d.getFullYear(),d.getMonth()+n,1);
+const week=d=>add(d,-((d.getDay()+6)%7));
+const wday=d=>'周'+'日一二三四五六'[d.getDay()];
+const md=d=>(d.getMonth()+1)+'月'+d.getDate()+'日';
+const hhmm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const hms=d=>hhmm(d)+':'+pad(d.getSeconds());
+const clock=ms=>{let s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
+const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+const at=(d,m)=>+new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const overlap=(a,b,x,y)=>Math.max(0,Math.min(b,y)-Math.max(a,x));
+const diff=(a,b)=>Math.round((midnight(a)-midnight(b))/DAY);
+function defaults(){
+ return {configured:false,salary:12000,unit:'month',basis:'actual',divisor:21.75,bonus:0,allowance:0,otFactor:1.5,tax:'税前',customHours:160,
+  days:[1,2,3,4,5],rota:'week',anchor:key(week(new Date())),on:4,off:2,shifts:[['09:00','18:00']],lunch:true,paid:false,rest:['12:00','13:00'],exceptions:{},
+  payRule:'day',payDay:15,payNth:5,weekday:5,payAnchor:key(new Date()),payDates:[],adjust:'same',payTime:'10:00',cycle:'上月',
+  hidden:false,motion:true,sound:false,mask:'stars'}
+}
+function ranges(pair){let a=mins(pair[0]),b=mins(pair[1]);return [a,b>a?b:b+1440]}
+function spans(c){
+ const base=c.shifts.map(ranges).sort((a,b)=>a[0]-b[0]);
+ if(!c.lunch||c.paid)return base;
+ let result=base;
+ for(const shift of [-1440,0,1440]){
+  const [x,y]=ranges(c.rest).map(v=>v+shift);
+  result=result.flatMap(([a,b])=>x>=b||y<=a?[[a,b]]:[[a,Math.min(x,b)],[Math.max(y,a),b]].filter(([i,j])=>i<j));
+ }
+ return result;
+}
+function engine(c){
+ const shifts=spans(c),cache=new Map(),monthCache=new Map(),quota=shifts.reduce((s,[x,y])=>s+y-x,0)/60;
+ function scheduled(d){
+  if(c.rota==='cycle'){let len=c.on+c.off;return ((diff(d,date(c.anchor))%len)+len)%len<c.on}
+  if(c.rota==='swing'&&d.getDay()===6)return Math.floor(diff(week(d),week(date(c.anchor)))/7)%2===0;
+  return c.days.includes(d.getDay());
+ }
+ function work(d){
+  const e=c.exceptions[key(d)];
+  if(e?.type==='work'||e?.type==='leave')return true;
+  if(e?.type==='off'||e?.type==='holiday')return false;
+  return scheduled(d)
+ }
+ function rate(d){
+  const k=key(d).slice(0,7);
+  if(!monthCache.has(k)){
+   let n=0;for(let i=month(d);i<month(d,1);i=add(i))n+=Number(work(i));
+   let count=c.basis==='actual'?(n||1):c.basis==='fixed'?21.75:c.divisor;
+   const pay={month:c.salary/count/quota,year:c.salary/12/count/quota,day:c.salary/quota,hour:c.salary,custom:c.salary/c.customHours}[c.unit];
+   monthCache.set(k,pay+(c.bonus+c.allowance)/(n||1)/quota)
+  }
+  return monthCache.get(k)
+ }
+ function plan(d){
+  let k=key(d);if(cache.has(k))return cache.get(k);
+  let e=c.exceptions[k],r=rate(d),parts=[];
+  if(work(d)&&e?.type!=='leave'){
+   const timing=e?.type==='work'&&e.pair?[ranges(e.pair)]:shifts;
+   for(const [a,b] of timing)parts.push({start:at(d,a),end:at(d,b),rate:r,ot:false})
+  }
+  if(e?.type==='ot'){
+   let [a,b]=ranges(e.pair),ext=[[at(d,a),at(d,b)]];
+   for(let p of parts)ext=ext.flatMap(([x,y])=>[[x,Math.min(y,p.start)],[Math.max(x,p.end),y]].filter(([i,j])=>i<j));
+   for(const [start,end] of ext)parts.push({start,end,rate:r*c.otFactor,ot:true})
+  }
+  parts.sort((a,b)=>a.start-b.start);
+  cache.set(k,parts);return parts
+ }
+ function pieces(from,to){
+  let out=[],cursor=+from;
+  for(let d=add(new Date(+from),-1);d<to;d=add(d)){
+   for(let p of plan(d)){
+    let a=Math.max(cursor,p.start),b=Math.min(+to,p.end);
+    if(b>a){out.push([a,b,p.rate]);cursor=b}
+   }
+  }
+  return out
+ }
+ function total(from,to){return sumParts(pieces(from,to),+from,+to)}
+ function state(now){
+  let day=midnight(now),prev=plan(add(day,-1));
+  if(prev.length&&prev.at(-1).end>now)day=add(day,-1);
+  let p=plan(day),first=p[0]?.start,last=p.at(-1)?.end;
+  let active=p.find(i=>i.start<=now&&i.end>now),next=p.find(i=>i.start>now);
+  let status=active?(active.ot?'加班中':'工作中'):!p.length?'休息日':now<first?'未上班':now>=last?'已下班':'休息中';
+  let upcoming=next;
+  for(let i=1;!upcoming&&i<=370;i++)upcoming=plan(add(day,i))[0];
+  let started=first<=now&&last>now;
+  let today=sumParts(p.map(i=>[i.start,i.end,i.rate]),0,+now),full=p.reduce((s,x)=>s+x.end-x.start,0);
+  return {day,p,status,first,last,active,next,started,upcoming,today,full,rate:active?.rate??rate(day),deadline:started?last:upcoming?.start}
+ }
+ function business(d){
+  let t=c.exceptions[key(d)]?.type;
+  return t==='work'||(!['holiday','off'].includes(t)&&![0,6].includes(d.getDay()))
+ }
+ function adjustDate(d){
+  if(c.adjust!=='same')for(let n=0;!business(d)&&n<400;n++)d=add(d,c.adjust==='early'?-1:1);
+  return at(d,mins(c.payTime))
+ }
+ function payday(now){
+  let dates=[];
+  if(c.payRule==='dates')dates=c.payDates.map(date);
+  else if(['weekly','twice'].includes(c.payRule)){
+   for(let i=-40;i<85;i++){
+    let d=add(now,i);
+    if(c.payRule==='weekly'?d.getDay()===c.weekday:diff(d,date(c.payAnchor))%14===0)dates.push(d)
+   }
+  }else for(let i=-1;i<=4;i++){
+   let a=month(now,i),b=add(month(now,i+1),-1);
+   if(c.payRule==='nth'){
+    let x=0,d=a;
+    for(;d<=b;d=add(d))if(business(d)&&++x===c.payNth)break;
+    if(d>b){d=b;while(d>a&&!business(d))d=add(d,-1)}
+    dates.push(d)
+   }else dates.push(c.payRule==='end'?b:(add(a,Math.min(c.payDay,b.getDate())-1)))
+  }
+  return dates.map(d=>({when:adjustDate(d),nominal:d,period:month(d,c.cycle==='上月'?-1:0)})).filter(x=>x.when>=now).sort((a,b)=>a.when-b.when)[0]
+ }
+ return {state,work,plan,rate,pieces,total,payday}
+}
+function sumParts(parts,from=-Infinity,to=Infinity){
+ let ms=0,cash=0;
+ for(let [a,b,r] of parts){let t=overlap(a,b,from,to);ms+=t;cash+=t/HOUR*r}
+ return {ms,cash}
+}
+function report(list,from=-Infinity,to=Infinity){
+ let ms=0,cash=0,paid=0,longest=0,count=0,cats=new Map();
+ for(let s of list){
+  let t=overlap(s.start,s.end,from,to);if(t<=0)continue;
+  let earned=sumParts(s.parts,from,to);
+  ms+=t;paid+=earned.ms;cash+=earned.cash;longest=Math.max(t,longest);count++;
+  let cat=cats.get(s.name)||{ms:0,n:0};cat.ms+=t;cat.n++;cats.set(s.name,cat)
+ }
+ let fav=[...cats].sort((a,b)=>b[1].ms-a[1].ms)[0]?.[0];
+ return {ms,cash,paid,count,longest,fav,cats,coins:Math.floor(ms/60000)}
+}
+;
+// Original low-resolution sprites and procedurally drawn reef.
+const fishKinds=[
+ ['橘子小丑鱼',15,'#ff8637','#ffb543','#d94b2b'],
+ ['柠檬天使鱼',24,'#ffce32','#fff178','#ef8625'],
+ ['蓝莓刺尾鱼',32,'#4299ff','#59edff','#3255bd'],
+ ['蜜桃蝶鱼',45,'#ff7992','#ffbfad','#d24777'],
+ ['薄荷河豚',60,'#47e8bf','#b1ffcb','#0d9997'],
+ ['星光神仙鱼',96,'#bf84ff','#ffe78f','#7c4ede']
+];
+const designs=[
+[
+'          #####          ',
+'        ##yyoo#  ##      ',
+'       #oooooo###wo#     ',
+'     ###ww##oooo#w##     ',
+'    #yyo#www#ooo#w#    ##',
+'   #yoooo#ww#oo#ww#  ##y#',
+'  #yo##oo#ww#oo#ww###oyo#',
+' #oo#*x#o#ww#oo#ww#o#ooo#',
+' #oo#xx#o#ww#oo#ww#o#ooo#',
+'#oooo##oo#ww#oo#ww###odo#',
+' #oooodoo#ww#oo#ww#  ##d#',
+' #wwwooo#ww#dddo#w#    ##',
+'  #wwwww#ww#odo##w#      ',
+'   ##www#ww####d###      ',
+'     ########  ##        '],
+[
+'          ##         ',
+'        ##y#         ',
+'       #yy#          ',
+'      #yyo####       ',
+'     #yy#ooyyo#      ',
+'    #yy#yooy#yo#   ##',
+'   #yy#yyoo#yoo# ##y#',
+'  #yy##ywoo#yoo##oyo#',
+' #yw#*x#wwo#ooo#ooo# ',
+' #yw#xx#wwo#ooo##odo#',
+'#ooyw##wwoo#ooo# ##d#',
+' #wwwwwwwoo#oo#    ##',
+'  ##wwwwwoo#d#       ',
+'    ###wwod##        ',
+'       #yd#          ',
+'        #d#          ',
+'         ##          '],
+[
+'        ######          ',
+'      ##yyyyoo##        ',
+'    ##yoooooooood#    ##',
+'   #yoo#######ooo#  ##y#',
+'  #yoo#xxoooox##oo##yww#',
+' #oo##ooooodoxxx#o#yww# ',
+' #o#*x#ooooodxxxo#oow#  ',
+'#oo#xx#odyy#xxxx#o#yww# ',
+' #oo##ooodyy#ddoo# ##yw#',
+'  #oooooood#dddo#    ###',
+'   ##wwwwwoood##        ',
+'     ####oood#          ',
+'         ####           '],
+[
+'        ####        ',
+'       #oyoy#       ',
+'    ####oyoo#    ###',
+'   #yyyw#ooo#  ##oy#',
+'  #yoooow#ooo##ooyo#',
+' #oo##oow#ooo#ooood#',
+'#oo#*x#ow#ood#oood# ',
+' #o#xx#ow#odd##odd# ',
+' #ooooww#ood#  #dd# ',
+'  ##www#odd#    ### ',
+'    ###ood#         ',
+'       ###          '],
+[
+'       #  #        ',
+'    ###y##y##      ',
+'  ##yyyoyoyyo#     ',
+'  #yoyoyoyoyo#   ##',
+' #yyooooyoyooo###y#',
+' #o##oooodooo#oooy#',
+'#o#*x#oooooy#o##oo#',
+' #o##wwwwodd##  ###',
+' #wwwwwwwwww#      ',
+'  #wwwwwwww#       ',
+'   ########        ']
+];
+const spriteCache=new Map();
+function sprite(type){
+ if(spriteCache.has(type))return spriteCache.get(type);
+ let rows=designs[type%designs.length],s=document.createElement('canvas'),colors=fishKinds[type];
+ s.width=Math.max(...rows.map(x=>x.length));s.height=rows.length;
+ let ctx=s.getContext('2d'),p={'#':'#111f3a',x:'#061129','*':'#ffffff',o:colors[2],y:colors[3],d:colors[4],w:'#fff8dc'};
+ rows.forEach((row,i)=>{[...row].forEach((k,j)=>{if(p[k]){ctx.fillStyle=p[k];ctx.fillRect(j,i,1,1)}})});
+ spriteCache.set(type,s);return s
+}
+function fishImg(type=0){return '<img class="fishpic" alt="" src="'+sprite(type).toDataURL()+'">'}
+function reef(w,h,decor){
+ let layer=document.createElement('canvas');layer.width=w;layer.height=h;
+ let g=layer.getContext('2d'),seed=765432;
+ const rng=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+ const rnd=n=>Math.floor(rng()*n);
+ function box(x,y,W,H,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(W),Math.ceil(H))}
+ function line(x,y,a,b,c,size=1){
+  let n=Math.ceil(Math.max(Math.abs(a-x),Math.abs(b-y)));
+  for(let i=0;i<=n;i++)box(x+(a-x)*i/n,y+(b-y)*i/n,size,size,c)
+ }
+ const pix=(x,y,rx,ry,c)=>{for(let i=-ry;i<=ry;i++){let j=Math.round(rx*Math.sqrt(1-(i/ry)**2));box(x-j,y+i,2*j+1,1,c)}};
+ let sky=g.createLinearGradient(0,0,0,h);['#20aec8','#0779a1','#09517f','#073959','#062a4a'].forEach((c,i)=>sky.addColorStop(i/4,c));box(0,0,w,h,sky);
+ let halo=g.createRadialGradient(.68*w,0,0,.68*w,0,Math.max(180,w*.44));halo.addColorStop(0,'#52f9ec80');halo.addColorStop(.55,'#086fa734');halo.addColorStop(1,'#031638aa');box(0,0,w,h,halo);
+ for(let i=0;i<23;i++){
+  let x=rnd(w+150),size=rnd(36)+4,slope=.28+rng()*.31;
+  for(let y=0;y<h*.90;y+=2)box(x-y*slope,y,size*(1+y/h),2,'rgba(124,255,247,'+((1-y/h)*(.02+(i%5)*.018))+')')
+ }
+ for(let i=0;i<w*.88;i++){
+  let x=rnd(w),y=Math.floor(rng()**3*22);
+  box(x,y,rnd(28)+3,rnd(2)+1,['#83fff644','#e4ffff38','#ffffff18','#1179af33'][rnd(4)])
+ }
+ function kelp(x,y,l,p,wide=2){
+  let drift=rng()*6;
+  for(let j=0;j<l;j++){
+    let a=x+Math.sin(j*.17+drift)*2+j*.06;
+    box(a,y-j,wide,2,p[1]);box(a,y-j,1,1,p[2]);
+    if(j%5===0){
+     let dir=j%10?1:-1,b=a+(3+rnd(5))*dir,u=y-j-3-rnd(6);
+     line(a,y-j,b,u,p[0],3);line(a+1,y-j,b+1,u,p[1],2);line(b,u,b-dir*2,u+3,p[2])
+    }
+  }
+ }
+ function fan(x,y,len,p,depth){
+  let branch=(a,b,angle,l,n)=>{
+   let u=a+Math.sin(angle)*l,v=b-Math.cos(angle)*l;
+   line(a,b,u,v,p[0],n+1);line(a,b,u,v,p[1],Math.max(1,n));line(a,b,u,v,p[2]);
+   if(n>0){
+    branch(u,v,angle*.52-.28-rng()*.63,l*(.68+rng()*.25),n-1);
+    branch(u,v,angle*.59+.22+rng()*.75,l*(.6+rng()*.4),n-1)
+   }else box(u,v-1,2,2,p[3])
+  };branch(x,y,0,len,depth)
+ }
+ function rock(x,y,r,l,p){
+  let drift=0;
+  for(let j=0;j<l;j+=2){
+   if(j%6===0)drift+=rnd(5)-2;
+   let a=Math.floor(r*(.45+.52*Math.sqrt(j/l)))+rnd(2);
+   box(x-a+drift,y-l+j,a*2,2,p[0]);box(x-a+drift,y-l+j,a*.65+rnd(4),2,p[1]);
+   if(j<4)box(x-a+drift,y-l+j,a*1.88,2,p[2]);
+   if(j>=4&&rnd(3)===0)box(x-a+drift+rnd(a),y-l+j,rnd(6)+1,2,p[2])
+  }
+ }
+ let deep=['#073358','#0b4768','#0a5c7b'],mid=['#0a2d50','#094662','#126083'],stone=['#061833','#103554','#246984'];
+ for(let j=0;j<2;j++)for(let i=0;i<w;i+=8+rnd(20)){
+  let p=j?mid:deep,base=h-20+10*j,l=5+rnd(26)+Math.floor((Math.cos(i*.035+j*3)+1)*14);
+  if(i>w*.86||i<w*.36)l+=14;
+  if(rnd(3)===0)fan(i,base-l+6,6,p.concat(p[2]),3);
+  if(rnd(3)>0)kelp(i,base-l+6,rnd(30)+10,p);
+  rock(i,base+6,rnd(23)+10,l,p)
+ }
+ // A sunken arch at the back of the reef
+ const ax=Math.floor(.76*w);
+ for(let i=-27;i<=27;i+=3){
+  let a=Math.sqrt(1-(i/28)**2);
+  rock(ax+i,h-24-Math.floor(33*a),4,9+rnd(4),mid)
+ }
+ for(let i of [-26,26])rock(ax+i,h-19,8,27,mid);
+ for(let y=h-27;y<h;y++)for(let x=0;x<w;x+=4){
+  let r=Math.sin(x/24)*3+Math.sin(x/53)*2;
+  if(y>h-23+r)box(x,y,4,1,y>h-8+r?'#0c3b5c':y>h-15+r?'#155677':'#1d7190');
+ }
+ for(let i=0;i<w*.7;i++)box(rnd(w),h-20+rnd(22),rnd(7)+1,1,['#47acb6','#22859a','#062f55','#0b4667'][rnd(4)]);
+ let green=['#045564','#08a698','#55efba'],aqua=['#0a4662','#068699','#28d1cc'],pink=['#942b64','#fa577c','#ff8e87','#ffb193'],purple=['#472875','#9761db','#df8fee','#ffd0ea'],gold=['#b34445','#ff794b','#ffbf54','#ffe487'];
+ for(let [x,l] of [[.99,76],[.96,64],[.42,52],[.49,32],[.89,32],[.58,27],[.32,74]])for(let n=0;n<4;n++)kelp(w*x+rnd(19)-9,h-14,l-rnd(21),n%2?green:aqua);
+ for(let [x,r,l] of [[.98,30,48],[.935,21,22],[.40,25,29],[.51,16,15],[.34,32,44],[.61,19,11],[.82,12,11]])rock(w*x,h-6,r,l,stone);
+ fan(w*.93,h-31,10,pink,4);fan(w*.46,h-17,9,pink,4);fan(w*.55,h-14,6,purple,3);fan(w*.99,h-18,8,purple,4);fan(w*.63,h-14,5,gold,3);
+ function tubes(x,y,c){
+  for(let j=0;j<6;j++){
+   let a=Math.floor(x+rnd(22)),l=5+rnd(13);
+   box(a,y-l,5,l,c[0]);box(a+1,y-l,3,l,c[1]);box(a+1,y-l,1,l,c[2]);box(a-1,y-l-2,7,3,c[2]);box(a+1,y-l-1,3,1,c[0])
+  }
+ }
+ tubes(w*.86,h-11,purple);tubes(w*.39,h-8,gold);tubes(w*.95,h-11,gold);
+ if(decor.includes('kelp'))for(let j=0;j<6;j++)kelp(w*.69+rnd(15),h-11,20+rnd(27),green);
+ if(decor.includes('fan'))fan(w*.83,h-11,9,pink,4);
+ if(decor.includes('boat')){
+  let x=Math.floor(w*.58),y=h-20;
+  box(x-1,y-35,3,40,'#411f33');for(let j=0;j<17;j++)box(x+2,y-34+j,j,1,'#ebae77');
+  for(let j=0;j<13;j++){box(x-22+j/2,y+j,46-j,1,'#53273a');if(j%4===0)box(x-22+j/2,y+j,46-j,1,'#ba6944')}
+  for(let i=-1;i<=1;i++)pix(x+i*10,y+6,2,2,'#f7bd53')
+ }
+ if(decor.includes('chest')){
+  let x=Math.floor(w*.785),y=h-21;
+  box(x-14,y-13,27,23,'#061a36');box(x-12,y-15,23,4,'#081831');box(x-12,y-12,23,10,'#85452f');box(x-10,y-10,19,7,'#421f35');
+  for(let i=0;i<32;i++){let u=x-11+rnd(22),v=y-rnd(5);box(u-1,v,4,3,'#ff961f');box(u,v,2,2,'#ffe766')}
+  box(x-13,y+1,26,8,'#aa4e28');box(x-13,y+4,26,2,'#68322d');box(x-13,y,26,2,'#ffbd4b');
+  for(let j of [-11,8]){box(x+j,y+1,3,8,'#f69532');box(x+j,y+1,1,8,'#ffe47a')}
+  box(x-3,y,6,5,'#ffc337');box(x-1,y+1,2,3,'#5f3328');
+  for(let n=0;n<12;n++)box(x+rnd(38)-19,y+10+rnd(3),3,1,'#ffcf43')
+ }
+ for(let i=0;i<w;i+=2+rnd(9)){
+  let l=Math.floor(Math.pow(Math.abs(Math.cos(i*.019)),2)*8)+rnd(5);
+  if(i>w*.66&&i<w*.85)l=rnd(4);
+  rock(i,h+3,rnd(8)+3,l+3,stone);
+  if(l>5&&rnd(3)===0)kelp(i,h+2,l+5,rnd(2)?green:aqua)
+ }
+ return layer
+}
+let aquariumFrame=0;
+function mountSea(hero=false){
+ cancelAnimationFrame(aquariumFrame);
+ let canvas=document.getElementById('ocean');if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ let layer,w,h,last=0,t=0,feed=[],stars=[],spots=[];
+ let stock=data.fish.map((f,i)=>({...f,x:[.685,.86,.56,.812,.7][i]??.15+Math.random()*.7,y:[.47,.305,.29,.60,.19][i]??.2+Math.random()*.49,scale:[2.1,1.65,1.35,1.3,1.15][i]??1.25,dir:i%3===2?1:-1,v:5+(i*3.1)%6}));
+ function resize(){
+  let r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
+  h=hero&&r.width<700?226:180;w=Math.max(120,Math.floor(h*r.width/r.height));
+  canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=false;layer=reef(w,h,data.decor);
+  stars=Array.from({length:Math.round(w*.42)},()=>[Math.random()*w,Math.random()*h,Math.random()*5+1]);
+  spots=Array.from({length:Math.round(w*.055)},(_,i)=>[(i%3===0?.9:i%3===1?.61:.78)*w+Math.random()*32-16,Math.random()*h,Math.random()*8+6,1+i%3]);
+  stock.forEach((p,i)=>{if(!hero||w<310)p.x=[.38,.78,.2,.72,.48][i]??p.x})
+ }
+ resize();let observer=new ResizeObserver(()=>{if(canvas.isConnected)resize();else observer.disconnect()});observer.observe(canvas);
+ function rect(x,y,b,d,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),b,d)}
+ const feedHere=(x,y)=>{
+  for(let k=0;k<8;k++)feed.push({x:x+Math.random()*32-16,y:y-Math.random()*12,s:9+Math.random()*14,born:t});
+ };
+ canvas.onclick=e=>{
+  let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*w/r.width,y=(e.clientY-r.top)*h/r.height;
+  let f=stock.find(p=>Math.abs(p.x*w-x)<12*p.r&&Math.abs(p.ey-y)<9*p.r);
+  if(f)renameFish(f.id);else feedHere(x,y)
+ };
+ let button=document.getElementById('feed');
+ if(button)button.onclick=()=>{feedHere(w*(w<310?.56:.72),h*.16);toast('投喂成功，开饭啦！');beep()};
+ function frame(stamp){
+  if(!canvas.isConnected){observer.disconnect();return}
+  aquariumFrame=requestAnimationFrame(frame);
+  let moving=data.config.motion||feed.length>0;
+  if(!layer||stamp-last<(moving?32:700))return;
+  let dt=moving?Math.min(.08,(stamp-last)/1000):0;last=stamp;t+=dt;
+  ctx.drawImage(layer,0,0);
+  for(let [x,y,v] of stars)rect(x+Math.sin(t*v*.2+y)*2,h-(y+t*v*.45)%h,1,1,'rgba(181,247,255,'+(.4+.24*Math.cos(t+x))+')');
+  for(let [x,y,v,size] of spots){
+   let b=h-14-((t*v+y)%h),a=x+Math.sin(t*1.3+y)*3;
+   let c='#88edff88';rect(a-size+1,b-size,size*2-1,1,c);rect(a-size+1,b+size,size*2-1,1,c);rect(a-size,b-size+1,1,size*2-1,c);rect(a+size,b-size+1,1,size*2-1,c);rect(a-size+1,b-size+1,1,1,'#e4ffff')
+  }
+  for(let i=0;i<9;i++){
+   let x=(w*1.8+i*9-t*5)%(w+50)-15,y=h*.46+Math.cos(i*7)*6+Math.sin(t+i)*2;
+   rect(x,y,5,2,'#073d60aa');rect(x+5,y-1,1,4,'#073d60aa')
+  }
+  if(data.decor.includes('chest'))for(let j=0;j<3;j++){
+   let x=w*.785-9+j*9,y=h-28-((t*9+j*6)%18);
+   if(Math.sin(t*3+j*2)>-.35){rect(x-2,y,5,1,'#ffee76');rect(x,y-2,1,5,'#fff9c1')}
+  }
+  feed=feed.filter(f=>f.y<h-13&&t-f.born<10);
+  for(let f of feed){f.y+=f.s*dt;rect(f.x,f.y,3,3,'#bc5b2b');rect(f.x,f.y,2,2,'#ffcf61')}
+  stock.forEach((p,i)=>{
+   let img=sprite(p.type),s=p.scale*(w<310?.7:1);
+   let lo=hero&&w>310?.47:Math.min(.22,14*s/w),hi=1-14*s/w;
+   if(!feed.length){
+    if(p.x<lo)p.dir=1;if(p.x>hi)p.dir=-1;
+    p.x+=dt*p.dir*p.v*(1+.5*Math.sin(t*1.4+i))/w;
+    let target=([.47,.305,.29,.60,.19][i]??(.23+.5*((i*17)%8)/8))+(w<310&&hero?.22:0);
+    p.y+=(target-p.y)*dt*.8
+   }else{
+    let f=feed[i%feed.length],dx=f.x-p.x*w,dy=f.y-p.y*h;
+    if(Math.abs(dx)>8)p.dir=dx<0?-1:1;
+    p.x+=clamp(dx,-72,72)*dt*1.45/w;p.y+=clamp(dy,-48,48)*dt*1.65/h;
+    if(Math.abs(dx)<13*s&&Math.abs(dy)<7*s)f.y=h
+   }
+   let y=p.y*h+Math.sin(t*1.25+i*2)*3+Math.sin(t*.51+i)*4;
+   p.r=s;p.ey=y;
+   let width=Math.round(img.width*s),height=Math.round(img.height*s),a=-Math.round(width/2),b=-Math.round(height/2);
+   ctx.save();ctx.translate(Math.round(p.x*w),Math.round(y));ctx.scale(-p.dir,1);
+   let split=Math.floor(img.width*.76),trunk=Math.round(width*split/img.width);
+   ctx.drawImage(img,0,0,split,img.height,a,b,trunk,height);
+   ctx.drawImage(img,split,0,img.width-split,img.height,a+trunk,b+Math.round(Math.sin(6*t+i)),width-trunk+Math.round(Math.sin(7*t+i)*s),height);
+   ctx.restore()
+  })
+ }
+ aquariumFrame=requestAnimationFrame(frame)
+}
+;
+const paths={
+ home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ fish:'M21 12Q14 1 6 10L2 6v12l4-4q8 9 15-2z M15 7q-4 5 0 10 M17 11v.2',
+ tank:'M4 3h16M6 3C-1 11 2 21 12 21S25 11 18 3M3 10q2-2 5 0t5 0t7 0 M14 15q-2.5-3-5 0 2.5 3 5 0l2-1v2z',
+ chart:'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+ trophy:'M7 3h10v6c0 9-10 9-10 0z M7 5H2q0 7 6 7M17 5h5q0 7-6 7M12 16v4M7 21h10',
+ settings:'M10 2h4l.7 2.6 2.3 1.3 2.6-.6 2 3.4-1.9 2v2.6l1.9 2-2 3.4-2.6-.6-2.3 1.3L14 22h-4l-.7-2.6L7 18.1l-2.6.6-2-3.4 1.9-2v-2.6l-1.9-2 2-3.4 2.6.6 2.3-1.3z M15.5 12a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0',
+ expand:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
+ eye:'M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+ hide:'M3 3l18 18M9 5Q16 3 22 12l-3 4M6 6l-4 6q6 10 14 6M10 10q-2 4 4 4',
+ clock:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 7v5l3 2',
+ wallet:'M19 8V4L4 6Q2 6 2 8v10q0 2 2 2h16V8H3 M21 12h-5v4h5z',
+ date:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4m-8 7h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+ trend:'M2 17l6-6 4 4L22 5m-7 0h7v7',
+ tune:'M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zm4 10h4v6h-4z',
+ feed:'M4 8l9-6 6 9-9 6zM6 11l9-6 M16 14l1 1m4-1v.1m-2 4v.1m-5 2v.1',
+ phone:'M6 2h12v20H6z M10 5h4m-3 14h2',
+ cup:'M3 9h14v6q0 5-5 5H8q-5 0-5-5zM17 10h2q5 3 0 6h-2M6 3v2m4-2v2m4-2v2',
+ water:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2z M9 15q0 2 2 3',
+ wc:'M4 3h6v9H4zM4 12h17q0 6-7 7l1 2H7l1-4q-4-1-4-5z M6 6h1',
+ chat:'M4 4h16q2 0 2 2v10q0 2-2 2H9l-5 4v-4q-2 0-2-2V6q0-2 2-2z M7 11h.2m4.8 0h.2m4.8 0h.2',
+ web:'M2 4h20v16H2zM2 9h20M5 6.5h.2m3 0h.2',
+ work:'M2 7h20v14H2zM8 7V3h8v4M2 12q10 4 20 0M12 12v4',
+ stretch:'M14 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M4 7q8 7 16 0M12 11v4m-5 7 5-7 5 7',
+ star:'M12 2l3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z',
+ shield:'M12 2L4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6',
+ add:'M12 4v16M4 12h16',close:'M5 5l14 14M19 5 5 19',stop:'M5 5h14v14H5z',
+ edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',
+ leaf:'M20 3C19 10 22 21 9 19 0 13 6 5 20 3zM3 21l11-11',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+ check:'M4 13l5 5L20 6'
+};
+const icon=(name,cls='')=>'<svg aria-hidden="true" class="ico '+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+const coin='<svg class="coin" aria-hidden="true" viewBox="0 0 20 20"><path fill="#e48b22" d="M6 1h8v2h3v3h2v9h-2v2h-3v2H6v-2H3v-2H1V6h2V3h3z"/><path fill="#ffcf3a" d="M6 1h8v2h2v3h2v7h-2v2h-2v2H6v-2H4v-2H2V6h2V3h2z"/><path fill="#fffa9b" d="M6 3h7v2H7v2H5v5H3V6h3z"/><path fill="#e48d1b" d="M9 6h3v7H9z"/></svg>';
+const $=s=>document.getElementById(s),put=(id,v)=>{let e=$(id);if(e&&e.textContent!==String(v))e.textContent=v};
+const safe=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(action,label,ic='',cls='btn')=>'<button class="'+cls+'" data-act="'+action+'">'+(ic?icon(ic):'')+label+'</button>';
+const ib=(action,ic,label,cls='iconbtn')=>'<button data-act="'+action+'" class="'+cls+'" aria-label="'+label+'" title="'+label+'">'+icon(ic)+'</button>';
+const badge=(ic,color='mint')=>'<span class="badge '+color+'">'+icon(ic)+'</span>';
+const main=$('main'),modal=$('modal'),keyName=location.protocol==='file:'?'paypulse.aquarium.offline.v1':'paypulse.app.v1';
+const menus={home:'收入看板',fish:'摸鱼中心',tank:'像素水族馆',chart:'数据统计',trophy:'成就'};
+const activities=[['玩手机','phone'],['带薪如厕','wc'],['喝水','water'],['聊天','chat'],['发呆','cup'],['浏览网页','web'],['假装工作','work'],['拉伸','stretch'],['思考人生','star']];
+const fresh=()=>({version:1,config:defaults(),sessions:[],active:null,spent:0,fish:['橘子','柠檬','蓝莓','蜜桃'].map((name,i)=>({name,type:i,id:i+1})),decor:['chest']});
+let data=fresh(),persistent=true,view='home',model,now=new Date(),period='week',offset=0,toastId=0,cal={},audioContext;
+function restoreSaved(){try{let saved=localStorage.getItem(keyName);if(saved)data=validateData(JSON.parse(saved))}catch{persistent=false}cfg=data.config;model=engine(cfg)}
+let cfg;
+function save(){
+ try{localStorage.setItem(keyName,JSON.stringify(data));persistent=true}catch{persistent=false;toast('浏览器无法保存，请在设置中导出备份')}
+}
+function toast(s){clearTimeout(toastId);put('notice',s);$('notice').classList.add('show');toastId=setTimeout(()=>$('notice').classList.remove('show'),2400)}
+function beep(){
+ if(!cfg.sound)return;
+ try{let ctx=audioContext??=new AudioContext(),o=ctx.createOscillator(),v=ctx.createGain();o.connect(v);v.connect(ctx.destination);o.frequency.setValueAtTime(720,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(1150,ctx.currentTime+.095);v.gain.setValueAtTime(.05,ctx.currentTime);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.19)}catch{}
+}
+const fmt=(v,n=2)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const money=(x,n=2)=>cfg.hidden?(cfg.mask==='coins'?'金币 '+Math.floor(x*10):'¥ ****'):'¥'+fmt(x,n);
+const pct=(a,b)=>Math.min(100,Math.floor((b?a/b:0)*100));
+const timeText=ms=>ms>=HOUR?Math.floor(ms/HOUR)+'小时'+Math.floor(ms%HOUR/60000)+'分':ms>=60000?Math.floor(ms/60000)+'分'+Math.floor(ms%60000/1000)+'秒':Math.floor(ms/1000)+'秒';
+const session=end=>({...data.active,end,parts:model.pieces(data.active.start,end)});
+const live=()=>data.active?[...data.sessions,session(+now)]:data.sessions;
+const balance=()=>30+report(data.sessions).coins-data.spent;
+function popup(title,html,cls=''){
+ modal.className=cls;modal.innerHTML='<div class="dialogbody"><div class="between"><h2>'+title+'</h2>'+ib('close','close','关闭')+'</div>'+html+'<div class="error" role="alert" id="error"></div></div>';if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+modal.onclick=e=>{if(e.target===modal&&e.clientX!==0){let r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)modal.close()}};
+function tankHtml(hero=false){return '<canvas id="ocean" aria-label="动态像素水族馆，点小鱼可改名，点水面可投喂"></canvas><div class="tanktools"><button class="glass" id="feed">'+icon('feed')+'投喂</button>'+(hero?'<button class="glass square" data-go="tank" title="进入水族馆" aria-label="进入水族馆">'+icon('expand')+'</button>':'')+'</div>'}
+function quickStart(){
+ return data.active?button('finish','结束摸鱼','stop','btn primary'):button('choose','开始摸鱼','fish','btn primary')
+}
+function header(){
+ $('nav').innerHTML=Object.entries(menus).map(([k,v])=>'<button data-go="'+k+'" class="'+(view===k?'active':'')+'" '+(view===k?'aria-current="page"':'')+'>'+icon(k)+v+'</button>').join('');
+ $('tools').innerHTML='<button class="coinpill" data-go="tank" title="鱼币余额 · 进入水族馆" aria-label="鱼币余额 '+balance()+'">'+coin+balance()+'</button><i class="divider"></i>'+ib('full','expand','切换全屏')+ib('settings','settings','个性设置');
+ $('storage').innerHTML=icon('shield')+(persistent?'数据仅保存在本机':'浏览器存储不可用，请导出备份')+(!cfg.configured?'　·　示例薪资':'');
+}
+function render(){
+ now=new Date();cal={};header();document.title='薪跳加速 · '+menus[view];
+ main.innerHTML=({home:dashboard,fish:fishPage,tank:tankPage,chart:statsPage,trophy:trophyPage})[view]();
+ if($('ocean'))mountSea(view==='home');
+ tick(true)
+}
+function go(k){if(!Object.hasOwn(menus,k))return;modal.close();view=k;offset=0;render();window.scrollTo(0,0)}
+function title(name,sub,action=''){return '<div class="title"><div><h1>'+name+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
+function gridData(arr){
+ return '<div class="data">'+arr.map(([k,v,id='',cls=''])=>'<div><small>'+k+'</small><div class="digit '+cls+'" id="'+id+'">'+v+'</div></div>').join('')+'</div>'
+}
+function tinyChart(){
+ let start=month(now),days=diff(now,start)+1,list=[];
+ for(let i=0;i<days;i++)list.push(model.total(start,i===days-1?now:add(start,i+1)).cash);
+ let max=Math.max(...list,1),line='M0 52 '+list.map((v,i)=>'L'+(i+1)*112/days+' '+(51-44*v/max)).join(' ');
+ return '<svg viewBox="0 0 116 58" class="spark" aria-hidden="true"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a18aff" stop-opacity=".3"/><stop offset="1" stop-color="#8b73ef" stop-opacity="0"/></linearGradient></defs><path d="'+line+' V58H0Z" fill="url(#fade)"/><path d="'+line+'" stroke="#a996ff" fill="none" stroke-width="2.3" stroke-linejoin="round"/><circle cx="112" cy="'+(51-44*list.at(-1)/max)+'" r="3.3" fill="#c4b7ff"/></svg>'
+}
+function bars(points,unit='cash'){
+ let max=Math.max(...points.map(x=>x.v),1);
+ return '<div class="bars">'+points.map(({label,v,today})=>'<div tabindex="0" class="bar '+(today?'today':'')+'"><span class="tip">'+(unit==='cash'?money(v):timeText(v))+'</span><i class="barFill" style="height:'+v/max*76+'%"></i>'+label+'</div>').join('')+'</div>'
+}
+function recent(){
+ return bars(Array.from({length:7},(_,i)=>{let d=add(now,i-6);return {label:i===6?'今天':wday(d),today:i===6,v:model.total(d,i===6?now:add(d)).cash}}))
+}
+function dashboard(){
+ return `<section class="hero">${tankHtml(true)}
+ <div class="heroCopy"><div class="row meta"><button class="pill" data-act="timers" title="更多倒计时" id="status"><i></i><span id="statusText"></span></button><span id="day"></span><button data-act="timers" title="更多倒计时" id="time"></button></div>
+ <div class="row heroLabel">${data.active?safe(data.active.name)+' · 摸鱼中':'今日已赚'}${ib('privacy',cfg.hidden?'hide':'eye',cfg.hidden?'显示金额':'隐藏金额')}</div>
+ <div class="heroAmount" id="amount"></div><div class="row rate"><span class="row mint">${icon('trend')}<span id="secPay"></span></span><i class="divider"></i><span id="hourPay"></span></div>
+ <div class="actions">${quickStart()}${button('salary','薪资设置','tune')}</div></div></section>
+ <section class="grid cards"><article class="card"><div class="cardline"><button data-act="schedule" class="row">${badge('clock')}<span id="clockLabel">下班倒计时</span></button><button class="mint" data-act="timers" title="更多倒计时" id="progress"></button></div>
+ <div class="number" id="countdown"></div><div class="track"><i id="filled"></i></div><div class="times"><span id="am"></span><span id="pm"></span></div></article>
+ <article class="card"><div class="cardline"><span class="row">${badge('wallet','violet')}本月已赚</span>${button('salary',cfg.configured?cfg.tax:'示例','','tweak')}</div>
+ <div class="number" id="monthCash"></div><div class="sub row" id="monthInfo"></div>${tinyChart()}</article>
+ <article class="card"><div class="cardline"><button class="row" data-act="payday">${badge('date','gold')}距离发薪</button></div>
+ <div class="number" id="payLeft"></div><button class="sub" id="payInfo" data-act="payday"></button><div id="payDate"></div></article></section>
+ <section class="lower"><article class="panel"><div class="between panelhead"><h2>${icon('fish')}今日摸鱼</h2><button class="tweak" data-go="fish">摸鱼记录</button></div>
+ ${gridData([['累计时长','','restMs'],['摸鱼收入','','restCash','mint'],['赚取鱼币','','restCoins','gold']])}
+ <div class="quick">${[1,2,4].map((i,n)=>button('start-'+i,['带薪如厕','喝口水','发会呆'][n],activities[i][1],'')).join('')}</div></article>
+ <article class="panel"><div class="between panelhead"><h2>${icon('chart')}近 7 天收入</h2><button class="tweak" data-go="chart">查看统计</button></div><div id="recent">${recent()}</div></article></section>`
+}
+function tick(force=false){
+ now=new Date();
+ if(cal.key&&cal.key!==key(now)){render();return}
+ if(!cal.key){cal.key=key(now);cal.accrued=model.total(month(now),midnight(now)).cash;cal.days=0;for(let i=month(now);i<=now;i=add(i))if(model.plan(i).length)cal.days++}
+ const s=model.state(now);
+ if(cal.status&&cal.status!==s.status&&s.status==='已下班'){toast('今天辛苦了，下班快乐！');beep()}
+ cal.status=s.status;
+ if(view==='home'){
+  let p=pct(s.today.ms,s.full),amount=s.today.cash;
+  put('statusText',s.status);$('status').classList.toggle('idle',!s.active);put('day',md(now)+' '+wday(now));put('time',hms(now));
+  let str=cfg.hidden?money(amount):'<small>¥</small>'+fmt(amount);
+  if(data.active)str=clock(+now-data.active.start);
+  if(cal.amount!==str){$('amount').innerHTML=str;$('amount').classList.toggle('wide',str.replace(/<[^>]+>/g,'').length>9);cal.amount=str}
+  let running=data.active?sumParts(session(+now).parts).cash:0;
+  put('secPay',data.active?'本次 '+money(running):'+'+money((s.active?.rate||0)/3600,4)+' / 秒');
+  put('hourPay',data.active?'今日 '+money(amount):'时薪 '+money(s.rate));
+  put('clockLabel',s.started?'下班倒计时':'上班倒计时');put('countdown',s.deadline?clock(s.deadline-now):'暂无排班');
+  put('progress',p+'%');$('filled').style.width=p+'%';
+  put('am',s.first?hhmm(new Date(s.first)):s.upcoming?'下次上班':'休息日');
+  put('pm',s.last?(key(new Date(s.last))!==key(s.day)?'次日 ':'')+hhmm(new Date(s.last)):s.upcoming?md(new Date(s.upcoming.start))+' '+hhmm(new Date(s.upcoming.start)):'');
+  let m=cal.accrued+model.total(midnight(now),now).cash;
+  put('monthCash',money(m));$('monthCash').classList.toggle('tight',money(m).length>11);
+  put('monthInfo','已排班 '+cal.days+' 天');
+  if(!cal.pay||cal.pay.when<now||force){
+   cal.pay=model.payday(now);
+   if(cal.pay){
+    let d=new Date(cal.pay.when);
+    $('payDate').innerHTML='<div class="calendar"><span>'+(d.getMonth()+1)+' 月</span><b>'+pad(d.getDate())+'</b></div>';
+    put('payInfo',md(d)+' '+wday(d)+' · '+hhmm(d));$('payInfo').title=(cal.pay.period.getMonth()+1)+' 月工资，点此修改发薪规则'
+   }else{put('payInfo','设置发薪日期');$('payDate').innerHTML=''}
+  }
+  if(cal.pay){let t=cal.pay.when-now,days=Math.floor(t/DAY);let detail=days?days+'<small>天</small> ':'';let html=detail+'<span style="font-size:.78em">'+clock(t%DAY)+'</span>';if(html!==cal.payHtml){$('payLeft').innerHTML=html;cal.payHtml=html}}
+  else put('payLeft','待设置');
+  if(!cal.min)cal.min=now.getMinutes()+1;
+  if(cal.min!==now.getMinutes()+1){cal.min=now.getMinutes()+1;$('recent').innerHTML=recent()}
+ }
+ if(modal.open&&$('timerList'))updateTimers(s);
+ if(view==='fish'||view==='home'){
+  let r=report(live(),+midnight(now));
+  put('restMs',clock(r.ms));put('restCash',money(r.cash));put('restCoins',Math.floor(report(live()).ms/60000)-Math.floor(report(live(),0,+midnight(now)).ms/60000)+' 枚');
+  if(data.active){put('ongoing',clock(+now-data.active.start));put('currentPay',money(sumParts(session(+now).parts).cash))}
+  put('paidHint',s.active?'当前为计薪时段，摸鱼收入已计入工资。':'当前不计薪，摸鱼依然可以赚鱼币。')
+ }
+ if(view==='chart'&&(force||offset===0&&cal.sec!==now.getSeconds())){cal.sec=now.getSeconds();refreshStats()}
+}
+function activityGrid(){return '<div class="choicegrid">'+activities.map(([k,i],idx)=>button('start-'+idx,k,i,'choice')).join('')+'</div><div class="row" style="margin-top:15px"><input id="custom" placeholder="自定义摸鱼方式" aria-label="自定义摸鱼方式" maxlength="12">'+button('custom','开始','add','btn primary')+'</div>'}
+function choose(){
+ if(data.active)return go('fish');
+ popup('这次想做点什么？',activityGrid()+'<p style="margin-top:16px">选中即开始计时。每累计 1 分钟得 1 枚鱼币，结束后入账。</p>')
+}
+function start(name){
+ if(data.active)return go('fish');
+ if(!name.trim()){put('error','请填写摸鱼方式');return}
+ data.active={name:name.trim().slice(0,12),start:Date.now()};save();modal.close();beep();if(view!=='home')view='fish';render();toast('开始计时 · '+name)
+}
+function finish(){
+ if(!data.active)return;
+ let end=Date.now();if(end<data.active.start){toast('本机时间早于开始时间，请检查时钟');return}
+ let s=session(end),before=report(data.sessions),oldAwards=awards(before).filter(a=>a[2]>=a[3]).length;
+ data.sessions.push(s);data.active=null;save();beep();render();
+ let a=report(data.sessions),r=report([s]),award=awards(a).filter(v=>v[2]>=v[3]).slice(oldAwards);
+ popup('摸鱼结算','<div class="center">'+fishImg(0)+'<h2>'+safe(s.name)+'</h2><div class="timer mint">'+clock(r.ms)+'</div><p>'+(r.ms<60000?'短暂放空，也是一种充电。':r.ms<15*60000?'劳逸结合，节奏刚刚好。':'小鱼已经记住你的样子了。')+'</p></div><div style="margin:24px 0">'+gridData([['本次收入',money(r.cash)],['获得鱼币','+'+(a.coins-before.coins),'','gold'],['今日累计',timeText(report(data.sessions,+midnight(now)).ms)]])+'</div><div class="hint">计薪时长 '+timeText(r.paid)+' · 累计摸鱼 '+timeText(a.ms)+'<br>距下一枚鱼币还差 '+Math.ceil((60000-a.ms%60000)/1000)+' 秒。'+(award.length?'<br>新成就已解锁，去成就页看看吧！':'')+'</div><div class="actions"><button class="btn" data-go="tank">去养鱼</button>'+button('close','完成','check','btn primary')+'</div>')
+}
+function historyHTML(rows){
+ return rows.length?rows.slice().reverse().map(s=>'<div class="log"><b>'+safe(s.name)+'</b><small>'+md(new Date(s.start))+' '+hhmm(new Date(s.start))+'</small><span>'+clock(s.end-s.start)+'</span><span class="mint">'+money(sumParts(s.parts).cash)+'</span></div>').join(''):'<div class="empty">'+fishImg(2)+'完成一次摸鱼后，记录会出现在这里。</div>'
+}
+function fishPage(){
+ return title('摸鱼中心','每累计 1 分钟赚 1 枚鱼币，零散秒数也会保留。','<button class="btn" data-go="tank">'+coin+'去养鱼</button>')+
+ '<div class="stack"><section class="panel">'+(data.active?'<div class="center"><div class="mint">'+safe(data.active.name)+' · 计时中</div><div class="timer" id="ongoing"></div><h2 id="currentPay" class="mint"></h2><p id="paidHint" style="margin:10px 0 20px"></p>'+quickStart()+'</div>':'<div class="between panelhead"><h2>选择方式，开始计时</h2></div>'+activityGrid()+'<p id="paidHint" style="margin-top:16px"></p>')+'</section><article class="panel">'+gridData([['今日摸鱼','','restMs'],['摸鱼收入','','restCash','mint'],['今日鱼币','','restCoins','gold']])+'</article><article class="panel"><div class="between"><h2>摸鱼记录</h2><small>共 '+data.sessions.length+' 次</small></div>'+historyHTML(data.sessions)+'</article></div>'
+}
+const decorList=[['kelp','翡翠水草',10,'leaf'],['fan','红珊瑚',20,'star'],['boat','沉船',35,'tank']];
+function tankPage(){
+ let count=data.fish.length;
+ let owned=data.fish.map(f=>'<div class="item">'+fishImg(f.type)+'<div><h3>'+safe(f.name)+'</h3><small>'+fishKinds[f.type][0]+'</small></div>'+ib('name-'+f.id,'edit','给小鱼改名')+'</div>').join('');
+ let store=fishKinds.map(([name,cost],i)=>{
+  let locked=i===5&&!data.sessions.length;
+  return '<div class="item">'+fishImg(i)+'<div><h3>'+name+'</h3><small>'+(locked?'首次摸鱼后解锁':count>=20?'鱼缸已满':'可领养')+'</small></div><button class="btn compact gold" data-act="buy-'+i+'" '+(locked||count>=20?'disabled':'')+'>'+coin+cost+'</button></div>'
+ }).join('');
+ let decoration=decorList.map(([k,name,cost,ic])=>'<div class="item">'+badge(ic,'violet')+'<div><h3>'+name+'</h3></div>'+(data.decor.includes(k)?'<span class="mint">已放入</span>':button('decor-'+k,coin+cost,'','btn compact gold'))+'</div>').join('');
+ return title('像素水族馆','点水面投喂，点小鱼改名。鱼币来自摸鱼计时。',button('motion',cfg.motion?'暂停动画':'继续动画','','btn compact'))+'<div class="stack"><section class="tank">'+tankHtml()+'</section><article class="panel"><div class="between panelhead"><h2>我的小鱼</h2><small>'+count+' / 20 条</small></div><div class="shop">'+owned+'</div></article><article class="panel"><div class="between panelhead"><h2>水族商店</h2><span class="row gold">'+coin+balance()+' 鱼币</span></div><div class="shop">'+store+decoration+'</div><p style="margin-top:15px">初始赠送 30 枚鱼币。鱼币只在本机鱼缸内使用。</p></article></div>'
+}
+function renameFish(id){
+ let fish=data.fish.find(x=>x.id===id);if(!fish)return;
+ popup('给小鱼起个名字','<div class="row">'+fishImg(fish.type)+'<input id="newName" maxlength="10" aria-label="小鱼名字" value="'+safe(fish.name)+'"></div><div class="actions">'+button('rename-'+id,'保存名字','check','btn primary')+'</div>');$('newName').select()
+}
+function buy(kind,val){
+ let fish=kind==='buy',id=+val,item=fish?fishKinds[id]:decorList.find(x=>x[0]===val);
+ if(!item||(!fish&&data.decor.includes(val))||(fish&&(data.fish.length>=20||id===5&&!data.sessions.length)))return;
+ let cost=item[fish?1:2];if(balance()<cost){toast('还差 '+(cost-balance())+' 枚鱼币，摸鱼计时可以赚取');return}
+ data.spent+=cost;
+ if(fish)data.fish.push({name:item[0],type:id,id:data.fish.length+1});else data.decor.push(val);
+ save();render();beep();toast(fish?'新朋友已入缸！':'装饰已放入鱼缸')
+}
+function bounds(){
+ let start=period==='day'?add(now,offset):period==='week'?add(week(now),7*offset):month(now,offset);
+ return [start,period==='day'?add(start):period==='week'?add(start,7):month(start,1)]
+}
+function statsPage(){
+ let [from,to]=bounds(),text=from.getFullYear()+'年'+md(from)+(period==='day'?'':' 至 '+md(add(to,-1)));
+ return title('数据统计','根据当前排班估算收入，摸鱼记录保留结算时的金额。','<div class="tabbar">'+['day','week','month'].map((v,i)=>button('period-'+v,['日报','周报','月报'][i],'',period===v?'active':'')).join('')+'</div>')+
+ '<div class="stack"><article class="panel"><div class="between wrap">'+button('prev','上一期','','btn compact')+'<b>'+text+'</b><button class="btn compact" data-act="next" '+(!offset?'disabled':'')+'>下一期</button></div></article><div class="grid" id="statgrid"></div><article class="panel"><h2 style="margin-bottom:16px">休息方式</h2><div id="cats"></div></article><article class="panel"><h2>本期记录</h2>'+historyHTML(data.sessions.filter(s=>s.end>from&&s.start<to))+'</article><div class="hint">跨天记录按时间分段统计，列表显示整次结算。摸鱼收入属于工资的一部分，不会重复计入。</div></div>'
+}
+function refreshStats(){
+ let [a,b]=bounds(),t=Math.min(+b,+now),r=report(live(),+a,t),work=model.total(+a,t),year=model.total(new Date(now.getFullYear(),0,1),now);
+ let items=[['本期收入',money(work.cash),'mint'],['计薪时长',clock(work.ms)],['计薪内摸鱼占比',pct(r.paid,work.ms)+'%'],['摸鱼收入',money(r.cash),'mint'],['摸鱼时长',clock(r.ms)],['摸鱼次数',r.count+' 次'],['最长单次',timeText(r.longest)],['偏好方式',safe(r.fav||'暂无')],['今年已赚',money(year.cash),'violet']];
+ $('statgrid').innerHTML=items.map(([label,value,cls])=>'<div class="panel"><small>'+label+'</small><div class="big '+(cls||'')+'">'+value+'</div></div>').join('');
+ $('cats').innerHTML=[...r.cats].sort((a,b)=>b[1].ms-a[1].ms).map(([n,c])=>'<div style="margin-top:12px"><div class="between"><b>'+safe(n)+'</b><small>'+c.n+' 次 · '+timeText(c.ms)+'</small></div><div class="track" style="margin-top:8px"><i style="width:'+pct(c.ms,r.ms)+'%"></i></div></div>').join('')||'<p>本期还没有摸鱼记录。</p>'
+}
+function awards(r){
+ return [['初入江湖','首次完成摸鱼，解锁星光神仙鱼',r.count,1,'fish'],['水分充足','累计喝水 100 次',r.cats.get('喝水')?.n||0,100,'water'],['厕所股东','带薪如厕累计 10 小时',(r.cats.get('带薪如厕')?.ms||0)/HOUR,10,'wc'],['薪水小偷','摸鱼收入达到 1,000 元',r.cash,1000,'wallet'],['摸鱼宗师','摸鱼累计 100 小时',r.ms/HOUR,100,'trophy'],['鱼缸管家','养到 8 条小鱼',data.fish.length,8,'tank']]
+}
+function trophyPage(){
+ let list=awards(report(data.sessions));
+ return title('成就','每次结算后自动更新。','<span class="pill">已解锁 '+list.filter(x=>x[2]>=x[3]).length+' / '+list.length+'</span>')+
+ '<div class="grid">'+list.map(([name,desc,value,max,ic])=>'<article class="card achieve '+(value>=max?'done':'')+'"><div class="between">'+badge(ic,value>=max?'gold':'blue')+icon(value>=max?'check':'lock',value>=max?'mint':'')+'</div><h2>'+name+'</h2><p>'+desc+'</p><div class="track"><i style="width:'+pct(value,max)+'%"></i></div><small>'+(value>=max?'已达成':pct(value,max)+'%')+'</small></article>').join('')+'</div>'
+}
+function boss(){
+ if(modal.open)modal.close();
+ let c=$('cover');c.hidden=!c.hidden;
+ if(!c.hidden){
+  $('sheet').innerHTML=Array.from({length:13*60},(_,i)=>'<span>'+(i<13?(i?String.fromCharCode(64+i):''):i%13?'':i/13)+'</span>').join('');document.title='工作表 1'
+ }else document.title='薪跳加速 · '+menus[view]
+}
+document.addEventListener('keydown',e=>{
+ if(modal.open){
+  if(e.key==='Enter'&&['newName','custom'].includes(e.target.id)){e.preventDefault();modal.querySelector('[data-act^="rename-"],[data-act="custom"]').click()}
+  return
+ }
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.code==='KeyB'||(e.key==='Escape'&&!$('cover').hidden)))boss()
+});
+document.addEventListener('click',async e=>{
+ let b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.go)return go(b.dataset.go);
+ let k=b.dataset.act;if(!k)return;
+ let [op,val]=k.split('-');
+ switch(op){
+ case 'close':return modal.close();
+ case 'full':try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('浏览器不支持全屏，可尝试按 F11')}return;
+ case 'boss':return boss();
+ case 'motion':cfg.motion=!cfg.motion;save();return render();
+ case 'privacy':cfg.hidden=!cfg.hidden;save();return render();
+ case 'choose':return choose();
+ case 'timers':return showTimers();
+ case 'custom':return start($('custom').value);
+ case 'start':return start(activities[+val][0]);
+ case 'finish':return finish();
+ case 'name':return renameFish(+val);
+ case 'rename':{
+  let s=$('newName').value.trim();if(!s)return put('error','名字不能为空');
+  data.fish.find(x=>x.id===+val).name=s;save();modal.close();if(view==='tank')render();toast('已改名为 '+s);return
+ }
+ case 'buy':case 'decor':return buy(op,val);
+ case 'period':period=val;offset=0;return render();
+ case 'prev':offset--;return render();
+ case 'next':offset=Math.min(0,offset+1);return render();
+ case 'settings':case 'salary':case 'schedule':case 'payday':return openSettings(op);
+ default:settingsAction(k)
+ }
+});
+window.addEventListener('storage',e=>{if(e.key===keyName&&e.newValue){try{data=validateData(JSON.parse(e.newValue));cfg=data.config;model=engine(cfg);render()}catch{}}});
+function showTimers(){
+ popup('时间提醒','<div id="timerList" class="stack"></div><div class="actions">'+button('schedule','修改排班','clock')+button('payday','修改发薪日','date')+'</div>');updateTimers(model.state(now))
+}
+function updateTimers(s){
+ const dt=(ts,label='未设置')=>{if(!ts)return label;let dur=Math.max(0,ts-now);return (dur>=DAY?Math.floor(dur/DAY)+' 天 ':'')+clock(dur%DAY)};
+ let lunch=null;
+ if(cfg.lunch)for(let n=-1;n<370&&!lunch;n++){
+  let day=add(now,n),p=model.plan(day);
+  if(!p.length)continue;
+  for(let offset of [0,1440]){
+   let x=at(day,mins(cfg.rest[0])+offset);
+   if(x>now&&x>=p[0].start&&x<p.at(-1).end){lunch=x;break}
+  }
+ }
+ let holiday=Object.keys(cfg.exceptions).filter(k=>cfg.exceptions[k].type==='holiday'&&date(k)>now).sort()[0];
+ let rest;
+ for(let i=1;i<=370;i++){let d=add(now,i);if(!model.plan(d).length){rest=d;break}}
+ let timers=[[s.started?'距离下班':'距离上班',dt(s.deadline)],['距离午休',dt(lunch)],['距离休息日',dt(rest)],['距离周六',dt(add(week(now),now.getDay()===6||now.getDay()===0?12:5))],['距离节假日',dt(holiday?date(holiday):null,'请在排班中标记')],['距离发薪',dt(model.payday(now)?.when)]];
+ $('timerList').innerHTML=timers.map(([k,v])=>'<div class="between"><span>'+k+'</span><b class="mint">'+v+'</b></div>').join('')
+}
+;
+let draft,tab;
+const units={month:'固定月薪',year:'年薪',day:'日薪',hour:'时薪',custom:'自定义周期'};
+const rules={day:'每月固定日期',end:'每月月底',nth:'每月第 N 个工作日',weekly:'每周',twice:'每两周',dates:'指定日期'};
+const exceptions={work:'调班上班',off:'调休',leave:'无薪请假',holiday:'节假日',ot:'加班'};
+const tabs={salary:'薪资',schedule:'上班时间',payday:'发薪日',personal:'偏好与数据'};
+const validTime=x=>typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x);
+const validDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&key(date(x))===x&&Number(x.slice(0,4))>=1900&&Number(x.slice(0,4))<2200;
+const check=(b,msg)=>{if(!b)throw Error(msg)};
+const goodPair=p=>Array.isArray(p)&&p.length===2&&p.every(validTime)&&p[0]!==p[1];
+function validateConfig(c){
+ check(c&&Object.hasOwn(units,c.unit)&&Object.hasOwn(rules,c.payRule)&&['week','swing','cycle'].includes(c.rota)&&['same','early','late'].includes(c.adjust)&&['actual','fixed','other'].includes(c.basis)&&['税前','税后'].includes(c.tax)&&['当月','上月'].includes(c.cycle),'请检查薪资和日期设置');
+ for(let [k,lo,hi,l] of [['salary',0,1e10,'工资'],['divisor',.01,366,'自定义天数'],['bonus',0,1e9,'奖金'],['allowance',0,1e9,'补贴'],['otFactor',0,20,'加班倍率'],['customHours',.01,9000,'周期工时'],['on',1,365,'连续上班天数'],['off',1,365,'连续休息天数'],['payDay',1,31,'每月发薪日'],['payNth',1,23,'第 N 个工作日'],['weekday',0,6,'星期']]){
+  check(Number.isFinite(c[k])&&c[k]>=lo&&c[k]<=hi&&(!['on','off','payDay','payNth','weekday'].includes(k)||Number.isInteger(c[k])),l+'应在 '+lo+' 至 '+hi+' 之间')
+ }
+ check(validDay(c.anchor)&&validDay(c.payAnchor)&&validTime(c.payTime)&&Array.isArray(c.payDates)&&c.payDates.every(validDay),'请检查排班和发薪日期、时间');
+ check(c.payRule!=='dates'||c.payDates.length,'请在「发薪日」添加至少一个日期');
+ check(Array.isArray(c.days)&&c.days.every(n=>Number.isInteger(n)&&n>=0&&n<=6),'工作日不正确');
+ check(c.rota==='cycle'||c.days.length||Object.values(c.exceptions).some(e=>e.type==='work'),'请勾选工作日或添加指定上班日');
+ check(c.shifts.length>0&&c.shifts.length<=8&&c.shifts.every(goodPair)&&goodPair(c.rest),'上班或午休时间无效，起止时间需要不同');
+ let a=c.shifts.map(ranges).sort((x,y)=>x[0]-y[0]);
+ check(a.every(([x,y],i)=>y<=(a[i+1]?.[0]??a[0][0]+1440)),'上班时段有重叠，请检查跨天班次');
+ check(spans(c).length,'午休覆盖了全部工时，请调整时间');
+ check(c.exceptions&&typeof c.exceptions==='object'&&Object.entries(c.exceptions).every(([d,e])=>validDay(d)&&e&&Object.hasOwn(exceptions,e.type)&&(!e.pair||goodPair(e.pair))&&(e.type!=='ot'||goodPair(e.pair))),'请检查指定排班日期和时段');
+ return c
+}
+function validateData(d){
+ check(d&&d.version===1&&Array.isArray(d.sessions)&&Array.isArray(d.fish)&&Array.isArray(d.decor)&&Number.isSafeInteger(d.spent)&&d.spent>=0,'请选择薪跳加速导出的 JSON 备份');
+ validateConfig(d.config);
+ check(d.fish.length<=20&&d.fish.every((f,i)=>Number.isInteger(f.type)&&f.type>=0&&f.type<6&&typeof f.name==='string'&&f.id===i+1),'小鱼数据不正确');
+ const time=x=>Number.isFinite(x)&&x>0&&x<8e12,valid=s=>s&&typeof s.name==='string'&&s.name.length<=12&&time(s.start);
+ check(!d.active||valid(d.active)&&d.active.start<Date.now()+60000,'当前计时数据无效');
+ check(d.sessions.every(s=>valid(s)&&time(s.end)&&s.start<=s.end&&Array.isArray(s.parts)&&s.parts.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&p[0]>=s.start&&p[1]<=s.end&&p[1]>=p[0]&&p[2]>=0)),'摸鱼记录不完整');
+ check(d.spent<=30+report(d.sessions).coins,'鱼币记录不正确');return d
+}
+function openSettings(k){
+ draft=JSON.parse(JSON.stringify(cfg));tab=k==='settings'?'salary':k;showSettings()
+}
+function field(k,label,type='number',extra=''){
+ return '<label>'+label+'<input data-field="'+k+'" type="'+type+'" value="'+safe(draft[k])+'" '+(type==='number'?'step="any" min="0" ':'')+extra+'></label>'
+}
+const opts=(obj,v)=>Object.entries(obj).map(([k,l])=>'<option value="'+k+'" '+(String(v)===k?'selected':'')+'>'+l+'</option>').join('');
+const select=(k,l,items)=>'<label>'+l+'<select data-field="'+k+'">'+opts(items,draft[k])+'</select></label>';
+const box=(k,l)=>'<label class="check"><input type="checkbox" data-field="'+k+'" '+(draft[k]?'checked':'')+'>'+l+'</label>';
+const pairUI=(path,p)=>'<input aria-label="开始时间" type="time" value="'+safe(p[0])+'" data-pair="'+path+'-0"> 至 <input aria-label="结束时间" type="time" value="'+safe(p[1])+'" data-pair="'+path+'-1">';
+const hint=text=>'<div class="all hint">'+text+'</div>';
+function salaryForm(){
+ let d=draft;
+ return select('unit','计薪方式',units)+field('salary',units[d.unit]+'金额（元）')+
+ select('tax','金额口径',{'税前':'税前','税后':'税后'})+field('otFactor','加班倍率')+
+ (['month','year'].includes(d.unit)?select('basis','月薪折算基数',{actual:'当月实际工作日',fixed:'固定 21.75 天',other:'自定义天数'})+(d.basis==='other'?field('divisor','每月计薪天数'):'<div></div>'):'')+
+ (d.unit==='custom'?field('customHours','每周期工时（小时）')+'<div></div>':'')+
+ field('bonus','每月奖金（元）')+field('allowance','每月补贴（元）')+
+ hint('按你填写的税前或税后金额估算，不自动扣税。奖金、补贴按当月排班工时分摊，加班按折算时薪乘以倍率。')+
+ hint('修改后会按新规则重算看板和本次计时。已结算的摸鱼记录保持不变。')
+}
+function scheduleForm(){
+ let c=draft;
+ let days=[1,2,3,4,5,6,0].map(d=>'<button data-act="weekday-'+d+'" class="'+(c.days.includes(d)?'on':'')+'" '+(c.rota==='swing'&&d===6?'disabled':'')+'>周'+'日一二三四五六'[d]+'</button>').join('');
+ let list=Object.entries(c.exceptions).sort().map(([day,e])=>'<div class="between small">'+day+' · '+exceptions[e.type]+(e.pair?' '+e.pair.join('–'):'')+ib('exceptdel-'+day,'close','删除该排班')+'</div>').join('');
+ return select('rota','工作制度',{week:'每周自选工作日',swing:'大小周',cycle:'循环排班'})+
+ (c.rota!=='week'?field('anchor',c.rota==='swing'?'单休周内任意一天':'首个上班日','date'):'<div></div>')+
+ (c.rota==='cycle'?field('on','连续上班天数')+field('off','连续休息天数'):'<div class="all field">每周上班日'+(c.rota==='swing'?'（周六自动隔周上班）':'')+'<div class="days">'+days+'</div></div>')+
+ '<div class="all field"><div class="between">上班时段'+button('shiftadd','添加时段','add','tweak')+'</div>'+
+ c.shifts.map((s,i)=>'<div class="inputpair">'+pairUI(i,s)+(c.shifts.length>1?ib('shiftdel-'+i,'close','删除时段'):'')+'</div>').join('')+'<small>结束时间早于开始时间时按次日下班计算。</small></div>'+
+ box('lunch','设置午休')+(c.lunch?box('paid','午休计薪')+'<div class="inputpair all">'+pairUI('rest',c.rest)+'</div>':'')+
+ '<hr class="all"><h3 class="all">指定日期</h3><label>日期<input type="date" id="exdate" value="'+key(now)+'"></label><label>类型<select id="extype">'+opts(exceptions,'off')+'</select></label><div id="extime" class="inputpair all" hidden><input type="time" id="exstart" aria-label="指定开始时间" value="18:00"> 至 <input type="time" id="exend" aria-label="指定结束时间" value="20:00"></div>'+
+ '<div class="between all"><small>同一天再次添加会替换原安排。</small>'+button('exceptadd','添加日期','add','btn compact')+'</div><div class="all">'+list+'</div>'+
+ hint('调班上班沿用上方时段。调休和节假日不计入工作日，无薪请假保留计薪基数。加班仅对正常时段以外的时间计算。')
+}
+function paydayForm(){
+ let c=draft,rule=c.payRule;
+ return select('payRule','发薪规则',rules)+field('payTime','到账时间','time')+
+ ({day:field('payDay','每月几号（1–31）'),nth:field('payNth','第几个工作日（1–23）'),weekly:select('weekday','每周几发薪',{1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六',0:'周日'}),twice:field('payAnchor','基准发薪日','date'),dates:'<div class="field all">添加发薪日期<div class="inputpair"><input type="date" id="paydate" value="'+key(now)+'">'+button('dateadd','添加','add','btn compact')+'</div><div class="row wrap">'+c.payDates.map(d=>button('datedel-'+d,d,'close','btn compact')).join('')+'</div></div>'}[rule]||'')+
+ select('adjust','遇周末或节假日',{same:'原日照发',early:'提前至上一工作日',late:'顺延至下一工作日'})+
+ select('cycle','工资所属月份',{上月:'发上月工资',当月:'发当月工资'})+
+ hint('短月份自动取月底或最后一个工作日。这里的工作日默认是周一至周五，并按「上班时间」中手动标记的节假日、调休和调班调整。')+
+ '<div id="payPreview" class="all mint"></div>'
+}
+function personalForm(){
+ return box('hidden','隐藏收入金额')+select('mask','隐藏时显示',{stars:'星号遮挡',coins:'虚拟金币（每元 10 枚）'})+box('motion','水族馆动画')+box('sound','投喂和计时音效')+
+ hint('按 B 可切换到空白工作表，再按 B 或 Esc 返回。全屏可通过右上角按钮切换。')+
+ '<hr class="all"><h3 class="all">本地数据</h3><div class="row all wrap">'+button('export','导出备份')+'<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">导入备份<input id="import" type="file" hidden accept=".json,application/json"></label></div>'+
+ hint('数据只在当前浏览器和页面地址下保存。清理浏览器、换设备或使用离线副本前，请先导出备份。备份含薪资明文，请妥善保管。')+
+ '<div class="all">'+button('offline','下载离线网页版','web','btn compact')+'</div>'
+}
+function showSettings(keep=false){
+ let sc=keep?modal.scrollTop:0;
+ popup('个性设置','<div class="tabbar">'+Object.entries(tabs).map(([k,t])=>button('tab-'+k,t,'',tab===k?'active':'')).join('')+'</div><div class="formgrid">'+({salary:salaryForm,schedule:scheduleForm,payday:paydayForm,personal:personalForm})[tab]()+'</div><div class="actions">'+button('close','取消')+button('apply','保存设置','check','btn primary')+'</div>','settings');modal.scrollTop=sc;
+ payPreview()
+}
+function payPreview(){
+ if(!$('payPreview'))return;
+ try{
+  validateConfig(draft);
+  let p=engine(draft).payday(new Date());
+  put('payPreview',p?'下一次发薪　'+key(new Date(p.when))+' '+draft.payTime+' · '+(p.period.getMonth()+1)+' 月工资':'暂无未来发薪日期')
+ }catch(e){put('payPreview',e.message)}
+}
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+let incoming=null;
+modal.addEventListener('input',e=>{
+ let el=e.target,k=el.dataset.field,p=el.dataset.pair;
+ if(k)draft[k]=el.type==='checkbox'?el.checked:(el.type==='number'||k==='weekday')?(el.value===''?NaN:Number(el.value)):el.value;
+ if(p){let [i,j]=p.split('-');(i==='rest'?draft.rest:draft.shifts[+i])[j]=el.value}
+ if(k)payPreview()
+});
+modal.addEventListener('change',async e=>{
+ let el=e.target;
+ if(['unit','basis','rota','lunch','payRule'].includes(el.dataset.field))showSettings(true);
+ if(el.id==='extype')$('extime').hidden=el.value!=='ot';
+ if(el.id==='import'&&el.files[0]){
+  try{
+   incoming=validateData(JSON.parse(await el.files[0].text()));
+   popup('恢复本地备份','<p>备份中有 '+incoming.sessions.length+' 条摸鱼记录、'+incoming.fish.length+' 条鱼。恢复将覆盖当前数据和正在进行的计时。</p><div class="actions">'+button('close','取消')+button('restore','确认覆盖','','btn danger')+'</div>')
+  }catch(err){put('error','无法读取这份备份，请检查文件格式。')}
+ }
+});
+function settingsAction(k){
+ const [op,...rest]=k.split('-'),v=rest.join('-');
+ try{
+  switch(op){
+   case 'apply':
+    validateConfig(draft);draft.configured=cfg.configured||tab==='salary'||['salary','unit','basis','divisor','bonus','allowance','tax','customHours'].some(k=>draft[k]!==cfg[k]);
+    cfg=data.config=draft;model=engine(cfg);save();modal.close();render();toast(persistent?'设置已保存':'设置已应用，浏览器无法保存');return;
+   case 'tab':tab=v;return showSettings();
+   case 'weekday':draft.days=draft.days.includes(+v)?draft.days.filter(d=>d!==+v):[...draft.days,+v];break;
+   case 'shiftadd':check(draft.shifts.length<8,'最多可添加 8 个时段');draft.shifts.push(['19:00','21:00']);break;
+   case 'shiftdel':draft.shifts.splice(+v,1);break;
+   case 'exceptadd':{
+    let d=$('exdate').value,type=$('extype').value;
+    check(validDay(d),'请选择有效日期');
+    let ex={type};if(type==='ot'){ex.pair=[$('exstart').value,$('exend').value];check(goodPair(ex.pair),'请填写有效的加班时段')}
+    draft.exceptions[d]=ex;break
+   }
+   case 'exceptdel':delete draft.exceptions[v];break;
+   case 'dateadd':{let d=$('paydate').value;check(validDay(d),'请选择有效发薪日期');if(!draft.payDates.includes(d))draft.payDates.push(d);draft.payDates.sort();break}
+   case 'datedel':draft.payDates=draft.payDates.filter(d=>d!==v);break;
+   case 'export':download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'薪跳加速备份-'+key(now)+'.json');return;
+   case 'offline':{
+    let dom=document.documentElement.cloneNode(true);
+    for(let id of ['nav','tools','main','storage','modal','notice','sheet'])dom.querySelector('#'+id).replaceChildren();
+    dom.querySelector('dialog').removeAttribute('open');dom.querySelector('#notice').className='';dom.querySelector('title').textContent='薪跳加速';
+    download(new Blob(['<!doctype html>\n'+dom.outerHTML],{type:'text/html;charset=utf-8'}),'薪跳加速.html');return
+   }
+   case 'restore':
+    if(incoming){data=incoming;incoming=null;cfg=data.config;model=engine(cfg);save();modal.close();go('home');toast('已恢复备份')}return;
+   default:return
+  }
+  showSettings(true)
+ }catch(e){put('error',e.message);$('error')?.scrollIntoView({block:'nearest'})}
+}
+restoreSaved();render();setInterval(()=>{if(!document.hidden)tick()},250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});</script>
+</body>
+</html>
