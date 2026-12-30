@@ -104,7 +104,246 @@ hr{border:none;border-top:1px solid var(--line);width:100%;margin:2px 0}.setting
 @media(max-width:435px){.cards .cardline .badge{display:none}.cardline{white-space:nowrap}.cards .card{padding:15px 12px}.cards .cardline{gap:4px}.number{letter-spacing:-.5px}}
 @media(max-width:358px){.cardline{font-size:.8rem}#progress{font-size:.75rem}.cards .card:nth-child(2) .tweak{display:none}}
 @media(min-width:701px) and (max-width:980px){#payLeft{font-size:1.73rem}.calendar{width:47px;right:12px}}
-@media(max-width:700px){.heroCopy .rate{flex-wrap:wrap}.heroCopy .row.rate{row-gap:2px}}</style>
+@media(max-width:700px){.heroCopy .rate{flex-wrap:wrap}.heroCopy .row.rate{row-gap:2px}}
+/* Schedule */
+.settings .dialogbody{padding-bottom:0}
+.settings .dialogbody>.actions{position:sticky;bottom:0;padding:14px 0;background:#111c2c;border-top:1px solid var(--line);z-index:2}
+.settings #error:empty,.picker .error:empty{display:none}
+.settings #error:not(:empty){padding-bottom:15px}
+.settings .field>.between:first-child{margin:0}
+.presets,.shiftRow,.adjust,.dial,.goodsForm{display:flex;align-items:center;gap:8px}
+.presets{flex-wrap:wrap}
+.presets button,.timeBox{border-radius:10px;background:#17273b;border:1px solid #30435b;flex:1}
+.presets button{min-height:40px;padding:5px 9px;font-size:.88rem}
+.presets button[aria-pressed=true],.timeBox:hover{color:var(--mint);background:#113c39;border-color:#2a977b}
+.shiftRow{grid-column:1/-1}
+.shiftRow .iconbtn{flex:none}
+.timeBox{justify-content:space-between;padding:10px 15px;gap:5px}
+.timeBox b{color:var(--mint);font:600 1.55rem var(--num)}
+.forecast{padding:15px;background:linear-gradient(110deg,#102f36,#0a1727);border:1px solid #1e494c;border-radius:14px;font-size:.93rem}
+.strip{background:#2a3a50;position:relative;overflow:hidden;height:10px;border-radius:7px;margin:12px 0 7px}
+.strip i{position:absolute;top:0;bottom:0}.strip .paid{background:linear-gradient(90deg,#21cfa8,#67f1bf)}.strip .pause{background:#f2bc62}
+.advanced{border-top:1px solid var(--line);padding-top:10px}
+.advanced summary{color:#aac1dc;font-size:.92rem;cursor:pointer;padding:6px 0}
+.advanced[open] summary{margin-bottom:12px}
+.picker{width:min(94%,390px)}
+.dial{position:relative;justify-content:center;margin:0 0 17px;background:#091525;border-radius:15px;isolation:isolate;font:600 1.6rem var(--num)}
+.dial:before{content:'';position:absolute;inset:calc(50% - 22px) 8px;border-radius:9px;background:#154038;z-index:-1}
+.wheel{height:220px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;flex:1;padding:88px 0;mask-image:linear-gradient(transparent,#000 36%,#000 64%,transparent)}
+.wheel::-webkit-scrollbar{display:none}
+.wheel button{display:flex;height:44px;width:100%;scroll-snap-align:center;color:#87a0bb;font-weight:500}
+.wheel .chosen,.dial b{color:var(--mint)}
+.adjust input{flex:1;text-align:center;font:600 1.28rem var(--num);padding:4px}
+.picker .small{margin-top:8px}
+.picker .actions button{flex:1}
+@media(max-height:570px){.wheel{height:132px;padding:44px 0}.picker .dialogbody{padding:12px}.picker .actions{margin-top:10px}}
+/* Personal dashboard */
+.bonusLink{gap:3px;font-size:.84rem;min-height:30px;position:relative;z-index:1}
+.bonusLink .ico{width:16px}
+.bonusLedger{display:grid;gap:14px;min-width:0}
+.bonusLedger h3{color:var(--dim);font-size:.9rem}
+.receipt{display:grid;grid-template-columns:minmax(0,1fr) auto 36px 36px;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.receipt small{display:block}.receipt p{overflow-wrap:anywhere}
+.receipt .gold{font-family:var(--num);overflow-wrap:anywhere}
+.receipt .ico{width:17px}
+#monthCash,.heroAmount{overflow-wrap:anywhere}
+@media(max-width:500px){
+ #monthCash.tight{font-size:clamp(1rem,4.4vw,1.3rem)}
+ .receipt{grid-template-columns:minmax(0,1fr) 36px 36px}
+ .receipt .gold{grid-row:2;grid-column:1/-1}
+ .bonusLedger{gap:10px}
+}
+#progress{position:relative;isolation:isolate;width:48px;height:48px;font-size:.79rem;font-weight:600;margin:-8px 0;border-radius:50%;background:conic-gradient(var(--mint) var(--percent,0%),#263a50 0)}
+#progress:before{content:'';position:absolute;inset:4px;background:var(--card);border-radius:50%;z-index:-1}
+#estimate{font-size:.81rem;margin-top:3px;overflow-wrap:anywhere}
+.mybar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 22px;margin-bottom:20px;background:linear-gradient(105deg,#142335,#101b2b)}
+.mybar .badge{width:42px;height:42px}
+#exchange{overflow-wrap:anywhere}
+#floating{position:fixed;bottom:24px;right:4%;z-index:5}
+#floating .btn{border-radius:24px;box-shadow:0 5px 24px #0006}
+.heroAmount span{display:inline-block}
+.shower,.burst{pointer-events:none;z-index:12;overflow:hidden}
+.shower{position:fixed;inset:0}
+.burst{position:absolute;top:15%;left:5%;width:26%;height:40%}
+.shower i,.burst i{position:absolute;top:-40px;animation:rain 1.8s ease-in both}
+.burst i{top:65%;animation:floatCoin .85s ease-out both}
+@keyframes rain{to{transform:translate(var(--drift),112vh) rotate(540deg)}}
+@keyframes floatCoin{from{opacity:0}25%{opacity:1}to{transform:translate(var(--drift),-85px) rotate(120deg);opacity:0}}
+.goodsForm{margin-top:12px;align-items:flex-end}
+.goodsForm label{flex:1}
+.goodsForm label:last-child{flex:.65}
+.product{padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.product .amounts{margin-left:auto;text-align:right}
+.product .iconbtn{flex:none}
+#goodsList{margin:4px 0 18px}
+#posterPreview{display:block;width:min(100%,42dvh);margin:12px auto 18px;border-radius:14px;image-rendering:auto}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:7px;margin:14px 0 10px}
+.heat button{height:46px;border-radius:8px;position:relative;background:#1a2a40;font:600 1rem var(--num);border:1px solid transparent}
+.heat button.level1{background:#254b54}
+.heat button.level2{background:#1c615d}
+.heat button.level3{background:#137368}
+.heat button.level4{background:#239982;color:#061a1c;box-shadow:inset 0 -4px #37cda3}
+.heat button.level4[aria-pressed=true]{color:#061a1c}
+.heat button[aria-pressed=true]{border-color:var(--mint);outline:1px solid var(--mint);color:white}
+.heat button i{position:absolute;bottom:6px;right:5px;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.heat button .ico{position:absolute;left:2px;top:2px;width:13px;height:13px;color:var(--mint)}
+.daily{margin:20px 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+@media(min-width:851px) and (max-width:1140px){.cards .calendar{width:48px;right:12px;top:21px;height:60px}.calendar b{font-size:1.4rem}#payLeft{font-size:1.46rem;margin-top:22px}}
+@media(max-width:700px){
+ .settings input:not([type=checkbox]),.settings select,.goodsForm input{font-size:16px}
+ .timeBox{flex-direction:column;padding:6px 2px;gap:2px}
+ .timeBox b{font-size:1.42rem}
+ .presets{gap:5px}.presets button{font-size:.8rem;padding:5px 7px}
+ .forecast{padding:10px;font-size:.82rem}.forecast small{font-size:.77rem}
+ .forecast .between{gap:5px}
+ .settings .days{gap:4px}.settings .days button{font-size:.75rem;padding:10px 0}
+ .settings .tabbar{margin-bottom:14px}
+ .settings .dialogbody>.actions{margin-top:13px;padding:10px 0}
+ .settings .actions button{flex:1}
+ #progress{width:35px;height:35px;flex:none;font-size:.68rem;margin:-4px 0}
+ #progress:before{inset:3px}
+ .mybar{padding:14px;margin-bottom:12px}
+ .mybar .row:last-child{width:100%;gap:6px}
+ .mybar button{flex:1;padding:0 6px;font-size:.8rem;gap:5px}
+ .mybar button .ico{width:15px}
+ #floating{bottom:calc(78px + env(safe-area-inset-bottom))}
+ #floating button{padding:0 12px;font-size:.85rem}
+ .burst{width:68%;top:2%}
+ .heat{gap:4px}.heat button{height:40px;font-size:.9rem}.heat button .ico{width:10px;height:10px}
+ #dayDetail .data{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ #dayDetail .data>div{border:0;padding:0}
+ .goodsForm input{padding:8px}
+}
+@media(max-width:400px){
+ .settings .dialogbody{padding:13px 12px 0}
+ .settings .tabbar button{font-size:.78rem}
+ .mybar button .ico{display:none}
+ .adjust .btn{padding:0 8px}
+ .cards .cardline{font-size:.78rem}
+ #progress{width:31px;height:31px;font-size:.62rem}
+ .cards .card{padding:14px 9px}
+ .cards .calendar{width:48px;right:12px}
+}
+/* Journal */
+nav{gap:clamp(14px,2vw,30px)}
+.navShort{display:none}
+.jrGrid{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(345px,1fr);gap:20px;align-items:start}
+.jrEditor,.jrGrid aside{min-width:0}
+.jrEditor{background:linear-gradient(155deg,#14263a,#111b2b 42%)}
+.jrTools{gap:8px}
+.jrEditor .row,.jrCalendar .row{flex-wrap:wrap}
+#jrDate{width:auto;max-width:100%;height:36px;padding:5px 8px;color:#c2d4e9;font-size:.88rem}
+#jrStar{font-size:.9rem;color:var(--dim);min-height:36px}
+#jrStar[aria-pressed=true]{color:var(--gold)}
+#jrStar[aria-pressed=true] svg{fill:#66552c}
+.jrNumbers{margin:20px 0 24px;padding:16px;background:#0a1626;border:1px solid #1e3549;border-radius:14px}
+.jrNumbers .digit{font-size:clamp(1.05rem,1.9vw,1.42rem)}
+.jrNumbers .data>div+div{padding-left:14px}
+.jrReceipt{margin-top:10px}.jrReceipt button{min-height:30px}.jrReceipt .ico{width:17px}
+.jrNumbers .gold{display:inline-flex;margin-top:6px}
+.jrMoods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:13px 0 16px}
+.jrMoods button,.jrTags button{background:#172639;border:1px solid #2b3e54;border-radius:12px;color:#b9cbe1}
+.jrMoods button{padding:11px 0 9px;flex-direction:column;font-size:.84rem;gap:5px}
+.jrMoods span{font-size:1.8rem;line-height:1.25;transition:transform .18s}
+.jrMoods button:hover span,.jrMoods button[aria-pressed=true] span{transform:translateY(-2px) scale(1.1)}
+.jrTags{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.jrTags button{font-size:.8rem;border-radius:18px;padding:5px 12px;min-height:33px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.jrTags .ico{width:14px;height:14px}
+.jrTags .tweak{border-style:dashed;background:transparent}
+.jrMoods button[aria-pressed=true],.jrTags button[aria-pressed=true],.jrMoods button:hover,.jrTags button:hover{background:#123c39;color:var(--mint);border-color:#2e9679}
+.jrBody span{font-weight:600;font-size:1rem;color:var(--text)}
+#jrBody,#jrLetter{font:inherit;font-size:1rem;line-height:1.9;resize:vertical;display:block;min-height:155px;max-height:60vh;width:100%;border-radius:12px;padding:14px 16px;color:var(--text);background:#0a1524;border:1px solid #2a415a}
+#jrBody::placeholder,#jrLetter::placeholder{color:#8299b3}
+.jrFoot{margin:9px 0 17px}
+.jrActions{border-top:1px solid var(--line);padding-top:18px}
+.jrMonth{margin:16px 0 8px}
+.jrMonth button{font:1.4rem var(--num)}
+.jrCalendar .heat{gap:5px}
+.jrCalendar .heat button{height:49px;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.jrCalendar .heat b{font-size:1rem;line-height:1}
+.jrCalendar .heat button[aria-pressed=true]{background:#124039}
+.jrCalendar .heat button:hover:not(:disabled){background:#215055}
+.jrCalendar .heat i{top:4px;right:4px;width:5px;height:5px}
+.jrReport .between,.jrHistory .between{margin-bottom:14px}
+.jrReport p{overflow-wrap:anywhere}
+.jrBar{display:grid;grid-template-columns:90px 1fr 50px;align-items:center;gap:10px;margin:10px 0;font-size:.9rem}
+.jrBar small{text-align:right}
+.jrNote,.afterPunch{border:1px solid #215151;border-radius:12px;color:#b6ecd9;background:#102e36;padding:10px 14px;font-size:.9rem}
+.jrNote{display:flex;align-items:center;gap:12px;margin-top:14px}
+.afterPunch{margin-bottom:18px}
+.jrHistory{margin-top:20px}
+.jrFilters{margin:16px 0}
+.jrResult{display:grid;justify-content:stretch;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:14px 0;white-space:normal;overflow-wrap:anywhere}
+.jrResult b{color:var(--mint)}
+.jrResult span,.jrPaper{white-space:pre-wrap;overflow-wrap:anywhere}
+.jrPaper{background:#0a1524;border-radius:12px;padding:18px;color:var(--text)}
+.jrRead .jrPaper{font-size:1.03rem;line-height:1.9;max-height:45dvh;overflow:auto}
+.jrReadTags{display:flex;flex-wrap:wrap;gap:8px;color:var(--mint);font-size:.9rem;margin-bottom:12px;overflow-wrap:anywhere}
+.jrRead .jrNumbers{margin:12px 0}.jrRead .digit{font-size:1.05rem}
+.jrRead .actions{gap:8px}.jrRead .btn{padding:0 12px}
+.jrVersions{margin:-5px 0 16px}.jrVersions button{color:var(--mint)}
+.jrLocked{display:grid;justify-items:center;gap:16px;width:min(440px,100%);margin:7vh auto}
+.jrLocked label,.jrLocked button{width:100%}
+.jrLocked .badge{width:56px;height:56px;border-radius:18px}
+@media(max-width:1100px){nav{gap:16px}nav button{font-size:.9rem;gap:5px}.jrGrid{gap:14px}.jrNumbers .data>div+div{padding-left:9px}}
+@media(max-width:950px){.jrGrid{grid-template-columns:1fr}.jrGrid aside{grid-template-columns:1fr 1fr;align-items:start}.jrTools{justify-content:flex-end}}
+@media(max-width:850px){nav{gap:6px}.jrTools{justify-content:flex-start}.title:has(.jrTools){flex-wrap:wrap}}
+@media(max-width:700px){
+ nav{gap:0}nav button{font-size:.76rem}
+ .navFull{display:none}.navShort{display:block}
+ .jrGrid aside{grid-template-columns:1fr}.jrTools{gap:6px}.jrTools .btn{padding:0 10px;font-size:.82rem}
+ .jrTools .ico{width:14px}.jrNumbers{padding:12px 8px;margin:14px 0 18px}.jrNumbers .digit{font-size:clamp(.91rem,4.1vw,1.14rem)}
+ .jrNumbers small,.jrFoot small{font-size:.78rem}
+ .jrMoods{gap:5px}.jrMoods button{font-size:.72rem;border-radius:10px}.jrMoods span{font-size:1.4rem}
+ .jrTags button{padding:5px 10px}.jrHistory{margin-top:14px}.jrActions{gap:8px}
+ .jrEditor .row{gap:6px}.jrEditor h2{font-size:1rem}.jrCalendar .heat button{height:44px}
+ .jrCalendar .heat i{right:2px;top:2px}#jrDate{font-size:16px}
+}
+@media(max-width:360px){.jrMoods{grid-template-columns:repeat(3,1fr)}.jrEditor{padding:12px}.jrTools .ico{display:none}.jrActions .btn{padding:0 10px}}
+nav{gap:clamp(12px,1.5vw,23px)}
+.wishSummary,.wishEmpty{background:linear-gradient(112deg,#103635,#112037 65%,#221f38)}
+.wishSummary,.wishStrip{margin-bottom:20px}
+.wishSummary p{margin-top:16px;font-size:.86rem}
+.wishStrip{display:flex;width:100%;padding:14px 22px;border:1px solid #294553;background:#102334;border-radius:14px;gap:16px;justify-content:flex-start}
+.wishStrip span:first-child{overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.wishStrip .track{flex:1;min-width:30px}
+.wishStrip b,.wishCard strong{color:var(--mint)}
+.wishCard{display:flex;flex-direction:column;gap:14px;background:linear-gradient(155deg,#192c41,#101a2a 75%)}
+.wishCard .row{min-width:0}
+.wishCard .iconbtn{flex:none}
+.wishCard h2,.wishCard b,.wishRow b{overflow-wrap:anywhere}
+.wishCard b{font-size:1.27rem}
+.wishCard .track{height:9px}
+.wishCard p{flex:1}
+.wishCard .primary{width:100%}
+.wishIcon{font-size:1.95rem;line-height:1.5}
+.wishWall{margin:28px 0 16px}
+.wishWall h2{display:flex;align-items:center;gap:9px;color:var(--gold)}
+.wishDone{border-color:#60502f;background:linear-gradient(150deg,#302a23,#161e2b)}
+.wishDone .track i{background:linear-gradient(90deg,#c78934,#ffe19a)}
+.wishDone strong{color:var(--gold)}
+.wishRow{padding:12px 0;border-bottom:1px solid var(--line)}
+.wishRow b{margin-left:auto}
+.wishEmpty p{margin:8px 0 20px}
+.wishEmpty img{width:88px;height:65px;margin:10px 0}
+.dialogbody h2{overflow-wrap:anywhere;min-width:0}
+@media(min-width:851px) and (max-width:1160px){nav .ico{display:none}nav button{font-size:.86rem}nav{gap:12px}}
+@media(min-width:851px) and (max-width:990px){nav .navFull{display:none}nav .navShort{display:block}nav{gap:19px}}
+@media(max-width:850px){nav{gap:3px}nav button{font-size:.82rem}}
+@media(max-width:700px){
+ nav{gap:0}nav button{font-size:.74rem}
+ .wishGrid{grid-template-columns:minmax(0,1fr)}.wishStrip{padding:12px;gap:8px;margin-bottom:12px;font-size:.87rem}
+ .wishStrip small{font-size:.76rem}.wishSummary .digit{font-size:1.05rem}
+ .wishSummary .data>div:nth-child(2){flex:1.45}.wishSummary small{font-size:.76rem}
+ .wishCard{gap:11px}.wishSummary{margin-bottom:14px}
+}
+.jrPaperEntry{padding:15px 0;border-bottom:1px solid var(--line)}
+.jrPaperEntry .jrPaper{margin:10px 0}
+.jrPaperEntry .jrReadTags{margin:9px 0}
+.jrPaperEntry .row{gap:14px}
+.jrCalendar .heat .jrTotal{position:absolute;top:2px;left:3px;color:var(--mint);font-size:.65rem;line-height:1}
+.jrRead .jrNumbers{margin-bottom:0}
+@media(max-width:410px){.jrCalendar .heat .jrTotal{top:auto;bottom:2px;left:1px;font-size:.55rem}}</style>
 </head>
 <body>
 <header><div class="container top"><button class="brand" data-go="home" aria-label="薪跳加速首页"><svg viewBox="0 0 42 30" fill="currentColor" aria-hidden="true"><path d="M16 4h12v3h6v4h4v3h4v5h-5v4h-6v3H17v-4h-5v-3H9v4H3v-5h3v-6H3V7h6v4h4V8h3z"/><path d="M19 4V1h8v4H15v3H5V5h6V4zM0 13h9v3H0zm9 11h9v3H9z" fill="#27c9aa"/><path d="M29 11h4v5h-4z" fill="#071b2a"/><path d="M21 16h5v3h-5v3h-4v-6z" fill="#0ea68e"/></svg>薪跳加速</button>
@@ -575,7 +814,10 @@ const button=(action,label,ic='',cls='btn')=>'<button class="'+cls+'" data-act="
 const ib=(action,ic,label,cls='iconbtn')=>'<button data-act="'+action+'" class="'+cls+'" aria-label="'+label+'" title="'+label+'">'+icon(ic)+'</button>';
 const badge=(ic,color='mint')=>'<span class="badge '+color+'">'+icon(ic)+'</span>';
 const main=$('main'),modal=$('modal'),keyName=location.protocol==='file:'?'paypulse.aquarium.offline.v1':'paypulse.app.v1';
-const menus={home:'收入看板',fish:'摸鱼中心',tank:'像素水族馆',chart:'数据统计',trophy:'成就'};
+paths.diary='M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14M5 9h4m-4 4h4m6-4h4m-4 4h4';
+paths.wishes='M12 21 3 12a6 6 0 0 1 9-8 6 6 0 0 1 9 8z';
+const menus={home:'收入看板',fish:'摸鱼中心',tank:'像素水族馆',diary:'打工日记',wishes:'愿望清单',chart:'数据统计',trophy:'成就'};
+const shortMenus={home:'看板',fish:'摸鱼',tank:'鱼缸',diary:'日记',wishes:'愿望',chart:'统计',trophy:'成就'};
 const activities=[['玩手机','phone'],['带薪如厕','wc'],['喝水','water'],['聊天','chat'],['发呆','cup'],['浏览网页','web'],['假装工作','work'],['拉伸','stretch'],['思考人生','star']];
 const fresh=()=>({version:1,config:defaults(),sessions:[],active:null,spent:0,fish:['橘子','柠檬','蓝莓','蜜桃'].map((name,i)=>({name,type:i,id:i+1})),decor:['chest']});
 let data=fresh(),persistent=true,view='home',model,now=new Date(),period='week',offset=0,toastId=0,cal={},audioContext;
@@ -605,24 +847,30 @@ function quickStart(){
  return data.active?button('finish','结束摸鱼','stop','btn primary'):button('choose','开始摸鱼','fish','btn primary')
 }
 function header(){
- $('nav').innerHTML=Object.entries(menus).map(([k,v])=>'<button data-go="'+k+'" class="'+(view===k?'active':'')+'" '+(view===k?'aria-current="page"':'')+'>'+icon(k)+v+'</button>').join('');
+ $('nav').innerHTML=Object.entries(menus).map(([k,v])=>'<button data-go="'+k+'" class="'+(view===k?'active':'')+'" aria-label="'+v+'" '+(view===k?'aria-current="page"':'')+'>'+icon(k)+'<span class="navFull">'+v+'</span><span class="navShort">'+shortMenus[k]+'</span></button>').join('');
  $('tools').innerHTML='<button class="coinpill" data-go="tank" title="鱼币余额 · 进入水族馆" aria-label="鱼币余额 '+balance()+'">'+coin+balance()+'</button><i class="divider"></i>'+ib('full','expand','切换全屏')+ib('settings','settings','个性设置');
  $('storage').innerHTML=icon('shield')+(persistent?'数据仅保存在本机':'浏览器存储不可用，请导出备份')+(!cfg.configured?'　·　示例薪资':'');
 }
 function render(){
  now=new Date();cal={};header();document.title='薪跳加速 · '+menus[view];
- main.innerHTML=({home:dashboard,fish:fishPage,tank:tankPage,chart:statsPage,trophy:trophyPage})[view]();
+ main.innerHTML=({home:dashboard,fish:fishPage,tank:tankPage,diary:journalPage,wishes:wishesPage,chart:statsPage,trophy:trophyPage})[view]();
  if($('ocean'))mountSea(view==='home');
+ mountPersonal();
  tick(true)
 }
-function go(k){if(!Object.hasOwn(menus,k))return;modal.close();view=k;offset=0;render();window.scrollTo(0,0)}
+function go(k){
+ if(!Object.hasOwn(menus,k))return;
+ if(view==='diary'&&k!=='diary')leaveJournal();
+ if(k==='diary'&&view!=='diary')journalDay??=key(new Date());
+ modal.close();view=k;offset=0;render();window.scrollTo(0,0)
+}
 function title(name,sub,action=''){return '<div class="title"><div><h1>'+name+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
 function gridData(arr){
  return '<div class="data">'+arr.map(([k,v,id='',cls=''])=>'<div><small>'+k+'</small><div class="digit '+cls+'" id="'+id+'">'+v+'</div></div>').join('')+'</div>'
 }
 function tinyChart(){
  let start=month(now),days=diff(now,start)+1,list=[];
- for(let i=0;i<days;i++)list.push(model.total(start,i===days-1?now:add(start,i+1)).cash);
+ for(let i=0;i<days;i++)list.push(incomeTotal(start,i===days-1?now:add(start,i+1)).cash);
  let max=Math.max(...list,1),line='M0 52 '+list.map((v,i)=>'L'+(i+1)*112/days+' '+(51-44*v/max)).join(' ');
  return '<svg viewBox="0 0 116 58" class="spark" aria-hidden="true"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a18aff" stop-opacity=".3"/><stop offset="1" stop-color="#8b73ef" stop-opacity="0"/></linearGradient></defs><path d="'+line+' V58H0Z" fill="url(#fade)"/><path d="'+line+'" stroke="#a996ff" fill="none" stroke-width="2.3" stroke-linejoin="round"/><circle cx="112" cy="'+(51-44*list.at(-1)/max)+'" r="3.3" fill="#c4b7ff"/></svg>'
 }
@@ -631,20 +879,22 @@ function bars(points,unit='cash'){
  return '<div class="bars">'+points.map(({label,v,today})=>'<div tabindex="0" class="bar '+(today?'today':'')+'"><span class="tip">'+(unit==='cash'?money(v):timeText(v))+'</span><i class="barFill" style="height:'+v/max*76+'%"></i>'+label+'</div>').join('')+'</div>'
 }
 function recent(){
- return bars(Array.from({length:7},(_,i)=>{let d=add(now,i-6);return {label:i===6?'今天':wday(d),today:i===6,v:model.total(d,i===6?now:add(d)).cash}}))
+ return bars(Array.from({length:7},(_,i)=>{let d=add(now,i-6);return {label:i===6?'今天':wday(d),today:i===6,v:incomeTotal(d,i===6?now:add(d)).cash}}))
 }
 function dashboard(){
  return `<section class="hero">${tankHtml(true)}
  <div class="heroCopy"><div class="row meta"><button class="pill" data-act="timers" title="更多倒计时" id="status"><i></i><span id="statusText"></span></button><span id="day"></span><button data-act="timers" title="更多倒计时" id="time"></button></div>
  <div class="row heroLabel">${data.active?safe(data.active.name)+' · 摸鱼中':'今日已赚'}${ib('privacy',cfg.hidden?'hide':'eye',cfg.hidden?'显示金额':'隐藏金额')}</div>
  <div class="heroAmount" id="amount"></div><div class="row rate"><span class="row mint">${icon('trend')}<span id="secPay"></span></span><i class="divider"></i><span id="hourPay"></span></div>
- <div class="actions">${quickStart()}${button('salary','薪资设置','tune')}</div></div></section>
+ <div class="actions">${quickStart()}${cfg.configured?button('salary','薪资设置','tune'):button('guide','首次设置','tune')}</div></div></section>
  <section class="grid cards"><article class="card"><div class="cardline"><button data-act="schedule" class="row">${badge('clock')}<span id="clockLabel">下班倒计时</span></button><button class="mint" data-act="timers" title="更多倒计时" id="progress"></button></div>
  <div class="number" id="countdown"></div><div class="track"><i id="filled"></i></div><div class="times"><span id="am"></span><span id="pm"></span></div></article>
  <article class="card"><div class="cardline"><span class="row">${badge('wallet','violet')}本月已赚</span>${button('salary',cfg.configured?cfg.tax:'示例','','tweak')}</div>
- <div class="number" id="monthCash"></div><div class="sub row" id="monthInfo"></div>${tinyChart()}</article>
+ <div class="number" id="monthCash"></div><div class="sub row" id="monthInfo"></div>${button('bonus-list','记奖金','add','tweak gold bonusLink')}${tinyChart()}</article>
  <article class="card"><div class="cardline"><button class="row" data-act="payday">${badge('date','gold')}距离发薪</button></div>
- <div class="number" id="payLeft"></div><button class="sub" id="payInfo" data-act="payday"></button><div id="payDate"></div></article></section>
+ <div class="number" id="payLeft"></div><button class="sub" id="payInfo" data-act="payday"></button><div id="payDate"></div><div id="estimate" class="sub gold"></div></article></section>
+ ${personalBar()}
+ ${wishStrip()}
  <section class="lower"><article class="panel"><div class="between panelhead"><h2>${icon('fish')}今日摸鱼</h2><button class="tweak" data-go="fish">摸鱼记录</button></div>
  ${gridData([['累计时长','','restMs'],['摸鱼收入','','restCash','mint'],['赚取鱼币','','restCoins','gold']])}
  <div class="quick">${[1,2,4].map((i,n)=>button('start-'+i,['带薪如厕','喝口水','发会呆'][n],activities[i][1],'')).join('')}</div></article>
@@ -652,29 +902,37 @@ function dashboard(){
 }
 function tick(force=false){
  now=new Date();
- if(cal.key&&cal.key!==key(now)){render();return}
- if(!cal.key){cal.key=key(now);cal.accrued=model.total(month(now),midnight(now)).cash;cal.days=0;for(let i=month(now);i<=now;i=add(i))if(model.plan(i).length)cal.days++}
+ if(cal.key&&cal.key!==key(now)){if(selectedDay===cal.key)selectedDay=key(now);render();return}
+ if(!cal.key){
+  cal.key=key(now);cal.accrued=incomeTotal(month(now),midnight(now)).cash;
+  cal.todayBonus=receiptTotal(midnight(now),add(now));
+  cal.days=0;for(let i=month(now);i<=now;i=add(i))if(model.plan(i).length)cal.days++
+ }
  const s=model.state(now);
- if(cal.status&&cal.status!==s.status&&s.status==='已下班'){toast('今天辛苦了，下班快乐！');beep()}
+ updatePersonal(s);
+ if(view==='diary'&&journalBook&&!lockRequested&&cal.journalSec!==now.getSeconds()){
+  cal.journalSec=now.getSeconds();refreshJournalNumbers()
+ }
  cal.status=s.status;
  if(view==='home'){
-  let p=pct(s.today.ms,s.full),amount=s.today.cash;
+  let p=pct(s.today.ms,s.full),amount=s.today.cash+cal.todayBonus;
   put('statusText',s.status);$('status').classList.toggle('idle',!s.active);put('day',md(now)+' '+wday(now));put('time',hms(now));
   let str=cfg.hidden?money(amount):'<small>¥</small>'+fmt(amount);
   if(data.active)str=clock(+now-data.active.start);
-  if(cal.amount!==str){$('amount').innerHTML=str;$('amount').classList.toggle('wide',str.replace(/<[^>]+>/g,'').length>9);cal.amount=str}
+  if(cal.amount!==str){drawAmount(str,amount);$('amount').classList.toggle('wide',str.replace(/<[^>]+>/g,'').length>9);cal.amount=str}
   let running=data.active?sumParts(session(+now).parts).cash:0;
   put('secPay',data.active?'本次 '+money(running):'+'+money((s.active?.rate||0)/3600,4)+' / 秒');
   put('hourPay',data.active?'今日 '+money(amount):'时薪 '+money(s.rate));
   put('clockLabel',s.started?'下班倒计时':'上班倒计时');put('countdown',s.deadline?clock(s.deadline-now):'暂无排班');
-  put('progress',p+'%');$('filled').style.width=p+'%';
+  put('progress',p+'%');$('progress').style.setProperty('--percent',p+'%');$('filled').style.width=p+'%';
   put('am',s.first?hhmm(new Date(s.first)):s.upcoming?'下次上班':'休息日');
   put('pm',s.last?(key(new Date(s.last))!==key(s.day)?'次日 ':'')+hhmm(new Date(s.last)):s.upcoming?md(new Date(s.upcoming.start))+' '+hhmm(new Date(s.upcoming.start)):'');
-  let m=cal.accrued+model.total(midnight(now),now).cash;
+  let m=cal.accrued+model.total(midnight(now),now).cash+cal.todayBonus;
   put('monthCash',money(m));$('monthCash').classList.toggle('tight',money(m).length>11);
   put('monthInfo','已排班 '+cal.days+' 天');
   if(!cal.pay||cal.pay.when<now||force){
    cal.pay=model.payday(now);
+   put('estimate',estimatePay(cal.pay));
    if(cal.pay){
     let d=new Date(cal.pay.when);
     $('payDate').innerHTML='<div class="calendar"><span>'+(d.getMonth()+1)+' 月</span><b>'+pad(d.getDate())+'</b></div>';
@@ -693,7 +951,11 @@ function tick(force=false){
   if(data.active){put('ongoing',clock(+now-data.active.start));put('currentPay',money(sumParts(session(+now).parts).cash))}
   put('paidHint',s.active?'当前为计薪时段，摸鱼收入已计入工资。':'当前不计薪，摸鱼依然可以赚鱼币。')
  }
- if(view==='chart'&&(force||offset===0&&cal.sec!==now.getSeconds())){cal.sec=now.getSeconds();refreshStats()}
+ if(view==='chart'&&(force||cal.sec!==now.getSeconds())){
+  cal.sec=now.getSeconds();
+  if(force||offset===0)refreshStats();
+  if(!force&&selectedDay===key(now))refreshDay()
+ }
 }
 function activityGrid(){return '<div class="choicegrid">'+activities.map(([k,i],idx)=>button('start-'+idx,k,i,'choice')).join('')+'</div><div class="row" style="margin-top:15px"><input id="custom" placeholder="自定义摸鱼方式" aria-label="自定义摸鱼方式" maxlength="12">'+button('custom','开始','add','btn primary')+'</div>'}
 function choose(){
@@ -708,9 +970,9 @@ function start(name){
 function finish(){
  if(!data.active)return;
  let end=Date.now();if(end<data.active.start){toast('本机时间早于开始时间，请检查时钟');return}
- let s=session(end),before=report(data.sessions),oldAwards=awards(before).filter(a=>a[2]>=a[3]).length;
+ let s=session(end),before=report(data.sessions),oldAwards=new Set(awards(before).filter(a=>a[2]>=a[3]).map(a=>a[0]));
  data.sessions.push(s);data.active=null;save();beep();render();
- let a=report(data.sessions),r=report([s]),award=awards(a).filter(v=>v[2]>=v[3]).slice(oldAwards);
+ let a=report(data.sessions),r=report([s]),award=awards(a).filter(v=>v[2]>=v[3]&&!oldAwards.has(v[0]));
  popup('摸鱼结算','<div class="center">'+fishImg(0)+'<h2>'+safe(s.name)+'</h2><div class="timer mint">'+clock(r.ms)+'</div><p>'+(r.ms<60000?'短暂放空，也是一种充电。':r.ms<15*60000?'劳逸结合，节奏刚刚好。':'小鱼已经记住你的样子了。')+'</p></div><div style="margin:24px 0">'+gridData([['本次收入',money(r.cash)],['获得鱼币','+'+(a.coins-before.coins),'','gold'],['今日累计',timeText(report(data.sessions,+midnight(now)).ms)]])+'</div><div class="hint">计薪时长 '+timeText(r.paid)+' · 累计摸鱼 '+timeText(a.ms)+'<br>距下一枚鱼币还差 '+Math.ceil((60000-a.ms%60000)/1000)+' 秒。'+(award.length?'<br>新成就已解锁，去成就页看看吧！':'')+'</div><div class="actions"><button class="btn" data-go="tank">去养鱼</button>'+button('close','完成','check','btn primary')+'</div>')
 }
 function historyHTML(rows){
@@ -753,13 +1015,14 @@ function statsPage(){
  '<div class="stack"><article class="panel"><div class="between wrap">'+button('prev','上一期','','btn compact')+'<b>'+text+'</b><button class="btn compact" data-act="next" '+(!offset?'disabled':'')+'>下一期</button></div></article><div class="grid" id="statgrid"></div><article class="panel"><h2 style="margin-bottom:16px">休息方式</h2><div id="cats"></div></article><article class="panel"><h2>本期记录</h2>'+historyHTML(data.sessions.filter(s=>s.end>from&&s.start<to))+'</article><div class="hint">跨天记录按时间分段统计，列表显示整次结算。摸鱼收入属于工资的一部分，不会重复计入。</div></div>'
 }
 function refreshStats(){
- let [a,b]=bounds(),t=Math.min(+b,+now),r=report(live(),+a,t),work=model.total(+a,t),year=model.total(new Date(now.getFullYear(),0,1),now);
+ let [a,b]=bounds(),t=Math.min(+b,+now),r=report(live(),+a,t),work=incomeTotal(+a,t),year=incomeTotal(new Date(now.getFullYear(),0,1),now);
  let items=[['本期收入',money(work.cash),'mint'],['计薪时长',clock(work.ms)],['计薪内摸鱼占比',pct(r.paid,work.ms)+'%'],['摸鱼收入',money(r.cash),'mint'],['摸鱼时长',clock(r.ms)],['摸鱼次数',r.count+' 次'],['最长单次',timeText(r.longest)],['偏好方式',safe(r.fav||'暂无')],['今年已赚',money(year.cash),'violet']];
+ if(work.bonus)items[0][0]='本期收入（含一次性奖金 '+money(work.bonus)+'）';
  $('statgrid').innerHTML=items.map(([label,value,cls])=>'<div class="panel"><small>'+label+'</small><div class="big '+(cls||'')+'">'+value+'</div></div>').join('');
  $('cats').innerHTML=[...r.cats].sort((a,b)=>b[1].ms-a[1].ms).map(([n,c])=>'<div style="margin-top:12px"><div class="between"><b>'+safe(n)+'</b><small>'+c.n+' 次 · '+timeText(c.ms)+'</small></div><div class="track" style="margin-top:8px"><i style="width:'+pct(c.ms,r.ms)+'%"></i></div></div>').join('')||'<p>本期还没有摸鱼记录。</p>'
 }
 function awards(r){
- return [['初入江湖','首次完成摸鱼，解锁星光神仙鱼',r.count,1,'fish'],['水分充足','累计喝水 100 次',r.cats.get('喝水')?.n||0,100,'water'],['厕所股东','带薪如厕累计 10 小时',(r.cats.get('带薪如厕')?.ms||0)/HOUR,10,'wc'],['薪水小偷','摸鱼收入达到 1,000 元',r.cash,1000,'wallet'],['摸鱼宗师','摸鱼累计 100 小时',r.ms/HOUR,100,'trophy'],['鱼缸管家','养到 8 条小鱼',data.fish.length,8,'tank']]
+ return [['初入江湖','首次完成摸鱼，解锁星光神仙鱼',r.count,1,'fish'],['水分充足','累计喝水 100 次',r.cats.get('喝水')?.n||0,100,'water'],['厕所股东','带薪如厕累计 10 小时',(r.cats.get('带薪如厕')?.ms||0)/HOUR,10,'wc'],['薪水小偷','摸鱼收入达到 1,000 元',r.cash,1000,'wallet'],['摸鱼宗师','摸鱼累计 100 小时',r.ms/HOUR,100,'trophy'],['鱼缸管家','养到 8 条小鱼',data.fish.length,8,'tank'],...personalAwards()]
 }
 function trophyPage(){
  let list=awards(report(data.sessions));
@@ -768,6 +1031,7 @@ function trophyPage(){
 }
 function boss(){
  if(modal.open)modal.close();
+ if(view==='diary'&&journalKey){leaveJournal();render()}
  let c=$('cover');c.hidden=!c.hidden;
  if(!c.hidden){
   $('sheet').innerHTML=Array.from({length:13*60},(_,i)=>'<span>'+(i<13?(i?String.fromCharCode(64+i):''):i%13?'':i/13)+'</span>').join('');document.title='工作表 1'
@@ -778,12 +1042,16 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&['newName','custom'].includes(e.target.id)){e.preventDefault();modal.querySelector('[data-act^="rename-"],[data-act="custom"]').click()}
   return
  }
+ if(e.target.closest?.('input,textarea,select,[contenteditable]')||e.isComposing)return;
  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.code==='KeyB'||(e.key==='Escape'&&!$('cover').hidden)))boss()
 });
 document.addEventListener('click',async e=>{
  let b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.go)return go(b.dataset.go);
  let k=b.dataset.act;if(!k)return;
+ if(k.startsWith('jr-'))return journalAction(k.slice(3));
+ if(k.startsWith('bonus-'))return bonusAction(k);
+ if(k.startsWith('wish-'))return wishAction(k);
  let [op,val]=k.split('-');
  switch(op){
  case 'close':return modal.close();
@@ -805,11 +1073,11 @@ document.addEventListener('click',async e=>{
  case 'period':period=val;offset=0;return render();
  case 'prev':offset--;return render();
  case 'next':offset=Math.min(0,offset+1);return render();
- case 'settings':case 'salary':case 'schedule':case 'payday':return openSettings(op);
- default:settingsAction(k)
+ case 'guide':case 'settings':case 'salary':case 'schedule':case 'payday':return openSettings(op);
+ default:if(!personalAction(k))settingsAction(k)
  }
 });
-window.addEventListener('storage',e=>{if(e.key===keyName&&e.newValue){try{data=validateData(JSON.parse(e.newValue));cfg=data.config;model=engine(cfg);render()}catch{}}});
+window.addEventListener('storage',e=>{if(e.key===keyName&&e.newValue){try{data=validateData(JSON.parse(e.newValue));cfg=data.config;model=engine(cfg);if(view==='diary')header();else render()}catch{}}});
 function showTimers(){
  popup('时间提醒','<div id="timerList" class="stack"></div><div class="actions">'+button('schedule','修改排班','clock')+button('payday','修改发薪日','date')+'</div>');updateTimers(model.state(now))
 }
@@ -831,7 +1099,1101 @@ function updateTimers(s){
  $('timerList').innerHTML=timers.map(([k,v])=>'<div class="between"><span>'+k+'</span><b class="mint">'+v+'</b></div>').join('')
 }
 ;
-let draft,tab;
+// One-off receipts are dated cash amounts. They never participate in the hourly rate.
+function receiptTotal(from,to){
+ let cents=0;
+ for(const r of data.bonuses||[]){
+  const at=+date(r.day);
+  if(at>=+from&&at<+to)cents+=r.cents
+ }
+ return cents/100
+}
+function incomeTotal(from,to){
+ const result=model.total(from,to);
+ result.bonus=receiptTotal(from,to);
+ result.cash+=result.bonus;
+ return result
+}
+function bonusLedger(k=key(new Date())){
+ const list=[...(data.bonuses||[])].sort((a,b)=>b.day.localeCompare(a.day));
+ const daily=list.filter(r=>r.day===k);
+ const first=month(date(k)),sum=receiptTotal(first,month(first,1));
+ const section=(heading,items)=>items.length?'<h3>'+heading+'</h3>'+items.map(r=>
+  '<div class="receipt"><div><b>'+r.kind+'</b><small>'+r.day+'</small>'+
+  (r.memo&&!cfg.hidden?'<p>'+safe(r.memo)+'</p>':'')+'</div><b class="gold">'+money(r.cents/100)+'</b>'+
+  ib('bonus-edit-'+r.id,'edit','修改奖金')+ib('bonus-delete-'+r.id,'close','删除奖金')+'</div>').join(''):'';
+ popup('一次性奖金','<div class="bonusLedger"><p>按到账日期计入当天、当月和全年收入。时薪、加班费、摸鱼收入和发薪预估保持不变。</p>'+
+  '<div class="between wrap"><div><small>'+k.slice(0,7)+' · 奖金合计</small><div class="gold">'+money(sum)+'</div></div>'+button('bonus-add-'+k,'记一笔奖金','add','btn primary')+'</div>'+
+  section('当日到账',daily)+section('其他日期',list.filter(r=>r.day!==k))+
+  (!list.length?'<p class="hint">还没有记录。项目奖、季度奖、年终奖都可以单独记一笔。</p>':'')+'</div>')
+}
+function bonusEditor(day,record){
+ if(cfg.hidden&&record)return popup('奖金已隐藏','<p>请先在收入看板显示金额，再修改这笔奖金。</p>');
+ const kinds=Object.fromEntries(bonusKinds.map(t=>[t,t]));
+ popup(record?'修改一次性奖金':'记一笔奖金','<div class="formgrid">'+
+  '<label>到账日期<input type="date" id="receiptDay" min="1900-01-01" max="'+key(new Date())+'" value="'+day+'"></label>'+
+  '<label>奖金类型<select id="receiptKind">'+opts(kinds,record?.kind||bonusKinds[0])+'</select></label>'+
+  '<label class="all">金额（元）<input type="text" inputmode="decimal" id="receiptAmount" placeholder="0.00" maxlength="14" value="'+(record?(record.cents/100).toFixed(2):'')+'"></label>'+
+  '<label class="all">备注（选填）<input id="receiptMemo" maxlength="60" placeholder="例如：年度项目验收" value="'+safe(record?.memo||'')+'"></label>'+
+  '<div class="hint all">仅计入到账日一次。建议与当前工资的'+cfg.tax+'口径一致，已计入固定月薪的部分不要重复填写。</div></div>'+
+  '<div class="actions">'+button('bonus-list-'+day,'返回明细')+button('bonus-save-'+(record?.id||''),'保存奖金','check','btn primary')+'</div>')
+}
+function bonusAction(action){
+ const [,op,...parts]=action.split('-'),arg=parts.join('-');
+ const rows=data.bonuses||[],old=rows.find(r=>r.id===arg);
+ try{
+  if(op==='list')return bonusLedger(arg||key(now));
+  if(op==='add')return bonusEditor(arg||key(now));
+  if(arg&&!old)throw Error('记录已变动，请重新打开明细');
+  if(op==='edit')return bonusEditor(old.day,old);
+  if(op==='delete'){
+   check(!cfg.hidden,'请先在收入看板显示金额，再删除这笔奖金。');
+   return popup('删除这笔奖金？','<p>'+old.day+' · '+old.kind+' · '+money(old.cents/100)+'</p>'+
+    '<div class="actions">'+button('bonus-list-'+old.day,'取消')+button('bonus-remove-'+arg,'确认删除','','btn danger')+'</div>')
+  }
+  let day=old?.day,next=rows.filter(r=>r.id!==arg);
+  if(op==='save'){
+   day=$('receiptDay').value;
+   check(validDay(day)&&day<=key(new Date()),'请选择今天或更早的到账日期');
+   const amount=$('receiptAmount').value.trim();
+   check(/^\d+(?:\.\d{1,2})?$/.test(amount)&&Number(amount)>0&&Number(amount)<=1e9,'请填写大于 0 且不超过 10 亿元的金额，最多两位小数');
+   const id=old?.id||Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
+   next.push({id,day,kind:$('receiptKind').value,cents:Math.round(Number(amount)*100),memo:$('receiptMemo').value.trim()})
+  }else if(op!=='remove')return;
+  check(validBonuses(next),'请检查金额、日期和备注');
+  if(old)check(allocatedBonus(old.id)<=(next.find(r=>r.id===old.id)?.cents||0),'已有奖金存入愿望，请先在愿望明细中撤销对应存入。');
+  data.bonuses=next;save();
+  if(!persistent){data.bonuses=rows;throw Error('保存失败，请检查本机存储空间。')}
+  render();bonusLedger(day)
+ }catch(e){put('error',e.message);$('error')?.scrollIntoView({block:'nearest'})}
+}
+;
+const starterGoods=[['奶茶',15,'杯'],['汉堡',20,'个'],['咖啡',30,'杯'],['游戏',298,'款']];
+const goods=()=>data.goods??starterGoods;
+const enableEffects=()=>cfg.effects!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function personalBar(){
+ return '<section class="panel mybar"><div class="row">'+badge('cup','gold')+'<div><h3>万物工时换算</h3><small id="exchange"></small></div></div><div class="row wrap">'+
+ button('goods','换算','tune','btn compact')+button('poster','今日战报','chart','btn compact')+
+ button('punch','下班打卡','check','btn compact')+'</div></section>'
+}
+function estimatePay(pay){
+ if(!pay||cfg.hidden||!['day','nth','end'].includes(cfg.payRule))return '';
+ const period=pay.period;
+ const cash=model.total(period,month(period,1)).cash;
+ return (period.getMonth()+1)+' 月'+cfg.tax+'预估 '+money(cash)
+}
+let floatObserver;
+function mountPersonal(){
+ floatObserver?.disconnect();
+ if(view==='home'){
+  const target=main.querySelector('.hero .primary');
+  main.insertAdjacentHTML('beforeend','<div id="floating" hidden>'+quickStart()+'</div>');
+  if(window.IntersectionObserver){
+   const floating=$('floating');
+   floatObserver=new IntersectionObserver(([entry])=>{floating.hidden=entry.boundingClientRect.bottom>0});
+   floatObserver.observe(target)
+  }
+ }
+ if(view==='chart'){
+  selectedDay??=key(now);
+  $('statgrid').insertAdjacentHTML('beforebegin','<article class="panel" id="workCalendar"></article>');
+  showCalendar()
+ }
+}
+function drawAmount(str,amount){
+ const el=$('amount');
+ if(data.active||cfg.hidden||!enableEffects()){cal.digits=null;el.innerHTML=str;return}
+ const value=fmt(amount);
+ if(!cal.digits||value.length!==cal.digits.length){
+  el.innerHTML='<small>¥</small>'+[...value].map(c=>'<span>'+c+'</span>').join('')
+ }else{
+  for(let i=0;i<value.length;i++)if(value[i]!==cal.digits[i]){
+   const digit=el.children[i+1];
+   digit.textContent=value[i];digit.animate?.([{transform:'translateY(.14em)',opacity:.55},{transform:'none',opacity:1}],135)
+  }
+ }
+ if(Math.floor(amount)>cal.whole&&amount-cal.lastCash<2)celebrate(false);
+ cal.whole=Math.floor(amount);cal.lastCash=amount;cal.digits=value
+}
+function celebrate(big){
+ if(!enableEffects()||!$('cover').hidden||modal.open)return;
+ const host=big?main:$('amount');if(!host)return;
+ const box=document.createElement('div');box.className=big?'shower':'burst';box.setAttribute('aria-hidden','true');
+ box.innerHTML=Array.from({length:big?35:4},()=>'<i style="left:'+Math.random()*100+'%;animation-delay:'+Math.random()*(big ? .65 : .18)+'s;--drift:'+(Math.random()*90-45)+'px">'+coin+'</i>').join('');
+ // Keep the digits separate so the next update cannot replace the effect.
+ if(big)host.append(box);else host.insertAdjacentElement('afterend',box);
+ setTimeout(()=>box.remove(),2600)
+}
+function updatePersonal(state){
+ if(cal.shiftEnd&&+now>=cal.shiftEnd&&now-cal.shiftEnd<10*60000){
+  toast('今天辛苦了，下班快乐！');beep();celebrate(true)
+ }
+ cal.shiftEnd=state.started?state.last:null;
+ if(cal.personalSecond===Math.floor(+now/1000))return;
+ cal.personalSecond=Math.floor(+now/1000);
+ if(view==='home'){
+  const [name,price,unit]=goods()[0]||starterGoods[0];
+  put('exchange',cfg.hidden?'隐私模式已开启':'今天赚了 '+fmt((state.today.cash+cal.todayBonus)/price,1)+' '+unit+name);
+  const b=main.querySelector('[data-act="punch"]');
+  if(b){
+   const done=!!punchWindow()?.done;
+   if(done!==b.disabled){b.disabled=done;b.innerHTML=icon('check')+(done?'已打卡':'下班打卡')}
+  }
+ }
+ if(modal.open&&$('goodsList'))refreshGoods(state)
+}
+function openGoods(){
+ popup('万物工时换算','<p id="goodsHint"></p><div id="goodsList"></div>'+
+ '<h3>添加商品</h3><div class="goodsForm"><label>名称<input id="goodName" maxlength="10" placeholder="午餐"></label><label>价格（元）<input id="goodPrice" inputmode="decimal" type="number" step=".01" min=".01" placeholder="25"></label><label>单位<input id="goodUnit" maxlength="3" placeholder="份"></label></div>'+
+ '<div class="actions">'+button('resetGoods','恢复默认')+button('addGood','添加','add','btn primary')+'</div>');
+ refreshGoods(model.state(now))
+}
+function refreshGoods(s){
+ const el=$('goodsList');
+ if(el.children.length!==goods().length){
+  el.innerHTML=goods().map(([name,price,unit],i)=>'<div class="between product"><div><b>'+safe(name)+'</b><br><small>¥'+fmt(price)+' / '+safe(unit)+'</small></div><div class="amounts"></div>'+ib('delGood-'+i,'close','移除商品')+'</div>').join('')
+ }
+ put('goodsHint',cfg.hidden?'隐私模式下隐藏换算结果。':'按当前时薪 '+money(s.rate)+' 换算，第一项展示在首页。');
+ goods().forEach(([,price,unit],i)=>{
+  const row=el.children[i].querySelector('.amounts');
+  const duration=s.rate?timeText(Math.ceil(price/s.rate*3600)*1000):'时薪为零';
+  row.innerHTML=cfg.hidden?'****':'<b class="mint">'+duration+'</b><br><small>今天可买 '+fmt((s.today.cash+cal.todayBonus)/price,1)+' '+safe(unit)+'</small>'
+ })
+}
+function editGoods(op,index){
+ let list=goods().slice();
+ if(op==='addGood'){
+  let name=$('goodName').value.trim(),price=Math.round(Number($('goodPrice').value)*100)/100,unit=$('goodUnit').value.trim()||'份';
+  if(!name||!Number.isFinite(price)||price<.01||price>1e9)return put('error','请填商品名和 0.01 至 10 亿之间的价格');
+  if(list.length>=20)return put('error','最多 20 件商品，请先移除一件');
+  list.unshift([name,price,unit])
+ }else if(op==='delGood'){
+  if(list.length===1)return put('error','首页需保留一种商品，请先添加新商品');
+  list.splice(index,1)
+ }else list=starterGoods.slice();
+ data.goods=list;save();openGoods();cal.personalSecond=null
+}
+function punchWindow(){
+ for(let i=0;i>=-1;i--){
+  const day=add(now,i),end=model.plan(day).at(-1)?.end;
+  if(end&&now>=end&&now-end<30*60000)return {day,done:data.punches?.includes(key(day))}
+ }
+}
+function punch(){
+ const window=punchWindow();
+ if(!window){
+  const s=model.state(now),next=s.last>now?s.last:s.upcoming&&model.plan(new Date(s.upcoming.start)).at(-1)?.end;
+  return toast('下班后 30 分钟内可以打卡'+(next?' · 下次 '+md(new Date(next))+' '+hhmm(new Date(next)):''))
+ }
+ if(window.done)return;
+ (data.punches??=[]).push(key(window.day));save();cal.personalSecond=null;
+ const bar=main.querySelector('.mybar');
+ if(bar)bar.insertAdjacentHTML('afterend','<div class="afterPunch between wrap"><span>今天辛苦了，留一句下班感想吧。</span>'+button('jr-open-'+key(now),'写日记','diary','btn compact')+'</div>');
+ celebrate(true);toast('打卡成功，今天辛苦了！')
+}
+function personalAwards(){
+ const days=[...new Set(data.punches||[])].sort().map(date);
+ let best=0,run=0,prev;
+ for(const d of days){
+  if(prev){
+   for(let t=add(prev);t<d;t=add(t))if(model.plan(t).length){run=0;break}
+  }
+  best=Math.max(best,++run);prev=d
+ }
+ return [['准点跑路王','连续 7 个工作日下班后半小时内打卡',best,7,'clock'],
+ ['打工皇帝','年内收入含一次性奖金达到 10 万元',incomeTotal(new Date(now.getFullYear(),0,1),now).cash,100000,'trend'],
+ ['休息体验官','尝试 5 种不同的摸鱼方式',new Set(data.sessions.map(s=>s.name)).size,5,'star']]
+}
+let selectedDay;
+function dayStats(day){
+ const end=Math.min(+add(day),+now);
+ return {work:incomeTotal(+day,end),rest:report(live(),+day,end)}
+}
+function showCalendar(){
+ const d=date(selectedDay),first=month(d),next=month(d,1);
+ const empty=diff(first,week(first));
+ let cells=empty?'<span style="grid-column:span '+empty+'"></span>':'';
+ for(let t=first;t<next;t=add(t)){
+  const k=key(t),future=t>now;
+  const {work,rest}=dayStats(t);
+  const level=!work.ms?0:Math.min(4,Math.ceil(work.ms/(2*HOUR)));
+  cells+='<button data-act="dayView-'+k+'" class="level'+level+'" aria-label="'+md(t)+'" aria-pressed="'+(selectedDay===k)+'" '+(future?'disabled':'')+'>'+t.getDate()+(rest.ms?'<i></i>':'')+(data.punches?.includes(k)?icon('check'):'')+'</button>'
+ }
+ $('workCalendar').innerHTML='<div class="between wrap"><h2>打工日历</h2><div class="row">'+button('calPrev','‹','','btn compact')+'<b>'+first.getFullYear()+' 年 '+(first.getMonth()+1)+' 月</b><button class="btn compact" data-act="calNext" '+(next>now?'disabled':'')+'>›</button>'+button('calToday','今天','','tweak')+'</div></div>'+
+ '<div class="heat">'+[...'一二三四五六日'].map(x=>'<small>'+x+'</small>').join('')+cells+'</div>'+
+ '<small>绿色越亮，计薪越久　<span class="gold">● 摸鱼</span>　<span class="mint">✓ 打卡</span></small>'+
+ '<div class="between wrap daily"><h3>'+md(d)+' · '+wday(d)+'</h3><div class="row wrap">'+button('jr-open-'+selectedDay,'打工日记','diary','btn compact')+button('bonus-list-'+selectedDay,'奖金明细','wallet','btn compact')+button('poster-'+selectedDay,'生成战报','chart','btn compact')+'</div></div><div id="dayDetail"></div>';
+ refreshDay()
+}
+function refreshDay(){
+ const {work,rest}=dayStats(date(selectedDay));
+ $('dayDetail').innerHTML=gridData([['当日收入',money(work.cash),'','mint'],['计薪时长',clock(work.ms)],['摸鱼时长',clock(rest.ms)],['摸鱼收入',money(rest.cash)]])+(work.bonus?'<small class="gold">当日收入含一次性奖金 '+money(work.bonus)+'</small>':'')
+}
+function personalAction(k){
+ const op=k.split('-')[0],arg=k.slice(op.length+1);
+ switch(op){
+ case 'punch':punch();break;
+ case 'goods':openGoods();break;
+ case 'resetGoods':case 'addGood':case 'delGood':editGoods(op,+arg);break;
+ case 'calToday':selectedDay=key(now);showCalendar();break;
+ case 'calPrev':case 'calNext':{
+  const first=month(date(selectedDay),op==='calPrev'?-1:1);
+  selectedDay=key(+first===+month(now)?now:first);showCalendar();break
+ }
+ case 'dayView':selectedDay=arg;showCalendar();break;
+ case 'poster':openPoster(arg||key(now));break;
+ default:return false
+ }
+ return true
+}
+function openPoster(k){
+ const day=date(k),{work,rest}=dayStats(day);
+ popup('每日战报','<img id="posterPreview" alt="每日战报预览">'+
+  (cfg.hidden?'<p>隐私模式已开启，海报不含金额。</p>':'<label class="check"><input type="checkbox" id="revealPay">在这张图上显示收入金额</label>')+
+  '<div class="actions"><button class="btn primary" id="savePicture">保存图片</button></div>');
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=900;canvas.height=1120;ctx.imageSmoothingEnabled=false;
+ const bg=reef(225,115,data.decor);
+ function line(text,x,y,size,color,width=760){
+  ctx.font='bold '+size+'px "Microsoft YaHei", "PingFang SC", sans-serif';
+  ctx.fillStyle=color;ctx.fillText(text,x,y,width)
+ }
+ function draw(){
+  const reveal=!cfg.hidden&&$('revealPay')?.checked;
+  const mint='#5af3c1',white='#ecfaff',dim='#9ebad4';
+  ctx.fillStyle='#0b192e';ctx.fillRect(0,0,900,1120);
+  ctx.drawImage(bg,0,660,900,460);
+  const fade=ctx.createLinearGradient(0,660,0,830);
+  fade.addColorStop(0,'#0b192e');fade.addColorStop(1,'#0b192e00');
+  ctx.fillStyle=fade;ctx.fillRect(0,660,900,170);
+  [0,2,1].forEach((type,i)=>{
+   const fish=sprite(data.fish[i]?.type??type),scale=[7,4,5][i];
+   ctx.drawImage(fish,[570,384,195][i],[782,868,760][i],fish.width*scale,fish.height*scale)
+  });
+  line('薪跳加速   /   每日战报',65,90,35,mint);
+  line(k.replaceAll('-','.')+'  '+wday(day),525,90,28,dim,310);
+  line('今日摸鱼时长',65,195,36,white);
+  line(clock(rest.ms),60,325,128,mint);
+  const values=[['计薪时长',clock(work.ms)],['摸鱼次数',rest.count+' 次'],
+   ...(reveal?[['当日收入',money(work.cash)],['摸鱼收入',money(rest.cash)]]:
+    [['最长一次',clock(rest.longest)],['计薪内摸鱼占比',pct(rest.paid,work.ms)+'%']])];
+  values.forEach(([label,value],i)=>{
+   const x=65+i%2*405,y=400+Math.floor(i/2)*148;
+   ctx.fillStyle='#29465d';ctx.fillRect(x,y-22,355,2);
+   line(label,x,y+24,30,dim);line(value,x,y+90,48,white,355)
+  });
+  line(rest.ms?'给忙碌的一天留点空白。':'今天，鱼缸很安静。',65,720,34,'#ffe29a');
+  $('posterPreview').src=canvas.toDataURL('image/png')
+ }
+ draw();if($('revealPay'))$('revealPay').onchange=draw;
+ $('savePicture').onclick=()=>canvas.toBlob(blob=>{
+  if(blob)download(blob,'薪跳加速-'+k+'.png');else put('error','请长按预览图保存')
+ })
+}
+;
+const templates=[
+ ['朝九晚五','09:00','17:00'],['朝九晚六','09:00','18:00'],
+ ['早八晚五','08:00','17:00'],['早八晚六','08:00','18:00'],['十点上班','10:00','19:00']
+];
+const patterns=['双休','单休','大小周','做二休一'];
+function patternIndex(c){
+ if(c.rota==='cycle')return c.on===2&&c.off===1?3:-1;
+ const days=c.days.filter(d=>c.rota!=='swing'||d!==6).sort().join('');
+ return c.rota==='swing'?(days==='12345'?2:-1):['12345','123456'].indexOf(days)
+}
+function applyPattern(i){
+ draft.rota=['week','week','swing','cycle'][i];
+ if(i===3){draft.on=2;draft.off=1;draft.anchor=key(now)}
+ else{draft.days=i===1?[1,2,3,4,5,6]:[1,2,3,4,5];if(i===2)draft.anchor=key(week(now))}
+}
+function presetButtons(op,list,index){
+ return '<div class="presets">'+list.map((t,i)=>'<button data-act="'+op+'-'+i+'" aria-pressed="'+(index===i)+'">'+(Array.isArray(t)?t[0]:t)+'</button>').join('')+'</div>'
+}
+function shiftRow(pair,k,removable=false){
+ const labels=k==='rest'?['午休开始','午休结束']:['上班','下班'];
+ return '<div class="shiftRow">'+pair.map((time,i)=>button('pick-'+k+'-'+i,
+ '<small>'+labels[i]+(i&&time<pair[0]?' · 次日':'')+'</small><b>'+time+'</b>','', 'timeBox')).join('')+
+ (removable?ib('shiftdel-'+k,'close','删除时段'):'')+'</div>'
+}
+function shiftControls(c){
+ const selected=templates.findIndex(t=>t[1]===c.shifts[0][0]&&t[2]===c.shifts[0][1]);
+ return '<div class="field all"><div class="between"><b>快捷班次</b><small>'+(c.shifts.length>1?'仅替换第一段':'点时间可自定义')+'</small></div>'+
+ presetButtons('template',templates,selected)+c.shifts.map((p,i)=>shiftRow(p,i,c.shifts.length>1)).join('')+'</div>'+
+ '<div class="all row wrap">'+box('lunch','设置午休')+(c.lunch?box('paid','午休计薪'):'')+'</div>'+
+ (c.lunch?shiftRow(c.rest,'rest'):'')+'<div class="all forecast" id="schedulePreview" aria-live="polite"></div>'
+}
+function minuteLabel(m){return (m>=1440?'次日 ':'')+pad(Math.floor(m/60)%24)+':'+pad(m%60)}
+function durationLabel(m){return (m>=60?Math.floor(m/60)+'小时':'')+(m%60||!m?m%60+'分':'')}
+function schedulePreview(){
+ const el=$('schedulePreview');if(!el)return;
+ const c=draft;
+ try{
+  validateConfig(c);
+  const shifts=c.shifts.map(ranges),start=Math.min(...shifts.map(p=>p[0])),end=Math.max(...shifts.map(p=>p[1]));
+  const paid=spans(c),working=spans({...c,paid:false});
+  const length=parts=>parts.reduce((n,[a,b])=>n+b-a,0);
+  const rest=length(shifts)-length(working);
+  function strips(parts,cls){
+   return parts.map(([a,b])=>'<i class="'+cls+'" style="left:'+(a-start)*100/(end-start)+'%;width:'+(b-a)*100/(end-start)+'%"></i>').join('')
+  }
+  el.innerHTML='<div class="between wrap"><strong>每班计薪 '+durationLabel(length(paid))+'</strong><span class="mint">'+(c.hidden?'已隐藏时薪':'本月时薪 ¥'+fmt(engine(c).rate(now)))+'</span></div>'+
+   '<div class="strip">'+strips(shifts,'pause')+strips(working,'paid')+'</div><div class="between"><small>'+minuteLabel(start)+'</small>'+
+   (c.lunch?'<small class="gold">'+(rest?'午休 '+durationLabel(rest)+(c.paid?' · 带薪':''):'午休在班次外')+'</small>':'')+'<small>'+minuteLabel(end)+'</small></div>'
+ }catch(e){el.textContent=e.message}
+}
+function pickTime(path){
+ const [k,j]=path.split('-'),pair=k==='rest'?draft.rest:draft.shifts[+k];
+ const title=(k==='rest'?['午休开始','午休结束']:['上班时间','下班时间'])[j];
+ const picker=document.createElement('dialog');
+ picker.className='picker';
+ const wheel=(size,label)=>'<div class="wheel" role="group" aria-label="'+label+'">'+Array.from({length:size},(_,i)=>'<button tabindex="-1" data-value="'+i+'">'+pad(i)+'</button>').join('')+'</div>';
+ picker.innerHTML='<div class="dialogbody"><div class="between"><h2>'+title+'</h2><small>24 小时制</small></div>'+
+  '<div class="dial">'+wheel(24,'小时')+'<b>:</b>'+wheel(60,'分钟')+'</div>'+
+  '<div class="adjust"><button class="btn compact" data-delta="-30">−30 分</button><input aria-label="输入时间，例如 0930" maxlength="5" inputmode="numeric"><button class="btn compact" data-delta="30">+30 分</button></div>'+
+  '<p class="center small">滑动选择，或直接输入 0930</p><div class="error" role="alert"></div><div class="actions"><button class="btn">取消</button><button class="btn primary">确定</button></div></div>';
+ document.body.append(picker);
+ picker.showModal();
+ const input=picker.querySelector('input'),wheels=[...picker.querySelectorAll('.wheel')];
+ const error=picker.querySelector('.error');
+ let selected;
+ function highlight(w,i){
+  w.querySelector('.chosen')?.classList.remove('chosen');w.children[i].classList.add('chosen')
+ }
+ function setTime(m,write=true){
+  selected=(m+1440)%1440;
+  if(write)input.value=minuteLabel(selected);
+  error.textContent='';
+  wheels.forEach((w,n)=>{
+   const index=n?selected%60:Math.floor(selected/60);
+   w.scrollTop=index*44;highlight(w,index)
+  })
+ }
+ setTime(mins(pair[j]));
+ wheels.forEach((w,n)=>{
+  w.onscroll=()=>{
+   const index=clamp(Math.round(w.scrollTop/44),0,w.children.length-1);
+   if(index===(n?selected%60:Math.floor(selected/60)))return;
+   selected=n?selected-selected%60+index:index*60+selected%60;
+   highlight(w,index);input.value=minuteLabel(selected);error.textContent=''
+  };
+  w.onclick=e=>{const v=e.target.dataset.value;if(v!==undefined)setTime(n?selected-selected%60+Number(v):Number(v)*60+selected%60)}
+ });
+ function read(){
+  const value=input.value.trim().replace('：',':').replace(/^(\d{1,2}):?(\d\d)$/,'$1:$2').padStart(5,'0');
+  return validTime(value)?mins(value):null
+ }
+ input.onfocus=()=>input.select();
+ input.oninput=()=>{const m=read();if(m!==null)setTime(m,false)};
+ picker.querySelectorAll('[data-delta]').forEach(b=>b.onclick=()=>setTime(selected+Number(b.dataset.delta)));
+ picker.querySelector('.actions .btn').onclick=()=>picker.close();
+ function confirmTime(){
+  const m=read();
+  if(m===null){error.textContent='请输入有效时间，如 09:30';return}
+  pair[j]=minuteLabel(m);picker.close();showSettings(true);
+  modal.querySelector('[data-act="pick-'+path+'"]')?.focus({preventScroll:true})
+ }
+ picker.querySelector('.primary').onclick=confirmTime;
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();confirmTime()}};
+ picker.onclose=()=>picker.remove()
+}
+;
+// Keep private writing separate from the salary backup and the share poster.
+const journalStore=keyName+'.journal.v1';
+const blankJournal=()=>({version:2,entries:{},drafts:{},letters:[],letterDraft:null});
+let journalBook=null,journalKey=null,journalSalt='',journalRaw=null,journalDay;
+let journalIssue='',journalChanged=false,journalBusy=false,journalTimer,lockRequested=false;
+const journalEncoding=new TextEncoder();
+function encodeBytes(bytes){
+ let binary='';
+ for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+ return btoa(binary)
+}
+function decodeBytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function validateJournal(book){
+ const text=(s,n)=>typeof s==='string'&&s.length<=n;
+ const properDay=k=>typeof k==='string'&&validDay(k);
+ const entry=e=>e&&text(e.body,12000)&&Number.isInteger(e.mood)&&e.mood>=-1&&e.mood<6&&
+  typeof e.fav==='boolean'&&Array.isArray(e.tags)&&e.tags.length<=12&&e.tags.every(t=>text(t,16));
+ const records=(list,valid)=>list&&typeof list==='object'&&!Array.isArray(list)&&Object.entries(list).every(([k,e])=>properDay(k)&&valid(e,k));
+ const letter=l=>l&&properDay(l.from)&&properDay(l.to)&&text(l.body,12000);
+ if(book?.version===1&&records(book.entries,entry)&&records(book.drafts,entry)){
+  for(const [k,e] of Object.entries(book.entries))book.entries[k]=[{...e,id:newLocalId(),legacy:true}];
+  for(const draft of Object.values(book.drafts))delete draft.editId;
+  book.version=2
+ }
+ const series=list=>Array.isArray(list)&&list.length&&list.every(e=>entry(e)&&typeof e.id==='string'&&/^[0-9a-f]{24}$/.test(e.id)&&
+  (e.time===undefined||validTime(e.time)))&&new Set(list.map(e=>e.id)).size===list.length;
+ check(book?.version===2&&records(book.entries,series)&&records(book.drafts,(e,k)=>entry(e)&&
+  (!e.editId||book.entries[k]?.some(item=>item.id===e.editId)))&&Array.isArray(book.letters)&&
+  book.letters.every(letter)&&(!book.letterDraft||letter(book.letterDraft)),'日记备份格式不正确');
+ return book
+}
+function loadJournal(){
+ if(journalBook||journalBusy)return;
+ journalIssue='';
+ try{
+  journalRaw=localStorage.getItem(journalStore);
+  if(!journalRaw){journalBook=blankJournal();return}
+  const saved=JSON.parse(journalRaw);
+  if(saved.format==='journal-lock-v1')return;
+  journalBook=validateJournal(saved)
+ }catch{journalIssue='无法读取本机日记。请检查浏览器存储权限，原数据未被覆盖。'}
+}
+async function deriveJournalKey(password,salt){
+ check(globalThis.crypto?.subtle,'当前环境无法使用加密，请在支持 Web Crypto 的浏览器中打开。');
+ const seed=await crypto.subtle.importKey('raw',journalEncoding.encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:decodeBytes(salt),iterations:600000},seed,
+  {name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function sealJournal(book,secret,salt){
+ const raw=JSON.stringify(book);
+ if(!secret)return raw;
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,journalEncoding.encode(raw));
+ return JSON.stringify({format:'journal-lock-v1',salt,iv:encodeBytes(iv),cipher:encodeBytes(new Uint8Array(encrypted))})
+}
+async function readJournalFile(raw,password){
+ const saved=JSON.parse(raw);
+ if(saved.format!=='journal-lock-v1')return {book:validateJournal(saved)};
+ check(password,'请输入这份日记的密码');
+ const secret=await deriveJournalKey(password,saved.salt);
+ try{
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBytes(saved.iv)},secret,decodeBytes(saved.cipher));
+  return {book:validateJournal(JSON.parse(new TextDecoder().decode(plain))),secret,salt:saved.salt}
+ }catch{throw Error('密码错误或备份已损坏')}
+}
+function journalStatus(){
+ const info=journalIssue||(journalBusy||journalChanged?'正在保存…':journalBook?.drafts[journalDay]?'草稿已保存到本机':'已保存在本机');
+ for(const id of ['jrStatus','letterStatus']){
+  put(id,info);$(id)?.classList.toggle('red',!!journalIssue)
+ }
+}
+function markJournal(immediate=false){
+ journalChanged=true;clearTimeout(journalTimer);
+ if(immediate)flushJournal();else journalTimer=setTimeout(flushJournal,350);
+ journalStatus()
+}
+function storeJournalRaw(raw){
+ check(localStorage.getItem(journalStore)===journalRaw,'其他页面已更新日记，请先导出当前内容，再刷新合并。');
+ localStorage.setItem(journalStore,raw);
+ journalRaw=raw
+}
+async function flushJournal(){
+ clearTimeout(journalTimer);
+ if(journalBusy||!journalBook)return;
+ journalBusy=true;
+ try{
+  while(journalChanged){
+   journalChanged=false;
+   const raw=journalKey?await sealJournal(journalBook,journalKey,journalSalt):JSON.stringify(journalBook);
+   storeJournalRaw(raw);journalIssue=''
+  }
+ }catch(e){
+  journalChanged=true;
+  journalIssue=e.message.startsWith('其他页面')?e.message:'本机保存失败，请立即导出日记备份。';
+  toast(journalIssue)
+ }finally{
+  journalBusy=false;journalStatus();
+  if(lockRequested&&!journalChanged)finishLock();
+  else if(lockRequested&&journalIssue&&view==='diary')render()
+ }
+}
+function finishLock(){
+ lockRequested=false;journalKey=null;journalSalt='';journalBook=null;
+ if(view==='diary'){modal.replaceChildren();render()}
+}
+function leaveJournal(){
+ pendingReading=null;
+ if(journalKey){
+  lockRequested=true;
+  if(modal.open)modal.close();
+  modal.replaceChildren();
+ }
+ flushJournal();journalDay=undefined
+}
+window.addEventListener('beforeunload',e=>{
+ if(journalChanged||journalBusy){
+  flushJournal();
+  if(journalBusy||journalChanged){e.preventDefault();e.returnValue=''}
+ }
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&journalBook)flushJournal()
+});
+window.addEventListener('pagehide',()=>{
+ if(journalKey)leaveJournal()
+});
+window.addEventListener('storage',e=>{
+ if(e.key!==journalStore&&e.key!==null)return;
+ if(journalChanged||journalBusy){journalStatus();return}
+ journalRaw=null;journalBook=null;journalKey=null;journalSalt='';lockRequested=false;
+ if(view==='diary'){modal.close();modal.replaceChildren();render();toast('日记已在其他页面更新')}
+});
+function passwordField(id,label,create=false){
+ return '<label>'+label+'<input type="password" id="'+id+'" autocomplete="'+(create?'new':'current')+'-password" maxlength="256"></label>'
+}
+function journalSecurity(){
+ popup('日记隐私锁','<div class="stack">'+(journalKey?
+  '<p>离开日记页自动上锁。关闭隐私锁后，日记会以明文保存在本机。</p>'+passwordField('jrPassword','当前密码'):
+  '<p>给本机日记、草稿和信件设置密码。切换到其他栏目后自动上锁。忘记密码无法找回，请妥善保管。</p>'+
+  passwordField('jrPassword','设置密码（至少 8 个字符）',true)+passwordField('jrAgain','再次输入',true))+
+  '</div><div class="actions">'+button('close','取消')+button('jr-securitySave',journalKey?'关闭隐私锁':'开启隐私锁','lock','btn primary')+'</div>')
+}
+async function changeJournalLock(){
+ check(!journalBusy&&!journalChanged,'请等待保存完成后再试');
+ const pass=$('jrPassword').value,btn=modal.querySelector('[data-act="jr-securitySave"]');
+ btn.disabled=true;journalBusy=true;
+ let secret=null,salt='';
+ try{
+  if(journalKey)await readJournalFile(journalRaw,pass);
+  else{
+   check(pass.length>=8&&pass===$('jrAgain').value,'请确认两次密码相同，且至少 8 个字符');
+   salt=encodeBytes(crypto.getRandomValues(new Uint8Array(16)));
+   secret=await deriveJournalKey(pass,salt)
+  }
+  const raw=await sealJournal(journalBook,secret,salt);
+  if(!modal.open||!btn.isConnected||view!=='diary')return;
+  storeJournalRaw(raw);journalKey=secret;journalSalt=salt;
+  modal.close();modal.replaceChildren();render();toast(secret?'日记已加密，离开日记页将自动上锁':'隐私锁已关闭')
+ }finally{btn.disabled=false;journalBusy=false;flushJournal()}
+}
+function journalBackup(){
+ popup('日记备份','<div class="stack"><p>JSON 包含日记、草稿和全部信件，'+(journalKey?'使用当前密码加密。':'以明文保存。')+'不含工资数据。</p>'+
+  button('jr-json','导出 JSON 备份','diary')+
+  '<p>Markdown 只包含已保存的日记和已到期信件，文件为明文，请妥善保管。</p>'+
+  button('jr-md','导出 Markdown')+'<hr><label>合并 JSON 备份<input type="file" id="jrFile" accept=".json,application/json"></label>'+
+  passwordField('jrFilePassword','备份密码（未加密可留空）')+
+  '<small>按篇合并，同一天可保留多篇。本机已有的同一篇日记和草稿优先保留。合并后使用本机日记的隐私设置。</small>'+
+  button('jr-import','合并到本机','add','btn primary')+'</div>')
+}
+async function mergeJournal(){
+ const file=$('jrFile').files[0],input=$('jrFile');
+ check(file,'请先选择日记 JSON 备份');
+ const pass=$('jrFilePassword').value;
+ const {book,secret}=await readJournalFile(await file.text(),pass);
+ if(!modal.open||!input.isConnected||view!=='diary')return;
+ check(!secret||journalKey,'这份备份已加密，请先开启本机隐私锁再合并。');
+ let count=0;
+ const legacyKey=e=>JSON.stringify([e.body,e.tags,e.mood,e.fav]);
+ for(const [k,list] of Object.entries(book.entries)){
+  const existing=journalBook.entries[k]??=[];
+  for(const entry of list){
+   if(existing.some(e=>e.id===entry.id||(entry.legacy&&e.legacy&&legacyKey(e)===legacyKey(entry))))continue;
+   existing.push(entry);count++
+  }
+ }
+ for(const [k,draft] of Object.entries(book.drafts)){
+  if(journalBook.drafts[k])continue;
+  if(draft.editId&&!journalBook.entries[k]?.some(e=>e.id===draft.editId))delete draft.editId;
+  journalBook.drafts[k]=draft;count++
+ }
+ const signature=l=>JSON.stringify([l.from,l.to,l.body]);
+ const known=new Set(journalBook.letters.map(signature));
+ for(const l of book.letters)if(!known.has(signature(l))){known.add(signature(l));journalBook.letters.push(l);count++}
+ if(!journalBook.letterDraft&&book.letterDraft){journalBook.letterDraft=book.letterDraft;count++}
+ modal.close();modal.replaceChildren();markJournal(true);render();
+ if(!journalIssue)toast('合并了 '+count+' 项，已有内容保持不变')
+}
+async function exportJournal(kind){
+ let file;
+ if(kind==='json')file=await sealJournal(journalBook,journalKey,journalSalt);
+ else{
+  const lines=['# 我的打工日记',''];
+  for(const k of Object.keys(journalBook.entries).sort()){
+   journalBook.entries[k].forEach((e,i)=>{
+    lines.push('## '+k+' · 第 '+(i+1)+' 篇'+(e.time?' · '+e.time:'')+(e.fav?' ★':'')+' '+moodName(e),'',e.tags.map(t=>'#'+t).join(' '),'',e.body,'')
+   })
+  }
+  for(const l of journalBook.letters)if(l.to<=key(new Date()))lines.push('## 来自 '+l.from+' 的信 · '+l.to+' 拆阅','',l.body,'');
+  file=lines.join('\n')
+ }
+ download(new Blob([file],{type:kind==='json'?'application/json':'text/markdown;charset=utf-8'}),'打工日记-'+key(new Date())+'.'+kind)
+}
+;
+const moods=[['😆','开心'],['😊','不错'],['😐','一般'],['😩','疲惫'],['😡','生气'],['🫠','想辞职']];
+const basicTags=['工作顺利','被表扬','加班','无事发生','摸鱼成功','发工资','想放假','同事有趣'];
+const moodName=e=>moods[e?.mood]?.join(' ')||'';
+const emptyEntry=()=>({body:'',tags:[],mood:-1,fav:false});
+const hasWriting=e=>!!(e.body.trim()||e.tags.length||e.mood>=0);
+const dayEntries=(k=journalDay)=>journalBook.entries[k]||[];
+const journalEntry=()=>journalBook.drafts[journalDay]||emptyEntry();
+const countWords=s=>[...s.replace(/\s/g,'')].length;
+const jrButton=(op,text,ic='',cls='btn compact')=>button('jr-'+op,text,ic,cls);
+function journalPage(){
+ loadJournal();
+ if(!journalBook||lockRequested){
+  if(lockRequested&&!journalIssue)return '<div class="panel jrLocked"><p>正在保存并上锁…</p></div>';
+  if(lockRequested&&journalIssue)return '<div class="panel jrLocked">'+badge('lock')+'<h2>日记已隐藏</h2><p class="red">'+safe(journalIssue)+'</p>'+
+   jrButton('json','导出未保存的加密备份','diary')+jrButton('retry','重试保存并上锁','lock')+'</div>';
+  return '<section class="panel jrLocked">'+badge('lock')+'<h1>打工日记</h1>'+
+   (journalIssue?'<p class="red">'+safe(journalIssue)+'</p>':journalBusy?'<p>正在保存并上锁…</p>':
+    '<p>日记已上锁，输入密码继续。</p>'+passwordField('jrUnlockPass','日记密码')+jrButton('unlock','解锁日记','lock','btn primary')+'<p class="red" id="jrUnlockError" role="alert"></p>')+'</section>'
+ }
+ journalDay??=key(now);
+ const e=journalEntry(),d=date(journalDay),today=journalDay===key(now);
+ const ready=journalBook.letters.filter(l=>l.to<=key(now)).length;
+ const tools='<div class="row wrap jrTools">'+jrButton('archive','回忆','diary')+jrButton('letters','信箱'+(ready?' · '+ready:''),'date')+
+  jrButton('backup','备份')+jrButton('security',journalKey?'锁设置':'隐私锁','lock')+(journalKey?jrButton('lock','上锁'):'')+'</div>';
+ return title('打工日记','留下一件小事，或者只选一个心情。',tools)+
+ '<section class="jrGrid"><article class="panel jrEditor">'+
+ '<div class="between wrap"><div class="row"><h2>'+(today?'今天 · ':'')+md(d)+' '+wday(d)+'</h2><input type="date" aria-label="切换日记日期" id="jrDate" min="1900-01-01" max="'+key(now)+'" value="'+journalDay+'"></div>'+
+ '<button id="jrStar" data-act="jr-fav" aria-pressed="'+e.fav+'">'+icon('star')+'收藏</button></div>'+
+ '<div class="jrNumbers"><div id="jrNumbers">'+journalNumbers()+'</div>'+
+ '<div class="jrReceipt">'+button('bonus-list-'+journalDay,'当天奖金','wallet','tweak gold')+'</div></div>'+
+ (dayEntries().length?'<div class="between wrap jrVersions"><small id="jrVersion">'+(e.editId?'正在修改第 '+(dayEntries().findIndex(x=>x.id===e.editId)+1)+' 篇':'写一篇新日记')+'</small>'+jrButton('preview','查看当天 '+dayEntries().length+' 篇','diary')+'</div>':'')+
+ '<h3>'+(today?'今天':'那天')+'心情怎么样？</h3><div class="jrMoods">'+moods.map(([face,name],i)=>
+ '<button data-act="jr-mood-'+i+'" aria-pressed="'+(i===e.mood)+'"><span>'+face+'</span>'+name+'</button>').join('')+'</div>'+
+ '<div class="jrTags" id="jrTags">'+tagButtons(e)+'</div>'+
+ '<label class="jrBody"><span>想记下的事</span><textarea id="jrBody" maxlength="12000" rows="7" placeholder="今天发生了什么？有什么想留给以后的自己？">'+safe('\n'+e.body)+'</textarea></label>'+
+ '<div class="between jrFoot wrap"><small id="jrCount">'+countWords(e.body)+' 字</small><small role="status" id="jrStatus" class="'+(journalIssue?'red':'')+'">'+safe(journalIssue||((journalBusy||journalChanged)?'正在保存…':journalBook.drafts[journalDay]?'已恢复草稿':journalBook.entries[journalDay]?'日记已保存':'自动保存草稿'))+'</small></div>'+
+ '<div class="between wrap jrActions"><div class="row">'+
+ '<button class="tweak" id="jrDiscard" data-act="jr-discard" '+(!journalBook.drafts[journalDay]?'hidden':'')+'>放弃草稿</button></div>'+
+ jrButton('save',e.editId?'保存修改':'保存日记','check','btn primary')+'</div></article>'+
+ '<aside class="stack"><article class="panel jrCalendar">'+journalCalendar()+'</article><article class="panel jrReport">'+journalReport()+'</article></aside></section>'+
+ '<article class="panel jrHistory"><div class="between wrap"><h2>'+md(d)+' · 摸鱼记录</h2><small>按自然日统计，跨天记录分段显示</small></div>'+journalSessions(d)+'</article>'
+}
+function journalNumbers(){
+ const {work,rest}=dayStats(date(journalDay));
+ return gridData([['当日收入',money(work.cash),'','mint'],['计薪时长',clock(work.ms)],['摸鱼时长',clock(rest.ms)]])+
+  (work.bonus?'<small class="gold">含一次性奖金 '+money(work.bonus)+'</small>':'')
+}
+function refreshJournalNumbers(){
+ if($('jrNumbers')&&journalDay===key(now))$('jrNumbers').innerHTML=journalNumbers()
+}
+function journalSessions(d){
+ const list=live().filter(s=>s.start<add(d)&&s.end>d);
+ return list.length?list.reverse().map(s=>{
+  const a=Math.max(+d,s.start),b=Math.min(+add(d),s.end);
+  return '<div class="log"><b>'+safe(s.name)+'</b><small>'+hhmm(new Date(a))+' – '+(b===+add(d)?'24:00':hhmm(new Date(b)))+'</small><span>'+clock(b-a)+'</span><span class="mint">'+money(sumParts(s.parts,a,b).cash)+'</span></div>'
+ }).join(''):'<p>这一天还没有摸鱼记录。</p>'
+}
+function tagButtons(e){
+ return [...new Set([...basicTags,...e.tags])].map(t=>'<button data-act="jr-tag" aria-pressed="'+e.tags.includes(t)+'">'+safe(t)+'</button>').join('')+jrButton('newTag','自定义','add','tweak')
+}
+function journalCalendar(){
+ const d=date(journalDay),first=month(d),next=month(d,1),empty=diff(first,week(first));
+ let cells=empty?'<span style="grid-column:span '+empty+'"></span>':'';
+ for(let day=first;day<next;day=add(day)){
+  const k=key(day),list=dayEntries(k),e=list.at(-1),draft=journalBook.drafts[k];
+  cells+='<button data-act="jr-open-'+k+'" aria-pressed="'+(k===journalDay)+'" aria-label="'+md(day)+' '+list.length+' 篇 '+moodName(e)+(draft?' 有草稿':'')+'" '+(day>now?'disabled':'')+'>'+
+   '<span>'+day.getDate()+'</span>'+(e?'<b>'+(moods[e.mood]?.[0]||'✎')+'</b>':'')+(list.length>1?'<small class="jrTotal">×'+list.length+'</small>':'')+(draft?'<i></i>':'')+'</button>'
+ }
+ return '<div class="between wrap"><h2>心情日历</h2>'+jrButton('open-'+key(now),'今天','','tweak mint')+'</div>'+
+ '<div class="between jrMonth">'+jrButton('prev','‹')+'<b>'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月</b><button class="btn compact" data-act="jr-next" aria-label="下个月" '+(next>now?'disabled':'')+'>›</button></div>'+
+ '<div class="heat">'+[...'一二三四五六日'].map(t=>'<small>'+t+'</small>').join('')+cells+'</div><small>点日期读原文或补写　<span class="gold">● 有草稿</span></small>'
+}
+function ranked(map){
+ return [...map].sort((a,b)=>b[1]-a[1])
+}
+function journalReport(){
+ const list=Object.entries(journalBook.entries).filter(([k])=>k.slice(0,7)===journalDay.slice(0,7)).flatMap(([k,items])=>items.map(e=>[k,e]));
+ const tags=new Map(),positive=new Map(),counts=new Map();
+ function inc(map,key){map.set(key,(map.get(key)||0)+1)}
+ let words=0;
+ for(const [k,e] of list){
+  words+=countWords(e.body);
+  if(e.mood>=0)inc(counts,e.mood);
+  if([0,1].includes(e.mood))inc(positive,wday(date(k)));
+  for(const t of e.tags)inc(tags,t)
+ }
+ const topTag=ranked(tags)[0],happy=ranked(positive)[0];
+ return '<div class="between"><h2>'+(date(journalDay).getMonth()+1)+' 月心情报告</h2><small>'+list.length+' 篇 · '+words+' 字</small></div>'+
+ (list.length?ranked(counts).map(([i,n])=>'<div class="jrBar"><span>'+moods[i].join(' ')+'</span><div class="track"><i style="width:'+100*n/list.length+'%"></i></div><small>'+n+' 次</small></div>').join('')+
+ (topTag?'<p>常用标签　<span class="mint">#'+safe(topTag[0])+'</span> · '+topTag[1]+' 次</p>':'')+
+ (happy?'<p>'+happy[0]+'有 '+happy[1]+' 次记录了好心情。</p>':'')+
+ '<div class="jrNote">'+fishImg(0)+(counts.get(3)>0?'辛苦啦，给自己留点休息时间。':'值得记住的小事，又多了一件。')+'</div>':
+ '<p>保存日记后，这里会显示心情分布、常用标签和字数。草稿不计入报告。</p>')
+}
+function editJournal(change){
+ const entry=journalBook.drafts[journalDay]??=structuredClone(journalEntry());
+ change(entry);$('jrDiscard').hidden=false;markJournal();
+ const cell=main.querySelector('.jrCalendar [aria-pressed="true"]');
+ if(cell&&!cell.querySelector('i'))cell.insertAdjacentHTML('beforeend','<i></i>');
+ return entry
+}
+function toggleJournalTag(tag){
+ const e=journalEntry();
+ if(e.tags.length>=12&&!e.tags.includes(tag))throw Error('每天最多选 12 个标签');
+ const changed=editJournal(x=>x.tags=x.tags.includes(tag)?x.tags.filter(t=>t!==tag):[...x.tags,tag]);
+ $('jrTags').innerHTML=tagButtons(changed)
+}
+let pendingReading=null;
+function readEntry(focusId=''){
+ if(!journalBook||lockRequested)return;
+ const list=dayEntries(),working=journalBook.drafts[journalDay];
+ if(!list.length&&!working)return;
+ const entryCard=(entry,index)=>{
+  const draft=index<0,id=draft?'draft':entry.id;
+  const info=[moodName(entry),entry.fav?'★ 收藏':'',...entry.tags.map(t=>'#'+t)].filter(Boolean);
+  const caption=draft?(entry.editId?'修改草稿':'新篇草稿'):'第 '+(index+1)+' 篇'+(entry.time?' · '+entry.time:'');
+  const buttons=draft?jrButton('resume','继续写','','tweak mint'):
+   jrButton('editEntry-'+id,'编辑','','tweak mint')+jrButton('delete-'+id,'删除','','tweak red');
+  return '<section class="jrPaperEntry" id="paper-'+id+'"><div class="between wrap"><b>'+caption+'</b><div class="row">'+buttons+'</div></div>'+
+   (info.length?'<div class="jrReadTags">'+info.map(t=>'<span>'+safe(t)+'</span>').join('')+'</div>':'')+
+   '<div class="jrPaper">'+safe(entry.body||'没有填写正文')+'</div></section>'
+ };
+ popup(journalDay+' · '+list.length+' 篇日记','<div class="jrRead">'+list.map(entryCard).join('')+
+  (working?entryCard(working,-1):'')+'<div class="jrNumbers">'+journalNumbers()+'</div>'+
+  '<div class="actions">'+jrButton('resume',working?'继续写草稿':'再写一篇','edit','btn primary')+'</div></div>');
+ if(focusId)$('paper-'+focusId)?.scrollIntoView({block:'nearest'})
+}
+function openJournalDate(k,preview=true,focusId=''){
+ if(!validDay(k)||k>key(new Date()))return toast('请选择今天或更早的日期');
+ flushJournal();journalDay=k;go('diary');
+ pendingReading=preview&&!journalBook?k:null;
+ if(preview&&journalBook)readEntry(focusId)
+}
+function openArchive(){
+ popup('日记回忆','<input type="search" id="jrQuery" placeholder="搜索正文、日期、心情或标签" aria-label="搜索日记">'+
+  '<div class="jrFilters row wrap"><label class="check"><input type="checkbox" id="jrFavorites">只看收藏</label><label class="check"><input type="checkbox" id="jrPast">那年今日</label>'+jrButton('random','随机回忆','star')+'</div><div id="jrMatches"></div>');
+ updateArchive()
+}
+function archiveResults(){
+ const q=$('jrQuery').value.toLowerCase().trim(),today=key(now);
+ const {entries,drafts}=journalBook,results=[];
+ for(const k of [...new Set([...Object.keys(entries),...Object.keys(drafts)])].sort().reverse()){
+  if($('jrPast').checked&&(k>=today||k.slice(5)!==today.slice(5)))continue;
+  const list=dayEntries(k);
+  for(let i=list.length;i>=0;i--){
+   const draft=i===list.length,e=draft?drafts[k]:list[i];
+   if(!e||($('jrFavorites').checked&&!e.fav))continue;
+   if([k,e.body,moodName(e),...e.tags].some(s=>s.toLowerCase().includes(q)))
+    results.push({k,e,id:draft?'draft':e.id,label:draft?'草稿':'第 '+(i+1)+' 篇'})
+  }
+ }
+ return results
+}
+function updateArchive(){
+ $('jrMatches').innerHTML=archiveResults().map(({k,e,id,label})=>
+  jrButton('result-'+k+'-'+id,'<b>'+k+' · '+label+'　'+moodName(e)+(e.fav?' ★':'')+'</b><span>'+safe(e.body.slice(0,70)||e.tags.join(' · ')||'只记了心情')+'</span>','','jrResult')
+ ).join('')||'<p>没有找到匹配的日记。</p>'
+}
+function showLetters(){
+ const today=key(new Date()),draft=journalBook.letterDraft;
+ const list=journalBook.letters.map((l,i)=>({l,i})).sort((a,b)=>a.l.to.localeCompare(b.l.to));
+ popup('写给未来的自己','<div class="stack"><label>拆信日<input type="date" id="jrDelivery" min="'+key(add(now))+'" max="2199-12-31" value="'+(draft?.to||key(add(now,30)))+'"></label>'+
+  '<textarea id="jrLetter" rows="6" maxlength="12000" aria-label="信件正文" placeholder="想对未来的自己说点什么？">'+safe('\n'+(draft?.body||''))+'</textarea>'+
+  '<small>信件只保存在本机，按设备日期开放阅读，不会发送邮件。JSON 备份包含未到期信件。</small>'+
+  '<div class="between"><small id="letterStatus">'+(draft?'已恢复草稿':'')+'</small>'+jrButton('seal','封存信件','lock','btn primary')+'</div><hr><h3>我的信件 · '+list.length+'</h3>'+
+  list.map(({l,i})=>'<div class="between"><div><b>'+l.to+'</b><br><small>写于 '+l.from+'</small></div>'+
+   (l.to<=today?jrButton('read-'+i,'拆阅','diary'):'<small class="gold">还有 '+diff(date(l.to),new Date())+' 天</small>')+'</div>').join('')+'</div>')
+}
+function saveLetterDraft(){
+ const to=$('jrDelivery').value,body=$('jrLetter').value;
+ journalBook.letterDraft=body?{from:key(new Date()),to:validDay(to)?to:key(add(now,30)),body}:null;
+ markJournal()
+}
+function journalConfirm(op){
+ const text={delete:'只删除这篇日记？同一天的其他日记会保留。',discard:'放弃当前草稿？已保存的日记会保留。',removeLetter:'永久删除这封信？'}[op.split('-')[0]];
+ popup('确认操作','<p>'+text+'</p><div class="actions">'+button('close','取消')+jrButton('confirm-'+op,'确定','','btn danger')+'</div>')
+}
+async function journalAction(action){
+ const [op,...parts]=action.split('-'),v=parts.join('-');
+ try{
+  if(op==='open')return openJournalDate(v);
+  if(op==='retry'){await flushJournal();return}
+  if(op==='unlock'){
+   const input=$('jrUnlockPass'),snapshot=journalRaw;
+   const result=await readJournalFile(snapshot,input.value);
+   if(!input.isConnected||view!=='diary'||snapshot!==journalRaw)return;
+   journalBook=result.book;journalKey=result.secret;journalSalt=result.salt;
+   lockRequested=false;render();
+   if(pendingReading===journalDay)readEntry();
+   pendingReading=null;return
+  }
+  if(!journalBook||view!=='diary')return;
+  switch(op){
+   case 'preview':return readEntry();
+   case 'result':return openJournalDate(v.slice(0,10),true,v.slice(11));
+   case 'editEntry':case 'resume':{
+    if(op==='editEntry'){
+     const entry=dayEntries().find(e=>e.id===v);
+     check(entry,'找不到这篇日记');
+     const draft=journalBook.drafts[journalDay];
+     check(!draft||draft.editId===v,'当前有另一份草稿，请先保存或放弃草稿，再编辑这一篇。');
+     if(!draft){
+      journalBook.drafts[journalDay]={body:entry.body,mood:entry.mood,tags:[...entry.tags],fav:entry.fav,editId:v};
+      markJournal(true);render()
+     }
+    }
+    modal.close();$('jrBody').focus();$('jrBody').scrollIntoView({block:'center'});return
+   }
+   case 'mood':{
+    const e=editJournal(e=>e.mood=e.mood===+v?-1:+v);
+    main.querySelectorAll('.jrMoods button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===e.mood)));break
+   }
+   case 'fav':{
+    const e=editJournal(e=>e.fav=!e.fav);$('jrStar').setAttribute('aria-pressed',String(e.fav));break
+   }
+   case 'newTag':
+    popup('自定义标签','<input id="jrNewTag" maxlength="16" aria-label="新标签" placeholder="例如：准时下班"><div class="actions">'+jrButton('addTag','添加','add','btn primary')+'</div>');break;
+   case 'addTag':{
+    const t=$('jrNewTag').value.trim();
+    check(t,'请输入标签');if(!journalEntry().tags.includes(t))toggleJournalTag(t);
+    modal.close();break
+   }
+   case 'save':{
+    const e=journalEntry();check(hasWriting(e),'选个心情、加个标签或写点文字就能保存');
+    const list=journalBook.entries[journalDay]??=[];
+    const content={body:e.body,tags:e.tags,mood:e.mood,fav:e.fav};
+    if(e.editId){
+     const index=list.findIndex(x=>x.id===e.editId);
+     check(index>=0,'原日记已变动，请先备份草稿');
+     list[index]={...list[index],...content}
+    }else list.push({...content,id:newLocalId(),time:hhmm(new Date())});
+    delete journalBook.drafts[journalDay];
+    markJournal(true);render();break
+   }
+   case 'delete':
+    check(journalBook.drafts[journalDay]?.editId!==v,'这篇日记正在编辑，请先保存或放弃修改。');
+    return journalConfirm(action);
+   case 'discard':return journalConfirm(op);
+   case 'confirm':
+    if(parts[0]==='removeLetter'){
+     journalBook.letters.splice(+parts[1],1);markJournal(true);showLetters();return
+    }
+    if(parts[0]==='delete'){
+     const kept=dayEntries().filter(e=>e.id!==parts[1]);
+     if(kept.length)journalBook.entries[journalDay]=kept;
+     else delete journalBook.entries[journalDay]
+    }else if(v==='discard')delete journalBook.drafts[journalDay];
+    markJournal(true);modal.close();render();
+    if(parts[0]==='delete')readEntry();
+    break;
+   case 'prev':case 'next':{
+    const first=month(date(journalDay),op==='prev'?-1:1);
+    return openJournalDate(key(+first===+month(now)?now:first),false)
+   }
+   case 'archive':openArchive();break;
+   case 'random':{
+    const arr=archiveResults();check(arr.length,'没有能回顾的日记');
+    const {k,id}=arr[Math.floor(Math.random()*arr.length)];
+    return openJournalDate(k,true,id)
+   }
+   case 'letters':showLetters();break;
+   case 'seal':{
+    const from=key(new Date()),to=$('jrDelivery').value,body=$('jrLetter').value;
+    check(validDay(to)&&to>from,'请选择未来的拆信日');check(body.trim(),'请先写下信件内容');
+    journalBook.letters.push({from,to,body});journalBook.letterDraft=null;markJournal(true);render();showLetters();break
+   }
+   case 'read':{
+    const l=journalBook.letters[+v];
+    check(l&&l.to<=key(new Date()),'还没有到拆信日');
+    popup('来自 '+l.from+' 的信','<p class="jrPaper">'+safe(l.body)+'</p><div class="actions">'+jrButton('removeLetter-'+v,'删除','','tweak red')+jrButton('letters','返回信箱')+'</div>');break
+   }
+   case 'removeLetter':journalConfirm(action);break;
+   case 'backup':flushJournal();journalBackup();break;
+   case 'json':case 'md':await exportJournal(op);break;
+   case 'import':await mergeJournal();break;
+   case 'security':flushJournal();journalSecurity();break;
+   case 'securitySave':await changeJournalLock();break;
+   case 'lock':
+    if(journalKey){leaveJournal();render()}
+    break
+  }
+ }catch(err){
+  const message=err instanceof SyntaxError?'无法解析文件，请选择日记 JSON 备份':err.message;
+  if($('jrUnlockError'))put('jrUnlockError',message);
+  else if(modal.open)put('error',message);
+  else toast(message)
+ }
+}
+main.addEventListener('click',e=>{
+ const tag=e.target.closest('[data-act="jr-tag"]');
+ if(tag){try{toggleJournalTag(tag.textContent)}catch(err){toast(err.message)}}
+});
+main.addEventListener('input',e=>{
+ if(e.target.id!=='jrBody')return;
+ const entry=editJournal(x=>x.body=e.target.value);
+ put('jrCount',countWords(entry.body)+' 字')
+});
+main.addEventListener('change',e=>{
+ if(e.target.id==='jrDate'&&e.target.value)openJournalDate(e.target.value)
+});
+modal.addEventListener('input',e=>{
+ if(['jrFavorites','jrQuery','jrPast'].includes(e.target.id))updateArchive();
+ if(['jrDelivery','jrLetter'].includes(e.target.id))saveLetterDraft()
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||view!=='diary')return;
+ const action={jrUnlockPass:'unlock',jrNewTag:'addTag',jrPassword:'securitySave',jrAgain:'securitySave'}[e.target.id];
+ if(action&&e.key==='Enter'){e.preventDefault();journalAction(action)}
+ if(e.target.id==='jrBody'&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();journalAction('save')}
+});
+;
+const wishIcons=['🎯','🎮','📱','✈️','📷','🏠','🚗','🎁','🎧','📚','🌱','🐾'];
+const newLocalId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
+const wishes=()=>data.wishes||[];
+const savedCents=w=>w.records.reduce((n,r)=>n+r.cents,0);
+const wishDone=w=>savedCents(w)>=w.target;
+const wishMoney=cents=>money(cents/100);
+function allocatedBonus(id,list=wishes()){
+ return list.reduce((sum,w)=>sum+w.records.reduce((n,r)=>n+(r.source===id?r.cents:0),0),0)
+}
+function validateWishes(list,bonuses){
+ const ids=new Set(),unique=id=>{
+  if(typeof id!=='string'||!/^[a-f0-9]{24}$/.test(id)||ids.has(id))return false;
+  ids.add(id);return true
+ };
+ const amount=n=>Number.isSafeInteger(n)&&n>0&&n<=1e11;
+ const available=new Map(bonuses.map(r=>[r.id,r.cents]));
+ check(Array.isArray(list),'愿望清单格式不正确');
+ let ratio=0;
+ for(const w of list){
+  check(w&&unique(w.id)&&typeof w.name==='string'&&w.name.trim()&&w.name.length<=32&&wishIcons.includes(w.icon)&&amount(w.target)&&
+   Number.isInteger(w.ratio)&&w.ratio>=0&&w.ratio<=100&&validDay(w.created)&&Array.isArray(w.records),'请检查愿望名称、目标和储蓄比例');
+  for(const r of w.records){
+   check(r&&unique(r.id)&&validDay(r.day)&&amount(r.cents),'愿望存入记录无效');
+   if(!['manual','salary'].includes(r.source)){
+    check(available.has(r.source)&&available.get(r.source)>=r.cents,'奖金可分配余额不足');
+    available.set(r.source,available.get(r.source)-r.cents)
+   }
+  }
+  check(savedCents(w)<=w.target,'目标不能低于已存金额');
+  check(wishDone(w)?validDay(w.completed):!w.completed,'达成日期无效');
+  if(!wishDone(w))ratio+=w.ratio
+ }
+ check(ratio<=100,'进行中的愿望合计储蓄比例不能超过 100%，请先调低其他愿望的比例')
+}
+function wishStrip(){
+ const active=wishes().filter(w=>!wishDone(w));
+ const w=active[0];if(!w)return '';
+ const progress=pct(savedCents(w),w.target);
+ return '<button data-go="wishes" class="wishStrip"><span>'+w.icon+' '+safe(w.name)+'</span><span class="track"><i style="width:'+progress+'%"></i></span><b>'+progress+'%</b><small>愿望清单 ›</small></button>'
+}
+function wishPlan(w){
+ const day=new Date(),a=month(day),b=month(day,1);
+ const monthly=Math.round(model.total(a,b).cash*w.ratio);
+ const earned=Math.floor(model.total(a,day).cash*w.ratio);
+ const deposited=w.records.filter(r=>r.source==='salary'&&r.day.startsWith(key(day).slice(0,7))).reduce((n,r)=>n+r.cents,0);
+ return {monthly,remaining:Math.max(0,earned-deposited)}
+}
+function wishCard(w){
+ const saved=savedCents(w),left=w.target-saved,progress=pct(saved,w.target),done=!left;
+ const plan=wishPlan(w),hour=model.rate(now);
+ const estimate=hour>0?'相当于 '+fmt(Math.ceil(left/hour/10)/10,1)+' 小时工资':'暂无时薪估算';
+ const caption=cfg.hidden?'已隐藏金额和工时估算':done?'达成于 '+w.completed:'还差 '+wishMoney(left)+' · '+estimate;
+ const planText=w.ratio?'月储蓄 '+w.ratio+'%'+(cfg.hidden?'':' · 本月计划 '+wishMoney(plan.monthly)):'手动存入';
+ return '<article class="panel wishCard '+(done?'wishDone':'')+'"><div class="between"><div class="row"><span class="wishIcon">'+w.icon+'</span><h2>'+safe(w.name)+'</h2></div>'+
+  ib('wish-edit-'+w.id,'edit','编辑愿望')+'</div>'+
+  '<div class="between wrap"><b class="mint">'+wishMoney(saved)+' <small> / '+wishMoney(w.target)+'</small></b><strong>'+progress+'%</strong></div>'+
+  '<div class="track"><i style="width:'+progress+'%"></i></div><p>'+caption+'</p>'+
+  '<div class="between wrap"><small>'+(done?'已实现':planText)+'</small>'+button('wish-history-'+w.id,'明细','','tweak mint')+'</div>'+
+  (done?'':button('wish-fund-'+w.id,'存一笔','add','btn primary'))+'</article>'
+}
+function wishesPage(){
+ const active=wishes().filter(w=>!wishDone(w)),done=wishes().filter(wishDone);
+ const ratio=active.reduce((n,w)=>n+w.ratio,0);
+ return title('愿望清单','把想做的事，一笔一笔存起来。',button('wish-new','新建愿望','add','btn primary'))+
+ '<section class="panel wishSummary">'+gridData([['进行中',active.length+' 个'],['累计存入',wishMoney(wishes().reduce((n,w)=>n+savedCents(w),0)),'','mint'],['月储蓄比例',ratio+'%']])+
+ '<p>计划按本月排班收入估算，不含一次性奖金。只有确认存入才会更新进度，所有记录仅用于本地记账。</p></section>'+
+ (active.length?'<div class="grid wishGrid">'+active.map(wishCard).join('')+'</div>':
+ '<div class="panel center wishEmpty">'+fishImg(1)+'<h2>'+(done.length?'下一个愿望是什么？':'写下第一个愿望')+'</h2><p>一次旅行、一副耳机，或者一笔备用金。</p>'+button('wish-new','添加愿望','wishes')+'</div>')+
+ '<div class="between wishWall"><h2>'+icon('trophy')+' 愿望纪念墙</h2><small>已实现 '+done.length+' 个</small></div>'+
+ (done.length?'<div class="grid wishGrid">'+done.sort((a,b)=>b.completed.localeCompare(a.completed)).map(wishCard).join('')+'</div>':'<p>存满目标后，愿望会自动移到这里。</p>')
+}
+const wishInput=(id,label,value='',placeholder='')=>'<label>'+label+'<input id="'+id+'" inputmode="decimal" maxlength="14" value="'+value+'" placeholder="'+placeholder+'"></label>';
+function wishEditor(w){
+ const used=wishes().filter(x=>x!==w&&!wishDone(x)).reduce((t,x)=>t+x.ratio,0);
+ popup(w?'编辑愿望':'新建愿望','<div class="formgrid">'+
+  '<label class="all">愿望名称<input id="wishName" maxlength="32" placeholder="例如：去看极光" value="'+safe(w?.name||'')+'"></label>'+
+  '<label>图标<select id="wishIcon">'+opts(Object.fromEntries(wishIcons.map(i=>[i,i])),w?.icon||wishIcons[0])+'</select></label>'+
+  wishInput('wishTarget','目标金额（元）',w?(w.target/100).toFixed(2):'','5000')+
+  wishInput('wishRatio','月储蓄比例（%）',w?.ratio??Math.min(10,100-used))+
+  (w?'<label>已存金额（元）<input disabled value="'+wishMoney(savedCents(w))+'"></label>':wishInput('wishInitial','已有存款（元）','','0'))+
+  '<div class="hint all">填 0 可完全手动存入。其他进行中的愿望已分配 '+used+'%。调整比例只会改变后续计划。</div></div>'+
+  '<div class="actions wrap">'+(w?button('wish-delete-'+w.id,'删除愿望','','tweak red'):'')+button('close','取消')+
+  button('wish-save-'+(w?.id||''),'保存愿望','check','btn primary')+'</div>')
+}
+function wishSources(w){
+ const result=[['manual','手动存入',w.target-savedCents(w)]];
+ if(w.ratio)result.push(['salary','本月工资计划',wishPlan(w).remaining]);
+ for(const b of data.bonuses||[]){
+  const available=b.cents-allocatedBonus(b.id);
+  if(available>0)result.push([b.id,b.day+' · '+b.kind+(b.memo?' · '+b.memo:''),available])
+ }
+ return result
+}
+function openWishFund(w){
+ const sources=wishSources(w);
+ popup('存入 · '+safe(w.name),'<div class="stack"><label>来源<select id="wishSource">'+sources.map(([id,label,n])=>'<option value="'+id+'">'+safe(label)+(id==='manual'?'':' · 可用 '+wishMoney(n))+'</option>').join('')+'</select></label>'+
+  wishInput('wishAmount','存入金额（元）')+'<div class="between wrap"><small id="wishLimit"></small>'+button('wish-fill-'+w.id,'存入可用金额','','tweak mint')+'</div>'+
+  '<p>工资计划按本月已赚工资乘以储蓄比例，再扣除本月已从该计划存入的金额。已记录的奖金可单独分配。</p></div>'+
+  '<div class="actions">'+button('close','取消')+button('wish-deposit-'+w.id,'确认存入','check','btn primary')+'</div>');
+ $('wishSource').onchange=()=>{
+  $('wishAmount').value='';
+  put('wishLimit','本次最多 '+wishMoney(fundLimit(w)))
+ };
+ $('wishSource').onchange()
+}
+function fundLimit(w){
+ const entry=wishSources(w).find(row=>row[0]===$('wishSource').value);
+ return Math.min(w.target-savedCents(w),entry?.[2]||0)
+}
+function wishHistory(w){
+ const rows=[...w.records].reverse().map(r=>{
+  const bonus=data.bonuses?.find(b=>b.id===r.source);
+  return '<div class="between wishRow"><div>'+safe(bonus?.kind||(r.source==='salary'?'工资计划':'手动存入'))+'<br><small>'+r.day+'</small></div><b class="mint">'+wishMoney(r.cents)+'</b>'+
+  button('wish-undo-'+w.id+'-'+r.id,'撤销','','tweak')+'</div>'
+ });
+ popup(safe(w.name)+' · 存入明细','<p>已存 '+wishMoney(savedCents(w))+' / '+wishMoney(w.target)+'</p>'+(rows.join('')||'<p>还没有存入记录。</p>'))
+}
+function wishCents(id){
+ const raw=$(id).value.trim();
+ check(/^\d+(?:\.\d{1,2})?$/.test(raw)&&Number(raw)>0&&Number(raw)<=1e9,'金额需大于 0，不超过 10 亿元，最多两位小数');
+ return Math.round(Number(raw)*100)
+}
+function wishAction(action){
+ const [,op,id,record]=action.split('-'),list=structuredClone(wishes()),w=list.find(x=>x.id===id);
+ const before=w&&wishDone(w),today=key(new Date());
+ try{
+  if(id&&!w)throw Error('愿望已变更，请重新打开');
+  if(op==='history')return wishHistory(w);
+  if(cfg.hidden)return popup('金额已隐藏','<p>请先在收入看板点击眼睛图标显示金额，再管理愿望。</p>');
+  if(op==='new'||op==='edit')return wishEditor(wishes().find(x=>x.id===id));
+  if(op==='fund')return openWishFund(w);
+  if(op==='fill'){$('wishAmount').value=(fundLimit(w)/100).toFixed(2);return}
+  if(op==='delete'||op==='undo'){
+   const remove=op==='delete';
+   const free=100-list.filter(item=>!wishDone(item)).reduce((sum,item)=>sum+item.ratio,0);
+   const note=before&&w.ratio>free?'其他愿望已占用部分额度，恢复后月储蓄比例将调为 '+free+'%。':'';
+   return popup(remove?'删除这个愿望？':'撤销这笔存入？','<p>'+(remove?'将删除「'+safe(w.name)+'」及其全部存入记录。':'愿望进度将重新计算。'+note)+'相关奖金会恢复可分配额度。</p><div class="actions">'+button('close','取消')+button('wish-'+(remove?'remove':'reverse')+'-'+id+'-'+(record||''),'确认','','btn danger')+'</div>')
+  }
+  let changed=w;
+  const addRecord=(source,cents)=>changed.records.push({id:newLocalId(),day:today,source,cents});
+  switch(op){
+   case 'save':{
+    const name=$('wishName').value.trim(),ratio=$('wishRatio').value.trim();
+    check(name,'请填写愿望名称');check(/^\d{1,3}$/.test(ratio)&&+ratio<=100,'储蓄比例请填 0 到 100 的整数');
+    if(!w){changed={id:newLocalId(),created:today,records:[]};list.push(changed)}
+    Object.assign(changed,{name,ratio:+ratio,target:wishCents('wishTarget'),icon:$('wishIcon').value});
+    if(!w&&Number($('wishInitial').value)!==0)addRecord('manual',wishCents('wishInitial'));
+    break
+   }
+   case 'deposit':{
+    const amount=wishCents('wishAmount');
+    check(amount<=fundLimit(w),'金额超过可用余额或愿望剩余目标');
+    addRecord($('wishSource').value,amount);break
+   }
+   case 'reverse':w.records=w.records.filter(r=>r.id!==record);break;
+   case 'remove':list.splice(list.indexOf(w),1);changed=null;break;
+   default:return
+  }
+  if(changed)changed.completed=wishDone(changed)?(changed.completed||today):null;
+  if(op==='reverse'&&before){
+   const used=list.filter(item=>item!==w&&!wishDone(item)).reduce((sum,item)=>sum+item.ratio,0);
+   w.ratio=Math.min(w.ratio,100-used)
+  }
+  validateWishes(list,data.bonuses||[]);
+  const old=data.wishes;data.wishes=list;save();
+  if(!persistent){data.wishes=old;throw Error('本机存储不足，愿望未更新')}
+  modal.close();render();
+  if(changed&&wishDone(changed)&&!before){celebrate(true);toast('愿望实现啦！已收进纪念墙')}
+  else toast(changed?'愿望已更新':'愿望已删除')
+ }catch(e){if(modal.open)put('error',e.message);else toast(e.message)}
+}
+;
+let draft,tab,guided=false,exceptionDraft;
 const units={month:'固定月薪',year:'年薪',day:'日薪',hour:'时薪',custom:'自定义周期'};
 const rules={day:'每月固定日期',end:'每月月底',nth:'每月第 N 个工作日',weekly:'每周',twice:'每两周',dates:'指定日期'};
 const exceptions={work:'调班上班',off:'调休',leave:'无薪请假',holiday:'节假日',ot:'加班'};
@@ -856,9 +2218,21 @@ function validateConfig(c){
  check(c.exceptions&&typeof c.exceptions==='object'&&Object.entries(c.exceptions).every(([d,e])=>validDay(d)&&e&&Object.hasOwn(exceptions,e.type)&&(!e.pair||goodPair(e.pair))&&(e.type!=='ot'||goodPair(e.pair))),'请检查指定排班日期和时段');
  return c
 }
+const bonusKinds=['项目奖金','年终奖','季度奖','其他奖金'];
+function validBonuses(rows){
+ if(rows===undefined)return true;
+ return Array.isArray(rows)&&new Set(rows.map(r=>r?.id)).size===rows.length&&rows.every(r=>
+  r&&typeof r.id==='string'&&/^[a-f0-9]{24}$/.test(r.id)&&validDay(r.day)&&
+  bonusKinds.includes(r.kind)&&Number.isSafeInteger(r.cents)&&r.cents>0&&r.cents<=1e11&&
+  typeof r.memo==='string'&&r.memo.length<=60)
+}
 function validateData(d){
  check(d&&d.version===1&&Array.isArray(d.sessions)&&Array.isArray(d.fish)&&Array.isArray(d.decor)&&Number.isSafeInteger(d.spent)&&d.spent>=0,'请选择薪跳加速导出的 JSON 备份');
  validateConfig(d.config);
+ check(validBonuses(d.bonuses),'一次性奖金记录不正确');
+ if(d.wishes!==undefined)validateWishes(d.wishes,d.bonuses||[]);
+ if(d.goods!==undefined)check(Array.isArray(d.goods)&&d.goods.length>0&&d.goods.length<=20&&d.goods.every(g=>Array.isArray(g)&&g.length===3&&typeof g[0]==='string'&&g[0].length<=10&&Number.isFinite(g[1])&&g[1]>=.01&&g[1]<=1e9&&typeof g[2]==='string'&&g[2].length<=3),'商品记录不正确');
+ if(d.punches!==undefined)check(Array.isArray(d.punches)&&d.punches.every(validDay),'打卡日期不正确');
  check(d.fish.length<=20&&d.fish.every((f,i)=>Number.isInteger(f.type)&&f.type>=0&&f.type<6&&typeof f.name==='string'&&f.id===i+1),'小鱼数据不正确');
  const time=x=>Number.isFinite(x)&&x>0&&x<8e12,valid=s=>s&&typeof s.name==='string'&&s.name.length<=12&&time(s.start);
  check(!d.active||valid(d.active)&&d.active.start<Date.now()+60000,'当前计时数据无效');
@@ -866,7 +2240,8 @@ function validateData(d){
  check(d.spent<=30+report(d.sessions).coins,'鱼币记录不正确');return d
 }
 function openSettings(k){
- draft=JSON.parse(JSON.stringify(cfg));tab=k==='settings'?'salary':k;showSettings()
+ guided=k==='guide';exceptionDraft=null;
+ draft={effects:true,...JSON.parse(JSON.stringify(cfg))};tab=guided||k==='settings'?'salary':k;showSettings()
 }
 function field(k,label,type='number',extra=''){
  return '<label>'+label+'<input data-field="'+k+'" type="'+type+'" value="'+safe(draft[k])+'" '+(type==='number'?'step="any" min="0" ':'')+extra+'></label>'
@@ -874,7 +2249,6 @@ function field(k,label,type='number',extra=''){
 const opts=(obj,v)=>Object.entries(obj).map(([k,l])=>'<option value="'+k+'" '+(String(v)===k?'selected':'')+'>'+l+'</option>').join('');
 const select=(k,l,items)=>'<label>'+l+'<select data-field="'+k+'">'+opts(items,draft[k])+'</select></label>';
 const box=(k,l)=>'<label class="check"><input type="checkbox" data-field="'+k+'" '+(draft[k]?'checked':'')+'>'+l+'</label>';
-const pairUI=(path,p)=>'<input aria-label="开始时间" type="time" value="'+safe(p[0])+'" data-pair="'+path+'-0"> 至 <input aria-label="结束时间" type="time" value="'+safe(p[1])+'" data-pair="'+path+'-1">';
 const hint=text=>'<div class="all hint">'+text+'</div>';
 function salaryForm(){
  let d=draft;
@@ -882,7 +2256,8 @@ function salaryForm(){
  select('tax','金额口径',{'税前':'税前','税后':'税后'})+field('otFactor','加班倍率')+
  (['month','year'].includes(d.unit)?select('basis','月薪折算基数',{actual:'当月实际工作日',fixed:'固定 21.75 天',other:'自定义天数'})+(d.basis==='other'?field('divisor','每月计薪天数'):'<div></div>'):'')+
  (d.unit==='custom'?field('customHours','每周期工时（小时）')+'<div></div>':'')+
- field('bonus','每月奖金（元）')+field('allowance','每月补贴（元）')+
+ field('bonus','每月固定奖金（元）')+field('allowance','每月补贴（元）')+
+ hint('项目奖、年终奖等单笔收入请到首页「本月已赚 → 记奖金」按到账日记录。此处填写每月都会发放的固定金额。')+
  hint('按你填写的税前或税后金额估算，不自动扣税。奖金、补贴按当月排班工时分摊，加班按折算时薪乘以倍率。')+
  hint('修改后会按新规则重算看板和本次计时。已结算的摸鱼记录保持不变。')
 }
@@ -890,15 +2265,16 @@ function scheduleForm(){
  let c=draft;
  let days=[1,2,3,4,5,6,0].map(d=>'<button data-act="weekday-'+d+'" class="'+(c.days.includes(d)?'on':'')+'" '+(c.rota==='swing'&&d===6?'disabled':'')+'>周'+'日一二三四五六'[d]+'</button>').join('');
  let list=Object.entries(c.exceptions).sort().map(([day,e])=>'<div class="between small">'+day+' · '+exceptions[e.type]+(e.pair?' '+e.pair.join('–'):'')+ib('exceptdel-'+day,'close','删除该排班')+'</div>').join('');
- return select('rota','工作制度',{week:'每周自选工作日',swing:'大小周',cycle:'循环排班'})+
+ return shiftControls(c)+
+ '<div class="all field">工作日'+presetButtons('pattern',patterns,patternIndex(c))+'</div>'+
+ select('rota','工作制度',{week:'每周自选工作日',swing:'大小周',cycle:'循环排班'})+
  (c.rota!=='week'?field('anchor',c.rota==='swing'?'单休周内任意一天':'首个上班日','date'):'<div></div>')+
  (c.rota==='cycle'?field('on','连续上班天数')+field('off','连续休息天数'):'<div class="all field">每周上班日'+(c.rota==='swing'?'（周六自动隔周上班）':'')+'<div class="days">'+days+'</div></div>')+
- '<div class="all field"><div class="between">上班时段'+button('shiftadd','添加时段','add','tweak')+'</div>'+
- c.shifts.map((s,i)=>'<div class="inputpair">'+pairUI(i,s)+(c.shifts.length>1?ib('shiftdel-'+i,'close','删除时段'):'')+'</div>').join('')+'<small>结束时间早于开始时间时按次日下班计算。</small></div>'+
- box('lunch','设置午休')+(c.lunch?box('paid','午休计薪')+'<div class="inputpair all">'+pairUI('rest',c.rest)+'</div>':'')+
+ '<details class="all advanced"><summary>高级排班 · 多时段、调休和加班（'+Object.keys(c.exceptions).length+'）</summary><div class="formgrid">'+
+ '<div class="between all"><small>分段上班可额外添加时段</small>'+button('shiftadd','添加时段','add','btn compact')+'</div>'+
  '<hr class="all"><h3 class="all">指定日期</h3><label>日期<input type="date" id="exdate" value="'+key(now)+'"></label><label>类型<select id="extype">'+opts(exceptions,'off')+'</select></label><div id="extime" class="inputpair all" hidden><input type="time" id="exstart" aria-label="指定开始时间" value="18:00"> 至 <input type="time" id="exend" aria-label="指定结束时间" value="20:00"></div>'+
  '<div class="between all"><small>同一天再次添加会替换原安排。</small>'+button('exceptadd','添加日期','add','btn compact')+'</div><div class="all">'+list+'</div>'+
- hint('调班上班沿用上方时段。调休和节假日不计入工作日，无薪请假保留计薪基数。加班仅对正常时段以外的时间计算。')
+ hint('调班上班沿用上方时段。调休和节假日不计入工作日，无薪请假保留计薪基数。加班仅对正常时段以外的时间计算。')+'</div></details>'
 }
 function paydayForm(){
  let c=draft,rule=c.payRule;
@@ -911,15 +2287,29 @@ function paydayForm(){
 }
 function personalForm(){
  return box('hidden','隐藏收入金额')+select('mask','隐藏时显示',{stars:'星号遮挡',coins:'虚拟金币（每元 10 枚）'})+box('motion','水族馆动画')+box('sound','投喂和计时音效')+
+ box('effects','工资动画和下班金币雨')+
  hint('按 B 可切换到空白工作表，再按 B 或 Esc 返回。全屏可通过右上角按钮切换。')+
  '<hr class="all"><h3 class="all">本地数据</h3><div class="row all wrap">'+button('export','导出备份')+'<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">导入备份<input id="import" type="file" hidden accept=".json,application/json"></label></div>'+
- hint('数据只在当前浏览器和页面地址下保存。清理浏览器、换设备或使用离线副本前，请先导出备份。备份含薪资明文，请妥善保管。')+
+ hint('数据只在当前浏览器和页面地址下保存。这里的备份含薪资、奖金和愿望清单明文，不含日记和信件。更换设备或清理浏览器前，请另到「打工日记 → 备份」导出日记。')+
  '<div class="all">'+button('offline','下载离线网页版','web','btn compact')+'</div>'
 }
 function showSettings(keep=false){
  let sc=keep?modal.scrollTop:0;
- popup('个性设置','<div class="tabbar">'+Object.entries(tabs).map(([k,t])=>button('tab-'+k,t,'',tab===k?'active':'')).join('')+'</div><div class="formgrid">'+({salary:salaryForm,schedule:scheduleForm,payday:paydayForm,personal:personalForm})[tab]()+'</div><div class="actions">'+button('close','取消')+button('apply','保存设置','check','btn primary')+'</div>','settings');modal.scrollTop=sc;
- payPreview()
+ if($('exdate')){
+  exceptionDraft={open:modal.querySelector('.advanced').open};
+  for(const id of ['exdate','extype','exstart','exend'])exceptionDraft[id]=$(id).value
+ }
+ const steps=Object.keys(tabs).slice(0,3),index=steps.indexOf(tab);
+ const nav=guided?steps:Object.keys(tabs);
+ const back=guided&&index>0?button('tab-'+steps[index-1],'上一步'):button('close',guided?'稍后设置':'取消');
+ const next=guided&&index<2?button('tab-'+steps[index+1],'下一步','','btn primary'):button('apply','保存设置','check','btn primary');
+ popup(guided?'首次设置 · '+(index+1)+' / 3':'个性设置','<div class="tabbar">'+nav.map(k=>button('tab-'+k,tabs[k],'',tab===k?'active':'')).join('')+'</div><div class="formgrid">'+({salary:salaryForm,schedule:scheduleForm,payday:paydayForm,personal:personalForm})[tab]()+'</div><div class="actions">'+back+next+'</div>','settings');
+ if(exceptionDraft&&$('exdate')){
+  modal.querySelector('.advanced').open=exceptionDraft.open;
+  for(const id of ['exdate','extype','exstart','exend'])$(id).value=exceptionDraft[id];
+  $('extime').hidden=exceptionDraft.extype!=='ot'
+ }
+ payPreview();schedulePreview();modal.scrollTop=sc;
 }
 function payPreview(){
  if(!$('payPreview'))return;
@@ -934,10 +2324,9 @@ function download(blob,name){
 }
 let incoming=null;
 modal.addEventListener('input',e=>{
- let el=e.target,k=el.dataset.field,p=el.dataset.pair;
+ let el=e.target,k=el.dataset.field;
  if(k)draft[k]=el.type==='checkbox'?el.checked:(el.type==='number'||k==='weekday')?(el.value===''?NaN:Number(el.value)):el.value;
- if(p){let [i,j]=p.split('-');(i==='rest'?draft.rest:draft.shifts[+i])[j]=el.value}
- if(k)payPreview()
+ if(k){payPreview();schedulePreview()}
 });
 modal.addEventListener('change',async e=>{
  let el=e.target;
@@ -955,11 +2344,14 @@ function settingsAction(k){
  try{
   switch(op){
    case 'apply':
-    validateConfig(draft);draft.configured=cfg.configured||tab==='salary'||['salary','unit','basis','divisor','bonus','allowance','tax','customHours'].some(k=>draft[k]!==cfg[k]);
+    validateConfig(draft);draft.configured=guided||cfg.configured||tab==='salary'||['salary','unit','basis','divisor','bonus','allowance','tax','customHours'].some(k=>draft[k]!==cfg[k]);
     cfg=data.config=draft;model=engine(cfg);save();modal.close();render();toast(persistent?'设置已保存':'设置已应用，浏览器无法保存');return;
    case 'tab':tab=v;return showSettings();
+   case 'pick':return pickTime(v);
+   case 'template':draft.shifts[0]=templates[+v].slice(1);break;
+   case 'pattern':applyPattern(+v);break;
    case 'weekday':draft.days=draft.days.includes(+v)?draft.days.filter(d=>d!==+v):[...draft.days,+v];break;
-   case 'shiftadd':check(draft.shifts.length<8,'最多可添加 8 个时段');draft.shifts.push(['19:00','21:00']);break;
+   case 'shiftadd':check(draft.shifts.length<8,'最多可添加 8 个时段');draft.shifts.push(['19:00','21:00']);showSettings(true);modal.querySelector('.shiftRow:last-child')?.scrollIntoView({block:'center'});return;
    case 'shiftdel':draft.shifts.splice(+v,1);break;
    case 'exceptadd':{
     let d=$('exdate').value,type=$('extype').value;
