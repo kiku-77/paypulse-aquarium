@@ -343,7 +343,80 @@ nav{gap:clamp(12px,1.5vw,23px)}
 .jrPaperEntry .row{gap:14px}
 .jrCalendar .heat .jrTotal{position:absolute;top:2px;left:3px;color:var(--mint);font-size:.65rem;line-height:1}
 .jrRead .jrNumbers{margin-bottom:0}
-@media(max-width:410px){.jrCalendar .heat .jrTotal{top:auto;bottom:2px;left:1px;font-size:.55rem}}</style>
+@media(max-width:410px){.jrCalendar .heat .jrTotal{top:auto;bottom:2px;left:1px;font-size:.55rem}}
+.vault{max-width:980px;margin:0 auto}
+.vault>.tweak .ico{width:16px}
+footer.container #storage button{display:inline-flex;color:inherit;font-size:inherit}
+.vaultHead{margin:12px 0 19px}
+.vaultHead h1{font-size:1.8rem}
+.vaultHero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:28px 34px;border-color:#295b5b;background:radial-gradient(ellipse at 80% 80%,#18515066,transparent 58%),linear-gradient(115deg,#113239,#0e2234 75%)}
+.vaultHero h2{font-size:1.38rem}
+.vault p{margin:9px 0 16px;font-size:.91rem}
+.vaultHero p{color:#b9d2d8}
+.vaultHero small{display:block;margin-top:14px;color:#9bbabb;font-size:.825rem}
+.vaultArt{width:32%;max-width:300px;filter:drop-shadow(0 10px 18px #07182577)}
+.vaultColumns{display:grid;grid-template-columns:1.24fr 1fr;gap:18px;margin:18px 0}
+.vaultColumns .stack{gap:18px;grid-template-rows:auto auto}
+.vaultColumns .stack article{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.vaultColumns .stack .between{width:100%}
+.vaultColumns .stack p:last-child{margin-bottom:0}
+.vaultList h2{margin-bottom:6px}
+.vaultItem{display:flex;align-items:center;padding:13px 0;gap:14px}
+.vaultItem:last-child{padding-bottom:0}
+.vaultItem+.vaultItem,.vaultCompare>div+div{border-top:1px solid var(--line)}
+.vaultItem b,.vaultItem small{display:block}
+.vaultItem b{font-size:.96rem}
+.vaultItem .badge{width:40px;height:40px;border-radius:12px;flex:none}
+.vaultSafety h2{display:flex;align-items:center;gap:10px}
+.vaultSafety h2 .ico{color:var(--mint);width:21px}
+.vaultSafety b{margin-top:12px;color:var(--mint)}
+.vaultSafety>small{padding:4px 10px;background:#1a2a40;border-radius:7px}
+.vaultSwitch{border-radius:22px;width:46px;height:26px;justify-content:flex-start;background:#3c5067;padding:4px}
+.vaultSwitch i{width:18px;height:18px;border-radius:50%;background:#c0d2df;transition:transform .17s}
+.vaultSwitch[aria-checked=true]{background:var(--mint)}
+.vaultSwitch[aria-checked=true] i{background:#103b36;transform:translateX(20px)}
+.vaultFoot .ico,.reminder .ico{width:16px}
+.vaultFoot small{font-size:.8rem}
+.vaultForm{display:grid;gap:16px}
+.vaultForm input{font-size:16px}
+.vaultForm input[type=file]{font-size:.84rem;height:auto;padding:8px}
+.vaultForm input::file-selector-button{background:#243954;border:none;color:#ddedff;padding:8px 12px;border-radius:6px;cursor:pointer}
+.vaultForm .actions{margin-top:0}
+.vaultCompare{background:#0b1523;padding:3px 16px;border-radius:14px}
+.vaultCompare>div{display:grid;grid-template-columns:.85fr 1fr 1fr;align-items:center;padding:8px 0;font-size:.86rem;gap:9px}
+.vaultCompare small{display:grid;font-size:.83rem;line-height:1.42}
+.vaultCompare small.mint{color:var(--mint)}
+.vaultScope button{flex:1;padding:8px 3px;font-size:.88rem}
+.vaultPreview .vaultForm{gap:12px}
+.vaultPreview .hint{font-size:.84rem;line-height:1.55}
+.vaultPreview .actions{position:sticky;bottom:0;background:var(--card);padding:7px 0}
+.vaultDialog .error:empty{display:none}
+.reminder{background:#143033;border:1px solid #255f59;border-radius:12px;padding:11px 15px;margin-bottom:16px;font-size:.88rem}
+@media(max-width:1060px) and (min-width:851px){nav .navFull{display:none}nav .navShort{display:block}}
+@media(max-width:760px){
+ .vaultHead h1{font-size:1.4rem}
+ .vaultHero{position:relative;padding:21px;isolation:isolate}
+ .vaultHero p{max-width:72%;font-size:.86rem}
+ .vaultArt{position:absolute;right:0;top:18px;z-index:-1}
+ .vaultHero .row{gap:8px}
+ .vaultHero .btn{font-size:.86rem;padding:0 10px;flex:1;gap:6px}
+ .vaultHero .ico{width:17px}
+ .vaultColumns{grid-template-columns:1fr;gap:12px;margin:12px 0}
+ .vaultColumns .stack{gap:12px}
+ .vaultItem{padding:10px 0}
+ .vaultItem small,.vaultCompare small{font-size:.8rem}
+ .vault p{margin-bottom:12px}.vaultHero small{margin-top:12px}
+ .vault .pill{font-size:.77rem}
+}
+@media(max-width:420px){
+ .tools .divider,.tools [data-act=full]{display:none}
+ .vaultHero{padding:16px}.vaultHero .btn{padding:0 7px;font-size:.81rem}
+ .vaultCompare{padding:5px 10px}
+ .vaultCompare>div{font-size:.78rem;gap:6px;padding:6px 0;grid-template-columns:.94fr 1fr 1fr}
+ .vaultCompare small,.vaultScope button,.vaultPreview .hint{font-size:.76rem}
+ .vaultPreview .vaultForm{gap:9px}
+}
+@media(max-width:355px){.vaultHero .btn .ico{display:none}.tools .coinpill{padding:4px 6px}.vaultHead h1{font-size:1.2rem}}</style>
 </head>
 <body>
 <header><div class="container top"><button class="brand" data-go="home" aria-label="薪跳加速首页"><svg viewBox="0 0 42 30" fill="currentColor" aria-hidden="true"><path d="M16 4h12v3h6v4h4v3h4v5h-5v4h-6v3H17v-4h-5v-3H9v4H3v-5h3v-6H3V7h6v4h4V8h3z"/><path d="M19 4V1h8v4H15v3H5V5h6V4zM0 13h9v3H0zm9 11h9v3H9z" fill="#27c9aa"/><path d="M29 11h4v5h-4z" fill="#071b2a"/><path d="M21 16h5v3h-5v3h-4v-6z" fill="#0ea68e"/></svg>薪跳加速</button>
@@ -848,20 +921,22 @@ function quickStart(){
 }
 function header(){
  $('nav').innerHTML=Object.entries(menus).map(([k,v])=>'<button data-go="'+k+'" class="'+(view===k?'active':'')+'" aria-label="'+v+'" '+(view===k?'aria-current="page"':'')+'>'+icon(k)+'<span class="navFull">'+v+'</span><span class="navShort">'+shortMenus[k]+'</span></button>').join('');
- $('tools').innerHTML='<button class="coinpill" data-go="tank" title="鱼币余额 · 进入水族馆" aria-label="鱼币余额 '+balance()+'">'+coin+balance()+'</button><i class="divider"></i>'+ib('full','expand','切换全屏')+ib('settings','settings','个性设置');
- $('storage').innerHTML=icon('shield')+(persistent?'数据仅保存在本机':'浏览器存储不可用，请导出备份')+(!cfg.configured?'　·　示例薪资':'');
+ $('tools').innerHTML='<button class="coinpill" data-go="tank" title="鱼币余额 · 进入水族馆" aria-label="鱼币余额 '+balance()+'">'+coin+balance()+'</button><i class="divider"></i>'+ib('full','expand','切换全屏')+ib('vault-open','shield','数据管理中心',view==='backup'?'iconbtn mint':'iconbtn')+ib('settings','settings','个性设置');
+ $('storage').innerHTML=button('vault-open',persistent?'数据仅保存在本机':'浏览器存储不可用，请导出备份','shield','tweak')+(!cfg.configured?'　·　示例薪资':'');
 }
 function render(){
- now=new Date();cal={};header();document.title='薪跳加速 · '+menus[view];
- main.innerHTML=({home:dashboard,fish:fishPage,tank:tankPage,diary:journalPage,wishes:wishesPage,chart:statsPage,trophy:trophyPage})[view]();
+ now=new Date();cal={};header();document.title='薪跳加速 · '+(menus[view]||'数据管理中心');
+ main.innerHTML=({home:dashboard,fish:fishPage,tank:tankPage,diary:journalPage,wishes:wishesPage,chart:statsPage,trophy:trophyPage,backup:backupPage})[view]();
+ if(view==='home')backupReminder();
  if($('ocean'))mountSea(view==='home');
  mountPersonal();
  tick(true)
 }
 function go(k){
- if(!Object.hasOwn(menus,k))return;
+ if(k!=='backup'&&!Object.hasOwn(menus,k))return;
  if(view==='diary'&&k!=='diary')leaveJournal();
  if(k==='diary'&&view!=='diary')journalDay??=key(new Date());
+ clearTimeout(toastId);$('notice').classList.remove('show');
  modal.close();view=k;offset=0;render();window.scrollTo(0,0)
 }
 function title(name,sub,action=''){return '<div class="title"><div><h1>'+name+'</h1><p>'+sub+'</p></div>'+action+'</div>'}
@@ -1035,7 +1110,7 @@ function boss(){
  let c=$('cover');c.hidden=!c.hidden;
  if(!c.hidden){
   $('sheet').innerHTML=Array.from({length:13*60},(_,i)=>'<span>'+(i<13?(i?String.fromCharCode(64+i):''):i%13?'':i/13)+'</span>').join('');document.title='工作表 1'
- }else document.title='薪跳加速 · '+menus[view]
+ }else document.title='薪跳加速 · '+(menus[view]||'数据管理中心')
 }
 document.addEventListener('keydown',e=>{
  if(modal.open){
@@ -1052,6 +1127,7 @@ document.addEventListener('click',async e=>{
  if(k.startsWith('jr-'))return journalAction(k.slice(3));
  if(k.startsWith('bonus-'))return bonusAction(k);
  if(k.startsWith('wish-'))return wishAction(k);
+ if(k.startsWith('vault-'))return backupAction(k.slice(6));
  let [op,val]=k.split('-');
  switch(op){
  case 'close':return modal.close();
@@ -2193,6 +2269,234 @@ function wishAction(action){
  }catch(e){if(modal.open)put('error',e.message);else toast(e.message)}
 }
 ;
+// Complete backups preserve the original journal envelope, including its independent lock.
+const backupMetaKey=keyName+'.backup-meta',safetyKey=keyName+'.before-restore';
+const backupFormat='paypulse-full-1';
+Object.assign(paths,{
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+ history:'M3 12a9 9 0 1 0 2-6L3 9m0-6v6h6m3-2v5l4 2',
+ arrow:'M20 12H4m6-6-6 6 6 6'
+});
+const vaultBtn=(op,text,ic='',cls='btn')=>button('vault-'+op,text,ic,cls);
+const stamp=ts=>key(new Date(ts))+' '+hhmm(new Date(ts));
+function backupMeta(){
+ try{return JSON.parse(localStorage.getItem(backupMetaKey))||{}}catch{return {}}
+}
+function updateMeta(changes){
+ try{localStorage.setItem(backupMetaKey,JSON.stringify({...backupMeta(),...changes}));return true}
+ catch{return false}
+}
+function backupReminder(){
+ const meta=backupMeta();
+ if(!meta.first)updateMeta({first:Date.now()});
+ if(meta.enabled===false||meta.dismissed===key(now)||!(now-(meta.exported||meta.first)>=7*DAY))return;
+ main.insertAdjacentHTML('afterbegin','<div class="between wrap reminder"><span>已有 7 天没有导出完整备份了。</span><div class="row">'+vaultBtn('later','明天提醒','','tweak')+vaultBtn('open','去备份','shield','btn compact')+'</div></div>')
+}
+function localSafety(){
+ try{return JSON.parse(localStorage.getItem(safetyKey))}catch{return null}
+}
+function currentJournal(){
+ const raw=localStorage.getItem(journalStore);
+ if(!raw)return blankJournal();
+ const j=JSON.parse(raw);
+ return j.format==='journal-lock-v1'?j:validateJournal(j)
+}
+function journalSummary(j){
+ if(!j)return '暂时无法读取';
+ if(j.format==='journal-lock-v1')return '已加锁 · 原样保留';
+ const count=Object.values(j.entries).reduce((n,a)=>n+a.length,0);
+ return count+' 篇日记 · '+(Object.keys(j.drafts).length+Number(!!j.letterDraft))+' 份草稿 · '+j.letters.length+' 封信'
+}
+function summaryRows(app,book){
+ const coins=30+report(app.sessions).coins-app.spent;
+ return [
+  ['wallet','薪资与排班',(app.config.configured?'自定义薪资':'示例薪资')+' · '+(app.bonuses?.length||0)+' 笔奖金'],
+  ['clock','摸鱼与打卡',app.sessions.length+' 次摸鱼 · '+(app.punches?.length||0)+' 次打卡'+(app.active?' · 计时中':'')],
+  ['tank','像素水族馆',app.fish.length+' 条鱼 · '+coins+' 枚鱼币'],
+  ['wishes','愿望清单',(app.wishes?.length||0)+' 个愿望 · 已实现 '+(app.wishes||[]).filter(wishDone).length+' 个'],
+  ['diary','日记与信件',journalSummary(book)]
+ ]
+}
+function backupArt(){
+ return '<svg class="vaultArt" viewBox="0 0 236 140" aria-hidden="true" shape-rendering="crispEdges">'+
+ '<path fill="#144949" d="M48 111h141v6h21v6H24v-6h24z"/><path fill="#092030" d="M75 17h79v7h12v8h9v65h-8v11h-9v7H72v-7h-9V97h-7V34h8V24h11z"/>'+
+ '<path fill="#218575" d="M76 23h77v7h11v8h5v58h-9v11H72v-8h-9V38h6v-8h7z"/>'+
+ '<path fill="#6ff1c8" d="M76 24h74v6h8v7h5v58h-8v8H77v-7h-8V37h7z"/>'+
+ '<path fill="#103d45" d="M80 35h64v5h8v49h-7v6H80v-7h-5V41h5z"/>'+
+ '<path fill="#205562" d="M84 40h58v5h5v39h-6v6H84v-5h-4V46h4z"/>'+
+ '<path fill="#9df8dc" d="M98 64V50h6v-6h18v6h6v14h-7V52h-16v12zM68 43h12v10H68zM68 76h12v10H68z"/>'+
+ '<path fill="#d98f3d" d="M94 60h39v25H94z"/><path fill="#ffdc78" d="M94 58h36v23H94z"/><path fill="#503422" d="M109 64h7v7h-2v6h-4v-6h-1z"/>'+
+ '<path fill="#fff2ab" d="M40 37h4v7h7v4h-7v7h-4v-7h-7v-4h7zM188 15h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/>'+
+ '<path fill="#51d3ae" d="M200 79h4v7h7v4h-7v7h-4v-7h-7v-4h7zM23 86h5v5h-5zM51 16h4v4h-4zM178 55h5v5h-5z"/></svg>'
+}
+function backupPage(){
+ const meta=backupMeta(),safety=localSafety();
+ let book;
+ try{book=currentJournal()}catch{}
+ const last=meta.exported?'本机最近导出　'+stamp(meta.exported):'本机尚未导出完整备份';
+ const rows=summaryRows(data,book).map(([ic,label,detail],i)=>'<div class="vaultItem">'+badge(ic,['mint','blue','gold','violet','mint'][i])+'<div><b>'+label+'</b><small>'+detail+'</small></div></div>').join('');
+ return '<div class="vault">'+vaultBtn('back','返回收入看板','arrow','tweak')+
+ '<div class="between wrap vaultHead"><h1>数据管理中心</h1><span class="pill '+(persistent?'':'idle')+'"><i></i>'+(persistent?'本机存储':'存储异常')+'</span></div>'+
+ '<section class="vaultHero panel"><div><h2>完整备份</h2><p>把工资、鱼缸、愿望和日记装进一个加密文件。<br>换设备时，用这个文件就能恢复。</p>'+
+ '<div class="row wrap">'+vaultBtn('export','导出完整备份','download','btn primary')+vaultBtn('import','从文件恢复','upload')+'</div>'+
+ '<small>'+last+'</small></div>'+backupArt()+'</section>'+
+ '<div class="vaultColumns"><article class="panel vaultList"><h2>备份内容</h2>'+rows+'</article>'+
+ '<div class="stack"><article class="panel vaultSafety"><h2>'+icon('history')+'恢复前副本</h2>'+
+ (safety?'<b>'+stamp(safety.created)+'</b><p>仅保留最近一次恢复前的本机数据。用上次恢复时输入的备份密码打开。</p>'+vaultBtn('rollback','查看并撤回','history','btn compact'):
+ '<p>每次恢复前会自动保存一份加密副本。恢复后如果发现选错了文件，可以在这里撤回。</p><small>暂无恢复记录</small>')+
+ '</article><article class="panel"><div class="between"><h2>每周备份提醒</h2><button class="vaultSwitch" role="switch" aria-label="每周备份提醒" aria-checked="'+(meta.enabled!==false)+'" data-act="vault-toggle"><i></i></button></div>'+
+ '<p>超过 7 天未导出时，在收入看板提醒。只在本机显示。</p></article></div></div>'+
+ '<div class="vaultFoot between wrap"><small>下载的文件请另存到安全位置。清除浏览器数据也会清除本机副本。</small>'+button('offline','下载离线网页版','web','tweak')+'</div></div>'
+}
+function localSnapshot(){
+ check(!journalChanged&&!journalBusy&&!journalIssue,'日记尚未完成保存，请先回到日记页处理。');
+ const stored=localStorage.getItem(keyName);
+ if(stored)validateData(JSON.parse(stored));
+ return {format:backupFormat,created:Date.now(),main:validateData(structuredClone(data)),journal:currentJournal()}
+}
+async function encryptBundle(snapshot,password){
+ const salt=encodeBytes(crypto.getRandomValues(new Uint8Array(16)));
+ const secret=await deriveJournalKey(password,salt);
+ const sealed=JSON.parse(await sealJournal(snapshot,secret,salt));
+ return {...sealed,format:backupFormat}
+}
+async function decryptBundle(file,password){
+ check(file?.format===backupFormat&&['salt','iv','cipher'].every(k=>typeof file[k]==='string'),'请选择数据管理中心导出的完整备份。旧版文件请使用原来的导入入口。');
+ check(password,'请输入备份密码');
+ const secret=await deriveJournalKey(password,file.salt);
+ let snapshot;
+ try{
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBytes(file.iv)},secret,decodeBytes(file.cipher));
+  snapshot=JSON.parse(new TextDecoder().decode(raw))
+ }catch{throw Error('密码不正确或备份已损坏，本机数据未改变。')}
+ check(snapshot?.format===backupFormat&&Number.isFinite(snapshot.created)&&snapshot.created>0&&snapshot.created<8e12,'文件版本不匹配');
+ validateData(snapshot.main);
+ const book=snapshot.journal;
+ if(book?.format==='journal-lock-v1'){
+  check(decodeBytes(book.salt).length===16&&decodeBytes(book.iv).length===12&&decodeBytes(book.cipher).length>16,'日记密文格式异常')
+ }else validateJournal(book);
+ return snapshot
+}
+function showBackupDialog(mode){
+ const exporting=mode==='export',rollback=mode==='rollback';
+ const note=exporting?'建议使用独立的备份密码。忘记密码将无法恢复文件。若日记已上锁，恢复后仍需原日记密码。':
+  rollback?'使用上次恢复时的备份密码，先预览之前的本机数据。':'选择完整备份 JSON 文件。预览不会修改本机数据。';
+ popup(exporting?'导出完整备份':rollback?'查看恢复前副本':'从文件恢复','<form class="vaultForm" autocomplete="off"><p>'+note+'</p>'+
+  (mode==='import'?'<label>完整备份文件<input id="bundleFile" type="file" accept=".json,application/json"></label>':'')+
+  passwordField('bundlePassword',exporting?'备份密码（至少 8 个字符）':'备份密码',exporting)+
+  (exporting?passwordField('bundleRepeat','确认密码',true):'')+
+  (data.active?'<small class="gold">当前正在计时，恢复时将沿用原开始时间。</small>':'')+
+  '<div class="actions"><button type="button" class="btn" data-act="close">取消</button><button type="submit" class="btn primary" id="runBundleButton">'+icon(exporting?'download':'shield')+(exporting?'加密并下载':'预览内容')+'</button></div></form>','vaultDialog');
+ modal.querySelector('form').onsubmit=e=>{e.preventDefault();runBundle(mode)}
+}
+function showBundlePreview(snapshot,password,rollback){
+ const baseline=storagePair(),before=localSnapshot();
+ const local=summaryRows(before.main,before.journal),incoming=summaryRows(snapshot.main,snapshot.journal);
+ const scopes={all:'全部数据',main:'仅主数据',journal:'仅日记和信件'};
+ const picker=rollback?'':'<div class="tabbar vaultScope" role="group" aria-label="恢复范围">'+Object.entries(scopes).map(([k,label])=>
+  '<button type="button" data-scope="'+k+'">'+label+'</button>').join('')+'</div>';
+ popup(rollback?'撤回前预览':'恢复前预览','<div class="vaultForm"><div class="row mint">'+icon('check')+'备份时间　'+stamp(snapshot.created)+'</div>'+
+ picker+'<div class="vaultCompare" aria-live="polite"></div><p class="hint" id="vaultNotice"></p>'+
+ '<div class="actions">'+button('close','取消')+'<button class="btn primary" id="confirmBundle">'+(rollback?'确认撤回':'确认恢复')+'</button></div></div>','vaultDialog vaultPreview');
+ const confirm=$('confirmBundle'),buttons=modal.querySelectorAll('[data-scope]');
+ let scope='all';
+ function chooseScope(value){
+  if(confirm.disabled)return;
+  scope=value;
+  buttons.forEach(b=>{
+   b.classList.toggle('active',b.dataset.scope===scope);
+   b.setAttribute('aria-pressed',String(b.dataset.scope===scope))
+  });
+  const rows=incoming.map(([ic,label,detail],i)=>{
+   const keep=scope!=='all'&&scope!==(ic==='diary'?'journal':'main');
+   const cell=s=>s.split(' · ').map(t=>'<span>'+safe(t)+'</span>').join('');
+   return '<div><b>'+label+'</b><small>'+cell(local[i][2])+'</small><small class="'+(keep?'':'mint')+'">'+(keep?'保留本机':cell(detail))+'</small></div>'
+  }).join('');
+  modal.querySelector('.vaultCompare').innerHTML='<div><b>项目</b><b>当前设备</b><b class="mint">'+(rollback?'撤回后':'恢复后')+'</b></div>'+rows;
+  const range={all:'将覆盖主数据、日记和信件。',main:'只覆盖主数据，保留本机日记和信件。',journal:'只覆盖日记和信件，保留本机主数据。'};
+  const timer=scope==='journal'?'':(before.main.active?'当前计时将被替换。':'')+(snapshot.main.active?'导入的计时将从原开始时间继续。':'');
+  const diary=scope==='main'?'':snapshot.journal.format==='journal-lock-v1'?'日记仍需原日记密码。':before.journal.format==='journal-lock-v1'?'注意，导入的日记未上锁。':'';
+  put('vaultNotice',range[scope]+timer+diary+'操作前会用本次备份密码加密保存当前状态，仅保留最近一份。')
+ }
+ buttons.forEach(b=>b.onclick=()=>chooseScope(b.dataset.scope));
+ chooseScope('all');
+ confirm.onclick=()=>runVaultTask(confirm,async()=>{
+  check(persistent,'本机存储不可用，不能安全恢复。');
+  const encrypted=await encryptBundle(before,password);
+  if(!isCurrentDialog(confirm))return;
+  check(storagePair().every((s,i)=>s===baseline[i])&&!journalBusy&&!journalChanged,'本机数据已变化，请重新预览。');
+  commitBundle(snapshot,{created:before.created,file:encrypted},baseline,scope);
+  modal.close();modal.replaceChildren();go('backup');toast(rollback?'已撤回，之前的状态已恢复':'恢复完成，之前的状态已保留在本机')
+ })
+}
+function storagePair(){return [localStorage.getItem(keyName),localStorage.getItem(journalStore)]}
+function commitBundle(snapshot,safety,old,scope){
+ const prior=localStorage.getItem(safetyKey),keys=[keyName,journalStore,safetyKey];
+ const next=[snapshot.main,snapshot.journal,safety].map(x=>JSON.stringify(x));
+ // Store the rollback copy first. Never discard original data to make space.
+ const written=[];
+ try{
+  const order=scope==='main'?[2,0]:scope==='journal'?[2,1]:[2,0,1];
+  for(const i of order){localStorage.setItem(keys[i],next[i]);written.push(i)}
+ }catch{
+  for(const i of written.reverse()){
+   const raw=i===2?prior:old[i];
+   if(raw===null)localStorage.removeItem(keys[i]);else localStorage.setItem(keys[i],raw)
+  }
+  throw Error('本机空间不足或存储受限，未完成恢复。请在有足够空间的浏览器中重试。')
+ }
+ if(scope!=='journal'){data=snapshot.main;cfg=data.config;model=engine(cfg);persistent=true}
+ journalBook=null;journalDay=undefined;journalKey=null;journalRaw=null;journalSalt='';journalIssue='';
+ lockRequested=false;pendingReading=null;selectedDay=undefined;incoming=null;draft=null
+}
+const isCurrentDialog=btn=>modal.open&&btn.isConnected;
+async function runVaultTask(btn,task){
+ if(btn.disabled)return;
+ btn.disabled=true;const text=btn.innerHTML;btn.textContent='处理中…';put('error','');
+ try{await task()}catch(e){
+  if(isCurrentDialog(btn))put('error',e instanceof SyntaxError?'文件内容无效，请选择有效的 JSON 备份。':e.message)
+ }finally{btn.disabled=false;btn.innerHTML=text}
+}
+async function runBundle(mode){
+ const btn=$('runBundleButton');
+ return runVaultTask(btn,async()=>{
+  const password=$('bundlePassword').value;
+  if(mode==='export'){
+   check(password.length>=8&&password.trim(),'请设置至少 8 个字符的备份密码');
+   check(password===$('bundleRepeat').value,'两次输入的密码不一致');
+   const snapshot=localSnapshot(),file=await encryptBundle(snapshot,password);
+   if(!isCurrentDialog(btn))return;
+   download(new Blob([JSON.stringify(file)],{type:'application/json'}),'薪跳加速-完整备份-'+key(now)+'-'+hms(new Date()).replaceAll(':','')+'.json');
+   updateMeta({exported:snapshot.created});modal.close();modal.replaceChildren();render();
+   toast('已发起下载，请在下载目录确认文件')
+  }else{
+   let file;
+   if(mode==='rollback')file=localSafety()?.file;
+   else{
+    const input=$('bundleFile').files[0];check(input,'请选择完整备份文件');
+    check(input.size<32*1024*1024,'文件过大，请确认选择的是完整备份');
+    file=JSON.parse(await input.text())
+   }
+   const snapshot=await decryptBundle(file,password);
+   if(isCurrentDialog(btn))showBundlePreview(snapshot,password,mode==='rollback')
+  }
+ })
+}
+function backupAction(op){
+ if(op==='open')return go('backup');
+ if(op==='back')return go('home');
+ if(op==='later'){updateMeta({dismissed:key(now)});main.querySelector('.reminder')?.remove();return}
+ if(op==='toggle'){
+  if(updateMeta({enabled:backupMeta().enabled===false}))render();else toast('无法保存提醒偏好');
+  return
+ }
+ showBackupDialog(op)
+}
+modal.addEventListener('close',()=>{
+ if(!modal.open&&modal.classList.contains('vaultDialog'))modal.replaceChildren()
+});
+;
 let draft,tab,guided=false,exceptionDraft;
 const units={month:'固定月薪',year:'年薪',day:'日薪',hour:'时薪',custom:'自定义周期'};
 const rules={day:'每月固定日期',end:'每月月底',nth:'每月第 N 个工作日',weekly:'每周',twice:'每两周',dates:'指定日期'};
@@ -2289,8 +2593,10 @@ function personalForm(){
  return box('hidden','隐藏收入金额')+select('mask','隐藏时显示',{stars:'星号遮挡',coins:'虚拟金币（每元 10 枚）'})+box('motion','水族馆动画')+box('sound','投喂和计时音效')+
  box('effects','工资动画和下班金币雨')+
  hint('按 B 可切换到空白工作表，再按 B 或 Esc 返回。全屏可通过右上角按钮切换。')+
- '<hr class="all"><h3 class="all">本地数据</h3><div class="row all wrap">'+button('export','导出备份')+'<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">导入备份<input id="import" type="file" hidden accept=".json,application/json"></label></div>'+
- hint('数据只在当前浏览器和页面地址下保存。这里的备份含薪资、奖金和愿望清单明文，不含日记和信件。更换设备或清理浏览器前，请另到「打工日记 → 备份」导出日记。')+
+ '<hr class="all"><div class="all">'+button('vault-open','数据管理中心','shield','btn primary')+'</div>'+
+ hint('换设备请使用完整备份，包含日记和信件。请先保存对设置的修改，再进入数据管理中心。')+
+ '<details class="all advanced"><summary>旧版备份 · 不含日记和信件</summary><div class="row all wrap">'+button('export','导出主数据')+'<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">导入主数据<input id="import" type="file" hidden accept=".json,application/json"></label></div>'+
+ hint('主数据含薪资、奖金和愿望清单明文。单独导入日记请到「打工日记 → 备份」。')+'</details>'+
  '<div class="all">'+button('offline','下载离线网页版','web','btn compact')+'</div>'
 }
 function showSettings(keep=false){
