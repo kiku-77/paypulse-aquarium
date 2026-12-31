@@ -596,7 +596,224 @@ footer.container #storage button:hover{color:var(--mint)}
  .treeLegend span:last-child{grid-column:span 2}
 }
 @media(max-width:425px){.treeLegend{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){.shiftSky{display:none}.treeLeaf{transition:none}}</style>
+@media(prefers-reduced-motion:reduce){.shiftSky{display:none}.treeLeaf{transition:none}}
+/* Shared inputs, floating menus and calendar */
+.pickField{width:100%;height:46px;min-width:0;max-width:100%;justify-content:flex-start;gap:9px;padding:0 12px;border:1px solid #30465e;border-radius:11px;background:linear-gradient(112deg,#0e1d30,#0b1727);color:var(--text);text-align:left;font-variant-numeric:tabular-nums}
+.pickField>span{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pickField .ico{width:17px;height:17px;color:#70d6be}
+.pickField .pickCaret{margin-left:auto;color:#95adc6;transition:transform .16s}
+.pickField:hover,.pickField:focus-visible,.pickField[aria-expanded=true]{border-color:#41caa3;background:#102a33}
+.pickField[aria-expanded=true]{box-shadow:0 0 0 3px #42efba18}
+.pickField[aria-expanded=true] .pickCaret{transform:rotate(180deg);color:var(--mint)}
+.inputpair .pickField{flex:1}
+.pickField[data-source=jrDate],.pickField[data-source=treeYear]{width:auto}
+.pickField[data-source=jrDate],.treeInfo .pickField{height:40px;font-size:.89rem;padding:0 11px}
+.pickField[data-source=wishIcon]{font-size:1.25rem}
+.pickPanel{position:fixed;inset:auto;margin:0;padding:12px;max-width:none;overscroll-behavior:contain;scrollbar-width:thin;border:1px solid #355066;border-radius:17px;background:linear-gradient(145deg,#182a3e,#101c2c 66%);box-shadow:0 18px 52px #01071191,0 2px 9px #0004;font-size:.94rem}
+.pickPanel[open]{animation:menuIn .13s ease-out}
+.pickPanel::backdrop{background:#030b171f;backdrop-filter:none}
+@keyframes menuIn{from{opacity:0;transform:translateY(4px)}}
+.pickPanel .ico{width:17px;height:17px}
+.pickHead,.pickNav,.pickQuick{display:flex;align-items:center;gap:6px}
+.pickHead{padding:0 0 8px 6px;border-bottom:1px solid #2b3e54;margin-bottom:8px}
+.pickHead b{flex:1;color:#b8cede;font-size:.88rem;font-weight:550}
+.pickHead button,.pickNav button{width:34px;height:34px;flex:none;border-radius:9px;color:#a9bed6}
+.pickNav{justify-content:space-between;margin:12px 0}
+.pickNav [data-nav=month],.pickNav [data-nav=year]{width:auto;flex:1;background:#21374d;font-size:.94rem;color:var(--text);gap:4px;font-weight:600}
+.pickNav [data-nav=month] .ico,.pickNav [data-nav=year] .ico{color:#81cbbf;width:15px}
+.pickPanel .pickFilter{height:39px;font-size:16px;margin:2px 0 10px}
+.pickChoices,.pickWeek{display:grid;gap:4px}
+.pickList,.pickGrid{max-height:min(322px,54dvh,var(--choice-height,322px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#426275 transparent;align-content:start}
+.pickList{grid-template-columns:minmax(0,1fr)}
+.pickFilter+.pickChoices{height:min(322px,54dvh)}
+.pickGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pickIcons{grid-template-columns:repeat(4,minmax(0,1fr));font-size:1.45rem}
+.pickChoices button{position:relative;border-radius:10px;min-width:0;min-height:42px;color:#d9e7f4}
+.pickChoices button:focus-visible{outline-offset:-2px}
+.pickList button{justify-content:space-between;padding:9px 12px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.pickGrid button{background:#1c3045;min-height:46px}
+.pickList [aria-pressed=true],.pickGrid [aria-pressed=true]{color:var(--mint);background:#123f3e;box-shadow:inset 0 0 0 1px #2c8d7b;font-weight:600}
+.pickEmpty{grid-column:1/-1;text-align:center;padding:25px 0}
+.pickWeek,.pickCalendar{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px}
+.pickWeek{font-size:.8rem;color:#90aac1;margin:0 0 6px}
+.pickWeek span:nth-child(n+6){color:#6edabb}
+.pickCalendar button{font-family:var(--num);font-size:1rem;min-height:38px}
+.pickCalendar .pickOutside{color:#8094ad}
+.pickCalendar [aria-current]{color:var(--mint)}
+.pickCalendar [aria-current]:after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
+.pickCalendar [aria-pressed=true]{background:var(--mint);color:#082c27;font-weight:700;box-shadow:0 3px 12px #29d9a72e}
+.pickChoices button:disabled,.pickNav button:disabled{opacity:.32}
+.pickQuick{border-top:1px solid #2b3e54;margin-top:10px;padding-top:10px}
+.pickQuick:empty{display:none}
+.pickQuick button{padding:7px 13px;border-radius:9px;background:#20364b;color:#c9deed;font-size:.86rem;flex:1}
+.pickQuick button:nth-child(2){color:var(--mint);background:#173d40}
+@media(hover:hover){
+ .pickPanel button:not(:disabled,[aria-pressed=true]):hover{background:#29465b;color:white}
+}
+@media(max-width:600px){
+ .pickPanel{border-radius:22px 22px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));border-bottom:0}
+ .pickPanel::backdrop{background:#02091485}
+ .pickPanel:before{content:"";display:block;margin:0 auto 5px;width:36px;height:4px;border-radius:4px;background:#455b72}
+ .pickPanel[open]{animation:sheetIn .18s ease-out}
+ @keyframes sheetIn{from{transform:translateY(20px);opacity:0}}
+ .pickField{font-size:.92rem;gap:5px;padding:0 9px}
+ .pickField .ico{width:15px}
+ .pickHead button,.pickNav button{height:40px;width:40px}
+ .pickList button,.pickGrid button{min-height:48px}
+ .pickCalendar button{min-height:42px}
+ .pickQuick button{min-height:42px}
+ .pickHead b,.pickQuick button{font-size:.95rem}
+ .pickPanel .pickFilter{height:44px}
+}
+@media(max-width:440px){
+ .formgrid:has(.pickField) label{grid-column:1/-1}
+ .inputpair .pickField{gap:4px}
+}
+@media(max-width:360px){.inputpair .pickField .ico:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){.pickPanel[open]{animation:none}.pickField .pickCaret{transition:none}}
+/* Two independent cards share their layout and keep their own palettes. */
+.dailyPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.fortuneCard,.lotDialog{--accent:#ffcf80;--soft:#e7bbad;--rim:#865044;--tint:#5c302a;--deep:#301925;--shade:#472029;--aura:#ff99203d}
+.personaCard,.personaDialog{--accent:#dac1ff;--soft:#c8c0e4;--rim:#57487f;--tint:#3c3062;--deep:#1c1a35;--shade:#302552;--aura:#a873ff48}
+.dailyCard,.dayDialog{position:relative;isolation:isolate;background:radial-gradient(ellipse at 12% 70%,var(--aura),transparent 51%),linear-gradient(125deg,var(--shade),var(--deep) 82%);border:1px solid var(--rim);color:#fff6ee}
+.dailyCard{border-radius:18px;padding:17px 22px 19px;overflow:hidden}
+.dailyCard:only-child{grid-column:1/-1}
+.dailyCard h2{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.97rem;letter-spacing:.03em}
+.dailyCard h2:before,.dayNote:before{content:"";width:12px;height:12px;background:var(--accent);clip-path:polygon(36% 0,64% 0,64% 32%,100% 32%,100% 63%,64% 63%,64% 100%,36% 100%,36% 63%,0 63%,0 32%,36% 32%);flex:none}
+.dailyCard small,.dailyCard .tweak,.dayDialog small{color:var(--soft);font-size:.82rem}
+.dailyCard>.between{min-height:28px}
+.dailyCard .tweak{min-height:30px;gap:6px}
+.dailyCard .tweak .ico{width:15px;height:15px}
+.dailyCard .tweak:hover,.dailyCard .dayFoot .tweak,.lotProof b{color:var(--accent)}
+.dayBody,.personaLead{display:flex;align-items:center;gap:clamp(12px,2vw,28px);margin-top:7px}
+.dayBody{position:relative}
+.dayBody .dayFoot button{transform:none;filter:none}
+.dayBody .dayFoot button:after{content:"";position:absolute;inset:0;z-index:1}
+.dayBody:hover .dayCall{background:#ffe1a1}
+.dayBody:hover .tweak{text-decoration:underline;text-underline-offset:3px}
+.dayArt{position:relative;flex:0 0 clamp(88px,9.2vw,114px);aspect-ratio:1;display:grid;place-items:center}
+.dayArt svg,.lotShake svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 3px #100b223b)}
+.dayArt:before,.dayArt:after{content:"";position:absolute;z-index:-1;width:4px;height:4px;top:17%;right:6%;background:var(--accent);box-shadow:7px 55px 0 var(--accent),-76px 38px 0 var(--accent);opacity:.6}
+.dayArt:after{top:auto;bottom:5%;right:25%;opacity:.3;box-shadow:-57px -85px 0 var(--accent)}
+.dayCopy{min-width:0;flex:1}
+.dayName,.dayFoot{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.dayCopy h3{font-size:clamp(1.13rem,1.65vw,1.38rem);line-height:1.4}
+.dayCopy p{font-size:.9rem;color:var(--soft);margin:4px 0 11px;line-height:1.55}
+.dayFoot{gap:4px 12px;min-height:34px}
+.personaCard .dayFoot{justify-content:space-between}
+.personaCard .dayFoot .tweak{font-weight:600;font-size:.88rem}
+.dayCall{background:linear-gradient(105deg,#ffe1a1,#ffbc63);color:#521e18;border-radius:9px;min-height:35px;font-size:.88rem;padding:5px 18px;font-weight:650}
+.dayCall:hover{color:#3b1011;filter:brightness(1.1)}
+.grade{border-radius:6px;font-size:.82rem;background:#351b27;line-height:1.65;padding:1px 9px;box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap;font-weight:600}
+.g0{color:#fff5c3;background:linear-gradient(105deg,#993f54,#8a6125,#6b4c9a)}
+.g1{color:#ffce6b}.g2{color:#d4b2ff}.g3{color:#94edc9}.g4{color:#add7ff}
+.lotRow .dayHit,.dailyCard .dayHit{font-weight:600;color:#ffdc7c}
+.dayDialog{position:fixed;width:min(94%,460px);background:radial-gradient(circle at 50% 16%,var(--aura),transparent 46%),linear-gradient(160deg,var(--shade),var(--deep) 78%);scrollbar-width:thin}
+.dayDialog .error:empty{display:none}
+.dayDialog .dialogbody>.between:first-child{margin-bottom:10px}
+.dayDialog .dialogbody>.between:first-child h2{color:var(--soft);font-size:.97rem}
+.dayDialog .iconbtn,.dayDialog .actions .btn:not(.primary){background:#ffffff0a;border-color:var(--rim);color:var(--accent)}
+.dayDialog .actions{gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.dayDialog .actions .btn{flex:1;min-height:43px}
+.dayDialog .actions .primary{background:var(--accent);color:var(--deep);border-color:transparent}
+.dayDialog .btn:hover,.lotRow:hover{filter:brightness(1.14);border-color:var(--accent)}
+.lotShake,.dayReveal{position:relative;text-align:center}
+.lotShake{padding:38px 0 56px}
+.lotShake svg{width:150px;margin:0 auto;transform-origin:50% 85%;animation:lotRock .19s 5 ease-in-out}
+.lotShake .luckyStick{animation:lotLift .55s .84s both}
+.lotShake p{margin-top:22px;color:var(--accent)}
+.dayStars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dayStars i{position:absolute;top:var(--y);left:var(--x);width:4px;height:4px;background:var(--spark,#ffdb8e);box-shadow:0 0 7px var(--spark,#ffb84f);animation:lotDust 1.3s var(--wait) both}
+.level2{--spark:#d9adff}.level3{--spark:#76edc2}.level4{--spark:#9dd7ff}
+.level0 .dayStars i:nth-child(odd){--spark:#efacff}
+.level0 .dayStars i:nth-child(3n){--spark:#7ae9ff}
+.level0 .dayStars i{width:6px;height:6px;animation-duration:1.75s}
+.level0 .luckyBursts i{animation:fortuneFlare 1.18s var(--wait) ease-out both}
+@keyframes fortuneFlare{0%{transform:rotate(var(--angle)) translateY(0) scale(.4);opacity:0}18%{opacity:1}100%{transform:translateY(9px) rotate(var(--angle)) translateY(var(--reach)) scale(.25);opacity:0}}
+@keyframes lotRock{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg) translateX(4px)}75%{transform:rotate(-9deg) translateX(-4px)}}
+@keyframes lotLift{to{transform:translateY(-26%)}}
+@keyframes lotDust{0%{transform:translateY(28px);opacity:0}28%{opacity:1}100%{transform:translateY(-36px) rotate(90deg);opacity:0}}
+.dayReveal{padding:10px 0 18px}
+.dayReveal .grade{display:inline-block;font-size:1rem;letter-spacing:.12em;padding:2px 14px}
+.dayReveal h2{font-size:clamp(1.75rem,7vw,2.1rem);color:#ffdfa2;letter-spacing:.1em;margin:9px 0 5px}
+.dayReveal p{color:#ffebd5;letter-spacing:.04em;font-size:.96rem}
+.lotAdvice,.personaScores{padding:15px 18px;background:#120d201f;border:1px solid var(--rim);border-radius:13px}
+.lotAdvice>div{display:flex;gap:14px;align-items:center;font-size:.92rem}
+.lotAdvice>div+div{margin-top:9px}
+.lotAdvice b{background:#ffdc9630;color:#ffe0a1;font-size:.86rem;padding:2px 7px;border-radius:6px}
+.lotAdvice>div+div b{background:#ff93931c;color:#ffa7a5}
+.lotLuck{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:19px 0}
+.lotLuck>div+div{border-left:1px solid var(--rim)}
+.lotLuck b{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:3px;font-size:.93rem}
+.lotLuck i{width:12px;height:12px;border-radius:50%}
+.dayNote{display:flex;gap:10px;align-items:center;padding:12px 15px;border-radius:10px;background:#ffffff0a;color:var(--accent);font-size:.91rem}
+.lotProof{margin:14px 0 0;gap:8px}
+.lotProof b{display:block;font-size:.89rem;font-weight:500}
+.lotProof .dayCall{padding:5px 12px}
+.lotRow{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:13px 0;font-size:.9rem;border-bottom:1px solid var(--rim)}
+.lotRow .dayHit{font-size:.75rem}
+.lotRow span:last-child{margin-left:auto}
+.lotHistory p{color:var(--soft);text-align:center;padding:20px 0}
+.lotRules{color:var(--soft);font-size:.84rem;margin-bottom:10px}
+.personaLead{justify-content:center;gap:18px}
+.personaLead .dayArt{flex-basis:100px}
+.personaLead h2{font-size:1.56rem}
+.personaStars{color:#ffcf71;letter-spacing:4px;margin:4px 0}
+.personaScores{margin:17px 0}
+.personaScores>div{display:grid;grid-template-columns:3.5em 1fr 29px;gap:10px;align-items:center;font-size:.87rem}
+.personaScores>div+div{margin-top:9px}
+.personaScores .track{height:8px;background:#15142d}
+.personaScores .track i{background:linear-gradient(90deg,#9275fb,#edb7ff)}
+.personaScores b{text-align:right;color:var(--accent);font-family:var(--num)}
+.personaDialog h3{font-size:.96rem}
+.personaDialog ul{color:var(--soft);margin:7px 0 14px;padding-left:19px;font-size:.88rem;line-height:1.9}
+.personaDialog .dayNote{margin-bottom:10px}
+.recap[data-slide="5"]{--accent:#ffe2a2;--ink:#3a223e}
+.recap[data-slide="5"] .recapScenery{background:radial-gradient(circle at 80% 40%,#8d4a57,transparent 50%)!important}
+.recap[data-slide="5"] .recapScenery img{display:none}
+.recapDayArt{display:none;position:absolute;width:min(18%,172px);right:12%;top:48%;transform:translateY(-50%);filter:drop-shadow(0 8px 10px #1c0b2866)}
+.recapDayArt svg{width:100%;height:auto}
+.recap[data-slide="5"] .recapDayArt{display:block}
+@media(max-width:850px){.recapDayArt{right:5%}}
+@media(max-width:620px){.recapDayArt{right:5%;top:30%;width:min(16%,74px)}}
+@media(max-width:930px){
+ .dailyPair{gap:14px}
+ .dailyCard{padding:14px 15px}
+ .dayBody{gap:12px}
+ .dayCopy p{font-size:.83rem}
+ .dayFoot{gap:3px 8px}
+ .dayFoot small,.personaCard .dayFoot .tweak{font-size:.77rem}
+}
+@media(max-width:760px){
+ .dailyPair{grid-template-columns:1fr;margin-bottom:14px;gap:12px}
+ .dailyCard{padding:12px 16px 15px;border-radius:15px}
+ .dayBody{margin-top:5px;gap:16px}
+ .dayArt{flex-basis:clamp(76px,21vw,92px)}
+ .dayCall{min-height:38px}
+ .dayCopy h3{font-size:1.15rem}
+ .dayCopy p{margin-bottom:7px}
+ .dayName{gap:6px}
+ .dayFoot{min-height:36px}
+ .personaCard .dayFoot .tweak{min-height:36px;font-size:.84rem}
+}
+@media(max-width:415px){
+ .dayDialog .dialogbody{padding:15px}
+ .dayDialog .actions .btn{padding:0 9px;font-size:.85rem}
+ .lotRow{gap:6px;font-size:.84rem}
+ .lotRow small,.lotRow .grade{font-size:.74rem}
+ .lotRow .grade,.dayName .grade{padding:1px 6px}
+ .lotRow b{white-space:normal;text-align:left}
+ .recapNav:has(.chapter:nth-child(7)) .chapter{padding-inline:2px}
+}
+@media(max-width:365px){
+ .dayBody{gap:10px}
+ .dayArt{flex-basis:65px}
+ .dayCopy h3{font-size:1.03rem}
+ .dayFoot small{font-size:.75rem}
+ .dayName .grade{font-size:.72rem}
+ .dayDialog .actions .ico{display:none}
+ .dayReveal p{font-size:.85rem}
+}</style>
 </head>
 <body>
 <header><div class="container top"><button class="brand" data-go="home" aria-label="薪跳加速首页"><svg viewBox="0 0 42 30" fill="currentColor" aria-hidden="true"><path d="M16 4h12v3h6v4h4v3h4v5h-5v4h-6v3H17v-4h-5v-3H9v4H3v-5h3v-6H3V7h6v4h4V8h3z"/><path d="M19 4V1h8v4H15v3H5V5h6V4zM0 13h9v3H0zm9 11h9v3H9z" fill="#27c9aa"/><path d="M29 11h4v5h-4z" fill="#071b2a"/><path d="M21 16h5v3h-5v3h-4v-6z" fill="#0ea68e"/></svg>薪跳加速</button>
@@ -629,7 +846,7 @@ function defaults(){
  return {configured:false,salary:12000,unit:'month',basis:'actual',divisor:21.75,bonus:0,allowance:0,otFactor:1.5,tax:'税前',customHours:160,
   days:[1,2,3,4,5],rota:'week',anchor:key(week(new Date())),on:4,off:2,shifts:[['09:00','18:00']],lunch:true,paid:false,rest:['12:00','13:00'],exceptions:{},
   payRule:'day',payDay:15,payNth:5,weekday:5,payAnchor:key(new Date()),payDates:[],adjust:'same',payTime:'10:00',cycle:'上月',
-  hidden:false,motion:true,sound:false,joyEnabled:true,mask:'stars'}
+  hidden:false,motion:true,sound:false,joyEnabled:true,fortuneEnabled:true,personaEnabled:true,mask:'stars'}
 }
 function ranges(pair){let a=mins(pair[0]),b=mins(pair[1]);return [a,b>a?b:b+1440]}
 function spans(c){
@@ -1108,6 +1325,13 @@ const fresh=()=>({version:1,config:defaults(),sessions:[],active:null,spent:0,fi
 let data=fresh(),persistent=true,view='home',model,now=new Date(),period='month',offset=0,toastId=0,cal={},audioContext;
 function restoreSaved(){try{let saved=localStorage.getItem(keyName);if(saved)data=validateData(JSON.parse(saved))}catch{persistent=false}cfg=data.config;model=engine(cfg)}
 let cfg;
+// Background events must not overwrite a newer save from a different tab.
+function appStorageCurrent(){
+ try{
+  const raw=localStorage.getItem(keyName);
+  return raw===null?!data.joy&&!data.daily:raw===JSON.stringify(data)
+ }catch{return false}
+}
 function save(){
  const wasPersistent=persistent;
  try{localStorage.setItem(keyName,JSON.stringify(data));persistent=true}catch{persistent=false;toast('浏览器保存失败，请先复制重要内容')}
@@ -1134,7 +1358,10 @@ function session(end){
 const live=()=>data.active?[...data.sessions,session(+now)]:data.sessions;
 const balance=()=>fishBalance(data);
 function popup(title,html,cls=''){
- modal.className=cls;modal.innerHTML='<div class="dialogbody"><div class="between"><h2>'+title+'</h2>'+ib('close','close','关闭')+'</div>'+html+'<div class="error" role="alert" id="error"></div></div>';if(!modal.open)modal.showModal();modal.scrollTop=0
+ closePicker();
+ modal.className=cls;modal.innerHTML='<div class="dialogbody"><div class="between"><h2>'+title+'</h2>'+ib('close','close','关闭')+'</div>'+html+'<div class="error" role="alert" id="error"></div></div>';
+ bindPickers(modal);
+ if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal&&e.clientX!==0){let r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)modal.close()}};
 function tankHtml(hero=false){return '<canvas id="ocean" aria-label="动态像素水族馆，点小鱼可改名，点水面可投喂"></canvas><div class="tanktools">'+joyTool(hero)+'<button class="glass" id="feed">'+icon('feed')+'投喂</button>'+(hero?'<button class="glass square" data-go="tank" title="进入水族馆" aria-label="进入水族馆">'+icon('expand')+'</button>':'')+'</div>'}
@@ -1149,8 +1376,10 @@ function storageFooter(){
  $('storage').innerHTML=vaultBtn('open',persistent?'仅保存在本机':'存储异常','shield','tweak')+' · '+vaultBtn('info','隐私与备份','','tweak')+(!cfg.configured?' · 示例薪资':'');
 }
 function render(){
+ closePicker(main);
  now=new Date();cal={};header();document.title='薪跳加速 · '+(menus[view]||'数据管理中心');
  main.innerHTML=({home:dashboard,fish:fishPage,tank:tankPage,diary:journalPage,wishes:wishesPage,chart:statsPage,backup:backupPage})[view]();
+ if(view==='diary')bindPickers(main);
  if(view==='home')backupReminder();
  storageFooter();
  if($('ocean'))mountSea(view==='home');
@@ -1159,6 +1388,7 @@ function render(){
 }
 function go(k){
  if(k!=='backup'&&!Object.hasOwn(menus,k))return;
+ if(k==='chart'&&view!=='chart')countReportVisit();
  if(view==='diary'&&k!=='diary')leaveJournal();
  if(k==='diary'&&view!=='diary')journalDay??=key(new Date());
  clearTimeout(toastId);$('notice').classList.remove('show');
@@ -1193,6 +1423,7 @@ function dashboard(){
  <div class="number" id="monthCash"></div><div class="sub row" id="monthInfo"></div>${button('bonus-list','记奖金','add','tweak gold bonusLink')}${tinyChart()}</article>
  <article class="card"><div class="cardline"><button class="row" data-act="payday">${badge('date','gold')}距离发薪</button></div>
  <div class="number" id="payLeft"></div><button class="sub" id="payInfo" data-act="payday"></button><div id="payDate"></div><div id="estimate" class="sub gold"></div></article></section>
+ ${dailyCards()}
  ${personalBar()}
  ${wishStrip()}
  <section class="lower"><article class="panel"><div class="between panelhead"><h2>${icon('fish')}今日摸鱼</h2><button class="tweak" data-go="fish">摸鱼记录</button></div>
@@ -1202,7 +1433,11 @@ function dashboard(){
 }
 function tick(force=false){
  now=new Date();
- if(cal.key&&cal.key!==key(now)){if(selectedDay===cal.key)selectedDay=key(now);render();return}
+ if(cal.key&&cal.key!==key(now)){
+  if(selectedDay===cal.key)selectedDay=key(now);
+  if(modal.open&&modal.classList.contains('dayDialog'))modal.close();
+  render();return
+ }
  if(!cal.key){
   cal.key=key(now);cal.accrued=incomeTotal(month(now),midnight(now)).cash;
   cal.todayBonus=receiptTotal(midnight(now),add(now));
@@ -1325,6 +1560,7 @@ function refreshStats(){
  $('cats').innerHTML=[...r.cats].sort((a,b)=>b[1].ms-a[1].ms).map(([n,c])=>'<div style="margin-top:12px"><div class="between"><b>'+safe(n)+'</b><small>'+c.n+' 次 · '+timeText(c.ms)+'</small></div><div class="track" style="margin-top:8px"><i style="width:'+pct(c.ms,r.ms)+'%"></i></div></div>').join('')||'<p>本期还没有摸鱼记录。</p>'
 }
 function boss(){
+ closePicker();
  if(modal.open)modal.close();
  if(view==='diary'&&journalKey){leaveJournal();render()}
  if(view==='chart'&&cal.recapPrivate)render()
@@ -1350,6 +1586,7 @@ document.addEventListener('click',async e=>{
  if(k.startsWith('wish-'))return wishAction(k);
  if(k.startsWith('recap-'))return recapAction(k.slice(6));
  if(k.startsWith('joy-'))return joyAction(k.slice(4));
+ if(k.startsWith('daily-'))return dailyAction(k.slice(6));
  if(k.startsWith('vault-'))return backupAction(k.slice(6));
  let [op,val]=k.split('-');
  switch(op){
@@ -1563,6 +1800,7 @@ function updatePersonal(state){
  if(view==='home')put('shiftMessage',shiftMessage(state));
  if(cal.personalSecond===Math.floor(+now/1000))return;
  cal.personalSecond=Math.floor(+now/1000);
+ updateDaily(state);notifyFortune();
  if(view==='home'){
   const [name,price,unit]=goods()[0]||starterGoods[0];
   put('exchange',cfg.hidden?'隐私模式已开启':'今天赚了 '+fmt((state.today.cash+cal.todayBonus)/price,1)+' '+unit+name);
@@ -1618,7 +1856,7 @@ function punch(){
   return toast('下班后 30 分钟内可以打卡'+(next?' · 下次 '+md(new Date(next))+' '+hhmm(new Date(next)):''))
  }
  if(window.done)return;
- (data.punches??=[]).push(key(window.day));save();cal.personalSecond=null;
+ (data.punches??=[]).push(key(window.day));save();cal.personalSecond=null;cal.dailySlot=null;
  const bar=main.querySelector('.mybar');
  if(bar)bar.insertAdjacentHTML('afterend','<div class="afterPunch between wrap"><span>今天辛苦了，留一句下班感想吧。</span>'+button('jr-open-'+key(now),'写日记','diary','btn compact')+'</div>');
  celebrate(true);toast('打卡成功，今天辛苦了！')
@@ -1763,15 +2001,21 @@ function schedulePreview(){
 function pickTime(path){
  const [k,j]=path.split('-'),pair=k==='rest'?draft.rest:draft.shifts[+k];
  const title=(k==='rest'?['午休开始','午休结束']:['上班时间','下班时间'])[j];
+ const trigger=modal.querySelector('[data-act="pick-'+path+'"]');
+ timeWheel(trigger,title,pair[j],time=>{
+  pair[j]=time;showSettings(true);
+  modal.querySelector('[data-act="pick-'+path+'"]')?.focus({preventScroll:true})
+ })
+}
+function timeWheel(trigger,title,initial,commit){
  const picker=document.createElement('dialog');
  picker.className='picker';
  const wheel=(size,label)=>'<div class="wheel" role="group" aria-label="'+label+'">'+Array.from({length:size},(_,i)=>'<button tabindex="-1" data-value="'+i+'">'+pad(i)+'</button>').join('')+'</div>';
- picker.innerHTML='<div class="dialogbody"><div class="between"><h2>'+title+'</h2><small>24 小时制</small></div>'+
+ picker.innerHTML='<div class="dialogbody"><div class="between"><h2>'+safe(title)+'</h2><small>24 小时制</small></div>'+
   '<div class="dial">'+wheel(24,'小时')+'<b>:</b>'+wheel(60,'分钟')+'</div>'+
   '<div class="adjust"><button class="btn compact" data-delta="-30">−30 分</button><input aria-label="输入时间，例如 0930" maxlength="5" inputmode="numeric"><button class="btn compact" data-delta="30">+30 分</button></div>'+
   '<p class="center small">滑动选择，或直接输入 0930</p><div class="error" role="alert"></div><div class="actions"><button class="btn">取消</button><button class="btn primary">确定</button></div></div>';
- document.body.append(picker);
- picker.showModal();
+ mountPicker(picker,trigger,title);
  const input=picker.querySelector('input'),wheels=[...picker.querySelectorAll('.wheel')];
  const error=picker.querySelector('.error');
  let selected;
@@ -1787,7 +2031,7 @@ function pickTime(path){
    w.scrollTop=index*44;highlight(w,index)
   })
  }
- setTime(mins(pair[j]));
+ setTime(mins(initial));
  wheels.forEach((w,n)=>{
   w.onscroll=()=>{
    const index=clamp(Math.round(w.scrollTop/44),0,w.children.length-1);
@@ -1808,12 +2052,247 @@ function pickTime(path){
  function confirmTime(){
   const m=read();
   if(m===null){error.textContent='请输入有效时间，如 09:30';return}
-  pair[j]=minuteLabel(m);picker.close();showSettings(true);
-  modal.querySelector('[data-act="pick-'+path+'"]')?.focus({preventScroll:true})
+  closePicker();commit(minuteLabel(m))
  }
  picker.querySelector('.primary').onclick=confirmTime;
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();confirmTime()}};
- picker.onclose=()=>picker.remove()
+}
+;
+// Keep the form fields as the source of truth, including their existing input/change handlers.
+const pickerFields=new WeakMap();
+let openPicker=null;
+Object.assign(paths,{down:'m6 9 6 6 6-6',prev:'m15 6-6 6 6 6',next:'m9 6 6 6-6 6'});
+function closePicker(root){
+ if(!openPicker||root&&!root.contains(openPicker.trigger))return;
+ const {panel,trigger}=openPicker;
+ openPicker=null;
+ if(panel.open)panel.close();
+ panel.remove();
+ trigger.setAttribute('aria-expanded','false');
+ if(trigger.isConnected)trigger.focus({preventScroll:true})
+}
+function mountPicker(panel,trigger,title){
+ closePicker();
+ openPicker={panel,trigger};
+ trigger.setAttribute('aria-expanded','true');
+ panel.dataset.picker='';
+ panel.setAttribute('aria-label',title);
+ panel.addEventListener('close',()=>{if(openPicker?.panel===panel)closePicker()});
+ panel.addEventListener('click',e=>{
+  if(e.target!==panel)return;
+  const r=panel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePicker()
+ });
+ document.body.append(panel);
+ panel.showModal()
+}
+modal.addEventListener('close',()=>{if(!modal.open)closePicker(modal)});
+window.addEventListener('pagehide',()=>closePicker());
+function bindPickers(root){
+ for(const field of root.querySelectorAll('select,input[type=date],input[type=time]')){
+  if(pickerFields.has(field))continue;
+  const label=field.closest('label'),title=field.getAttribute('aria-label')||label?.firstChild?.textContent.trim()||'请选择';
+  const type=field.type,trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='pickField';
+  trigger.dataset.source=field.id||field.dataset.field;
+  trigger.disabled=field.disabled;
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.setAttribute('aria-expanded','false');
+  const glyph=type==='date'?'date':type==='time'?'clock':'';
+  trigger.innerHTML=(glyph?icon(glyph):'')+'<span></span>'+icon('down','pickCaret');
+  field.before(trigger);field.hidden=true;
+  // The trigger should be the only labelled control in the visible label.
+  if(label)label.after(field);
+  function sync(){
+   const text=field.selectedOptions?.[0]?.text??field.value;
+   trigger.querySelector('span').textContent=text||'请选择';
+   trigger.setAttribute('aria-label',title+'，'+text)
+  }
+  pickerFields.set(field,{trigger,sync});sync();
+  function commit(value){
+   if(!field.isConnected||field.value===value)return;
+   field.value=value;sync();
+   field.dispatchEvent(new Event('input',{bubbles:true}));
+   field.dispatchEvent(new Event('change',{bubbles:true}));
+   // A choice of pay method or rota can replace the whole form.
+   if(!trigger.isConnected&&field.dataset.field){
+    const replacement=modal.querySelector('[data-field="'+field.dataset.field+'"]');
+    pickerFields.get(replacement)?.trigger.focus({preventScroll:true})
+   }
+  }
+  trigger.onclick=()=>{
+   if(type==='time')return timeWheel(trigger,title,field.value,commit);
+   const panel=document.createElement('dialog');
+   panel.className='pickPanel';
+   const choose=value=>{closePicker();commit(value)};
+   if(type==='date')datePicker(panel,field,title,choose);
+   else selectPicker(panel,field,title,choose);
+   mountPicker(panel,trigger,title);
+   placePicker();
+   focusPick(panel)
+  };
+  trigger.onkeydown=e=>{
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();trigger.click()}
+  }
+ }
+}
+function placePicker(){
+ if(!openPicker?.panel.classList.contains('pickPanel'))return;
+ const {panel,trigger}=openPicker,r=trigger.getBoundingClientRect(),v=window.visualViewport;
+ const width=v?.width||innerWidth,height=v?.height||innerHeight;
+ const left=v?.offsetLeft||0,top=v?.offsetTop||0,small=width<=600;
+ const grid=panel.querySelector('.pickGrid,.pickCalendar');
+ const w=grid?348:Math.max(268,Math.min(420,r.width));
+ panel.style.width=(small?width:Math.min(width-24,w))+'px';
+ panel.style.maxHeight=Math.max(120,height-24)+'px';
+ panel.style.setProperty('--choice-height',Math.max(120,height-(panel.querySelector('.pickFilter')?205:132))+'px');
+ const h=panel.offsetHeight;
+ let y=r.bottom+7;
+ if(y+h>top+height-12)y=r.top-h-7;
+ // If there is no room on either side, center the panel over the form.
+ if(y<top+12)y=top+(height-h)/2;
+ panel.style.left=(small?left:clamp(r.left,left+12,left+width-panel.offsetWidth-12))+'px';
+ panel.style.top=(small?top+height-h:y)+'px'
+}
+window.addEventListener('resize',placePicker);
+window.visualViewport?.addEventListener('resize',placePicker);
+window.visualViewport?.addEventListener('scroll',placePicker);
+function pickHeading(title,back=false){
+ return '<div class="pickHead">'+(back?'<button type="button" data-back aria-label="返回日历">'+icon('prev')+'</button>':'')+
+  '<b>'+safe(title)+'</b><button type="button" data-dismiss aria-label="关闭">'+icon('close')+'</button></div>'
+}
+function focusPick(panel,preferred){
+ const list=panel.querySelector('.pickChoices');
+ const target=preferred||list.querySelector('[aria-pressed=true]:not(:disabled)')||list.querySelector('button:not(:disabled)');
+ if(!target)return;
+ list.querySelector('[tabindex="0"]')?.setAttribute('tabindex','-1');
+ target.tabIndex=0;
+ if(panel.open){
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'nearest',inline:'nearest'})
+ }
+}
+function pickKeys(panel,columns){
+ panel.onkeydown=e=>{
+  if(e.isComposing||e.altKey||e.metaKey||e.ctrlKey)return;
+  const buttons=[...panel.querySelectorAll('.pickChoices button')],index=buttons.indexOf(e.target);
+  const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[e.key];
+  if(e.target.matches('input')){
+   if(e.key==='ArrowDown')focusPick(panel,buttons.find(b=>!b.disabled));
+   else if(e.key==='Enter'&&e.target.value.trim())buttons.find(b=>!b.disabled)?.click();
+   else return
+  }else if(index>=0&&(delta||e.key==='Home'||e.key==='End')){
+   const n=delta?index+delta:e.key==='Home'?buttons.findIndex(b=>!b.disabled):buttons.findLastIndex(b=>!b.disabled);
+   if(buttons[n]&&!buttons[n].disabled)focusPick(panel,buttons[n])
+  }else return;
+  e.preventDefault()
+ }
+}
+function optionPanel(panel,title,items,kind,choose,back){
+ const years=kind==='year',icons=kind==='icon',cols=icons?4:kind==='list'?1:3;
+ const searchable=items.length>18;
+ panel.innerHTML=pickHeading(title,!!back)+
+  (searchable?'<input type="search" class="pickFilter" aria-label="筛选选项" '+(years?'inputmode="numeric" maxlength="4" placeholder="输入年份"':'placeholder="输入关键词查找"')+'>':'')+
+  '<div class="pickChoices '+(cols===1?'pickList':'pickGrid')+(icons?' pickIcons':'')+'"></div>';
+ const list=panel.querySelector('.pickChoices'),input=panel.querySelector('input');
+ function draw(){
+  const q=input?.value.trim().toLowerCase()||'';
+  let html='';
+  items.forEach(({text,selected,disabled},i)=>{
+   if(q&&!text.toLowerCase().includes(q))return;
+   html+='<button type="button" tabindex="-1" data-choice="'+i+'" aria-pressed="'+!!selected+'" '+(disabled?'disabled':'')+'><span>'+safe(text)+'</span>'+
+    (cols===1&&selected?icon('check'):'')+'</button>'
+  });
+  list.innerHTML=html||'<p class="pickEmpty" role="status">没有匹配的选项</p>';
+  const first=list.querySelector('[aria-pressed=true]:not(:disabled)')||list.querySelector('button:not(:disabled)');
+  if(first)first.tabIndex=0;
+  list.scrollTop=0
+ }
+ draw();
+ if(input)input.oninput=draw;
+ panel.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-dismiss'))return closePicker();
+  if(b.hasAttribute('data-back'))return back();
+  if(b.dataset.choice!==undefined)choose(items[+b.dataset.choice].value)
+ };
+ pickKeys(panel,cols);
+ if(panel.open){placePicker();focusPick(panel)}
+}
+function selectPicker(panel,field,title,choose){
+ const kind=({treeYear:'year',recapYear:'year',recapMonth:'month',wishIcon:'icon'})[field.id]||'list';
+ const items=Array.from(field.options,o=>({text:o.text,value:o.value,selected:o.selected,disabled:o.disabled}));
+ optionPanel(panel,title,items,kind,choose)
+}
+function datePicker(panel,field,title,choose){
+ const today=midnight(new Date()),min=date(field.min||'1900-01-01'),max=date(field.max||'2199-12-31');
+ const allowed=d=>d>=min&&d<=max;
+ const bound=d=>new Date(clamp(+d,+min,+max));
+ let cursor=bound(field.value?date(field.value):today);
+ function moveTo(first){
+  const last=add(month(first,1),-1);
+  cursor=bound(add(first,Math.min(last.getDate(),cursor.getDate())-1));
+  calendar()
+ }
+ function years(){
+  const items=Array.from({length:max.getFullYear()-min.getFullYear()+1},(_,i)=>{
+   const y=max.getFullYear()-i;
+   return {text:y+' 年',value:y,selected:y===cursor.getFullYear()}
+  });
+  optionPanel(panel,'选择年份',items,'year',year=>moveTo(new Date(year,cursor.getMonth(),1)),calendar)
+ }
+ function months(){
+  const items=Array.from({length:12},(_,i)=>{
+   const first=new Date(cursor.getFullYear(),i,1);
+   return {text:(i+1)+' 月',value:first,selected:i===cursor.getMonth(),disabled:first>max||month(first,1)<=min}
+  });
+  optionPanel(panel,cursor.getFullYear()+' 年',items,'month',moveTo,calendar)
+ }
+ function calendar(){
+  const first=month(cursor),start=week(first);
+  let cells='';
+  for(let i=0;i<42;i++){
+   const d=add(start,i),k=key(d);
+   cells+='<button type="button" tabindex="-1" data-day="'+k+'" aria-label="'+d.getFullYear()+'年'+md(d)+' '+wday(d)+'" aria-pressed="'+(field.value===k)+'" '+
+    (d.getMonth()!==cursor.getMonth()?'class="pickOutside" ':'')+(+d===+today?'aria-current="date" ':'')+(!allowed(d)?'disabled':'')+'>'+d.getDate()+'</button>'
+  }
+  const shortcuts=(min>today?[[1,'明天'],[7,'一周后'],[30,'30 天后']]:[[-1,'昨天'],[0,'今天'],[1,'明天']])
+   .filter(([n])=>allowed(add(today,n))).map(([n,text])=>'<button type="button" data-day="'+key(add(today,n))+'">'+text+'</button>').join('');
+  panel.innerHTML=pickHeading(title)+
+   '<div class="pickNav"><button type="button" data-nav="prev" aria-label="上个月" '+(first<=min?'disabled':'')+'>'+icon('prev')+'</button>'+
+   '<button type="button" data-nav="year">'+cursor.getFullYear()+' 年'+icon('down')+'</button>'+
+   '<button type="button" data-nav="month">'+(cursor.getMonth()+1)+' 月'+icon('down')+'</button>'+
+   '<button type="button" data-nav="next" aria-label="下个月" '+(month(first,1)>max?'disabled':'')+'>'+icon('next')+'</button></div>'+
+   '<div class="pickWeek">'+[...'一二三四五六日'].map(t=>'<span>'+t+'</span>').join('')+'</div>'+
+   '<div class="pickChoices pickCalendar">'+cells+'</div><div class="pickQuick">'+shortcuts+'</div>';
+  panel.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.hasAttribute('data-dismiss'))return closePicker();
+   if(b.dataset.day)return choose(b.dataset.day);
+   switch(b.dataset.nav){
+    case 'year':return years();
+    case 'month':return months();
+    case 'prev':return moveTo(month(first,-1));
+    case 'next':return moveTo(month(first,1))
+   }
+  };
+  panel.onkeydown=e=>{
+   const k=e.target.dataset.day;
+   if(!k||!e.target.closest('.pickCalendar')||e.altKey||e.ctrlKey||e.metaKey)return;
+   const d=date(k),step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+   if(step)cursor=bound(add(d,step));
+   else if(e.key==='PageUp'||e.key==='PageDown'){
+    e.preventDefault();cursor=d;return moveTo(month(d,(e.key==='PageUp'?-1:1)*(e.shiftKey?12:1)))
+   }else if(e.key==='Home'||e.key==='End')cursor=bound(e.key==='Home'?week(d):add(week(d),6));
+   else return;
+   e.preventDefault();
+   if(+month(cursor)!==+first)return calendar();
+   focusPick(panel,panel.querySelector('[data-day="'+key(cursor)+'"]'))
+  };
+  if(panel.open){placePicker();focusPick(panel,panel.querySelector('[data-day="'+key(cursor)+'"]'))}
+ }
+ calendar()
 }
 ;
 // Keep private writing separate from the salary backup and the share poster.
@@ -2333,7 +2812,8 @@ main.addEventListener('input',e=>{
 });
 main.addEventListener('change',e=>{
  if(e.target.id==='treeYear'&&journalBook&&!lockRequested){
-  $('moodTree').innerHTML=treePanel(Number(e.target.value));$('treeYear').focus({preventScroll:true})
+  $('moodTree').innerHTML=treePanel(Number(e.target.value));bindPickers($('moodTree'));
+  pickerFields.get($('treeYear')).trigger.focus({preventScroll:true})
  }
  if(e.target.id==='treeDay'&&e.target.value)openJournalDate(e.target.value);
  if(e.target.id==='jrDate'&&e.target.value)openJournalDate(e.target.value)
@@ -2652,11 +3132,13 @@ function journalSummary(j){
 }
 function summaryRows(app,book){
  const coins=fishBalance(app);
+ const days=Object.values(app.daily||{});
  return [
   ['wallet','薪资与排班',(app.config.configured?'自定义薪资':'示例薪资')+' · '+(app.bonuses?.length||0)+' 笔奖金'],
   ['clock','摸鱼与打卡',app.sessions.length+' 次摸鱼 · '+(app.punches?.length||0)+' 次打卡'+(app.active?' · 计时中':'')],
   ['tank','像素水族馆',app.fish.length+' 条鱼 · '+coins+' 枚鱼币'],
   ['wishes','愿望清单',(app.wishes?.length||0)+' 个愿望 · 已实现 '+(app.wishes||[]).filter(wishDone).length+' 个'],
+  ['star','打工签与人格',days.filter(d=>d.fortune).length+' 支签 · '+days.filter(d=>d.persona).length+' 天人格记录'],
   ['diary','日记与信件',journalSummary(book)]
  ]
 }
@@ -2677,7 +3159,7 @@ function backupPage(){
  let book;
  try{book=currentJournal()}catch{}
  const last=meta.exported?'本机最近导出　'+stamp(meta.exported):'本机尚未导出完整备份';
- const rows=summaryRows(data,book).map(([ic,label,detail],i)=>'<div class="vaultItem">'+badge(ic,['mint','blue','gold','violet','mint'][i])+'<div><b>'+label+'</b><small>'+detail+'</small></div></div>').join('');
+ const rows=summaryRows(data,book).map(([ic,label,detail],i)=>'<div class="vaultItem">'+badge(ic,['mint','blue','gold','violet','gold','mint'][i])+'<div><b>'+label+'</b><small>'+detail+'</small></div></div>').join('');
  return '<div class="vault">'+vaultBtn('back','返回收入看板','arrow','tweak')+
  '<div class="between wrap vaultHead"><h1>数据管理中心</h1><span class="pill '+(persistent?'':'idle')+'"><i></i>'+(persistent?'本机存储':'存储异常')+'</span></div>'+
  '<section class="vaultHero panel"><div><h2>完整备份</h2><p>'+(persistent?'个人记录仅保存在当前浏览器，不会自动同步。<br>'+backupTip:storageWarning)+'</p>'+
@@ -2847,7 +3329,7 @@ modal.addEventListener('close',()=>{
 });
 ;
 // Reports are computed from local records; no diary text or permanent report cache.
-const recapChapters=['总览','收入','摸鱼','心情','愿望'];
+const recapChapters=()=>['总览','收入','摸鱼','心情','愿望',...(fortuneOn()||personaOn()?['趣味']:[])];
 const hasRecap=()=>period==='month'||period==='year';
 function selectPeriod(unit,n){
  if(!['day','week','month','year'].includes(unit)||!Number.isInteger(n)||n>0)return;
@@ -2870,7 +3352,7 @@ function recapFrame(){
  button('recap-poster','生成长图','download','glass')+'</div>'+
  '<div id="recapBody"><small id="chapterLabel"></small><h3 id="chapterTitle"></h3><p id="chapterText"></p><div id="chapterFacts"></div></div>'+
  '<div class="recapNav">'+ib('recap-back','arrow','上一页')+
- recapChapters.map((s,i)=>button('recap-page-'+i,s,'','chapter')).join('')+
+ recapChapters().map((s,i)=>button('recap-page-'+i,s,'','chapter')).join('')+
  ib('recap-forward','arrow','下一页','iconbtn forward')+'</div></section>'+
  '<div class="recapFine between wrap"><small>收入与工时按当前排班估算，历史报告会随设置重算。摸鱼收入已包含在工资中。</small><div id="recapDiaryControl"></div></div>'
 }
@@ -2922,6 +3404,7 @@ function recapRange(){
 }
 function mountRecap(){
  const r=cal.recap=recapRange();
+ r.daily=dailyReport(r);
  r.page=0;
  readRecapDiary();
  put('recapName',r.title);
@@ -2993,17 +3476,23 @@ function recapSlides(r){
 function updateRecap(){
  const r=cal.recap;if(!r||!r.work)return;
  const page=r.page;
- const [heading,content,facts]=recapSlides(r)[page];
- put('chapterLabel',pad(page+1)+' / 05　'+['本期称号','累计收入','摸鱼时长','心情足迹','愿望进度'][page]);
+ const [heading,content,facts]=page===5?r.daily:recapSlides(r)[page];
+ put('chapterLabel',pad(page+1)+' / '+pad(recapChapters().length)+'　'+['本期称号','累计收入','摸鱼时长','心情足迹','愿望进度','打工趣事'][page]);
  put('chapterTitle',heading);put('chapterText',content);
  const html=facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+safe(v)+'</b></div>').join('');
  if(r.html!==html){$('chapterFacts').innerHTML=html;r.html=html}
  if(r.previous!==page){
   const box=main.querySelector('.recap');box.dataset.slide=page;
   box.querySelectorAll('.chapter').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===page)));
-  box.querySelector('.fishpic').src=sprite([0,1,2,3,4][page]).toDataURL();
+  if(page!==5)box.querySelector('.fishpic').src=sprite(page).toDataURL();
   if(r.previous!==undefined&&enableEffects())$('recapBody').animate?.([{opacity:.4,transform:'translateX(9px)'},{opacity:1,transform:'none'}],220);
   r.previous=page
+ }
+ if(page===5&&r.dailyArt!==(r.daily[3]||'lot')){
+  const scene=main.querySelector('.recapScenery');
+  scene.querySelector('.recapDayArt')?.remove();
+  r.dailyArt=r.daily[3]||'lot';
+  scene.insertAdjacentHTML('beforeend','<div class="recapDayArt">'+(r.dailyArt==='lot'?fortuneArt():personaArt(r.dailyArt))+'</div>')
  }
  const control=r.locked?button('recap-unlock','解锁心情统计','lock','tweak mint'):cal.recapPrivate?button('recap-hide','隐藏心情统计','lock','tweak'):'';
  if(r.control!==control){$('recapDiaryControl').innerHTML=control;r.control=control}
@@ -3017,7 +3506,18 @@ function recapAction(op){
   const years=Array.from({length:y-1899},(_,i)=>y-i);
   popup('选择报告周期','<div class="formgrid"><label>年份<select id="recapYear">'+years.map(n=>'<option '+(n===first.getFullYear()?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
     (yearly?'':'<label>月份<select id="recapMonth">'+Array.from({length:12},(_,n)=>'<option value="'+n+'" '+(n===first.getMonth()?'selected':'')+'>'+(n+1)+' 月</option>').join('')+'</select></label>')+
-    '</div><div class="actions">'+button('recap-jump','查看报告','chart','btn primary')+'</div>');return
+    '</div><div class="actions">'+button('recap-jump','查看报告','chart','btn primary')+'</div>');
+  if(!yearly){
+   const yearField=$('recapYear'),monthField=$('recapMonth');
+   function limitMonths(){
+    const last=+yearField.value===now.getFullYear()?now.getMonth():11;
+    for(const option of monthField.options)option.disabled=+option.value>last;
+    if(+monthField.value>last)monthField.value=String(last);
+    pickerFields.get(monthField).sync()
+   }
+   yearField.onchange=limitMonths;limitMonths()
+  }
+  return
  }
  if(op==='jump'){
   const n=Number($('recapYear').value)-now.getFullYear(),delta=period==='year'?n:n*12+Number($('recapMonth').value)-now.getMonth();
@@ -3032,7 +3532,8 @@ function recapAction(op){
  if(op==='confirm')return unlockRecap(r);
  if(op==='hide'){cal.recapPrivate=false;r.diary=null;r.locked=true}
  if(op.startsWith('page-'))r.page=Number(op.slice(5));
- if(op==='back'||op==='forward')r.page=(r.page+(op==='back'?4:1))%5;
+ const length=recapChapters().length;
+ if(op==='back'||op==='forward')r.page=(r.page+(op==='back'?length-1:1))%length;
  updateRecap()
 }
 async function unlockRecap(r){
@@ -3189,16 +3690,9 @@ function joyRewards(e,share=false){
  if(e.tier===3)labels.push('极光海域');
  return labels.join(' · ')
 }
-// Avoid automatic writes over a newer save in another tab.
-function joyCurrent(){
- try{
-  const raw=localStorage.getItem(keyName);
-  return raw===null?!data.joy:raw===JSON.stringify(data)
- }catch{return false}
-}
 function claimJoy(e,share){
  if(!e||e.choice||share&&e.kind!=='parcel'||data.joy.day!==key(new Date()))return;
- if(!joyCurrent()){put('error','存档已变动，请刷新后再领取');return}
+ if(!appStorageCurrent()){put('error','存档已变动，请刷新后再领取');return}
  const j=data.joy,t=Date.now();
  e.choice=share?'share':'take';
  j.total+=share?2:e.coins;
@@ -3290,7 +3784,7 @@ function updateJoy(s){
   joyWait-=clamp(+now-joyLastTick,0,1000);
   if(joyWait<=0){
    joyWait=joyRoll(12,24)*1000;
-   if(joyCurrent()){
+   if(appStorageCurrent()){
     const e=joyDelivery(s);
     if(waiting)joyInbox();else joyNotify(e)
    }
@@ -3299,6 +3793,784 @@ function updateJoy(s){
  joyLastTick=+now;
  joyDisplay()
 }
+;
+// Each entry contains a title, two lines of verse and a short note.
+const fortuneTexts={
+ ontime:[
+  ['准点下班','桌上清单收好尾','楼下晚风等你归','今天的最后一项安排，是准时去过自己的生活。'],
+  ['晚霞有约','天边铺开橘子摊','赶在收摊看一眼','晚霞的营业时间很短，别让它久等啦。'],
+  ['关机大吉','鼠标轻轻点一下','工位从此放年假','电脑只放一晚也好，让风扇歇歇吧。'],
+  ['电梯同行','电梯恰好停本层','脚步一迈好轻盈','愿你刚好赶上那趟不用等的电梯。'],
+  ['饭点英雄','千头万绪先归档','一碗热汤正飘香','今晚的主角是你和一顿热乎饭。'],
+  ['踩点出发','分针刚到约定处','背包已经在肩头','愿你的收尾速度和下班步伐一样利落。'],
+  ['赶上这班车','站台灯亮车刚到','靠窗座位空一排','愿回家的这一路，连红绿灯都对你温柔。'],
+  ['猫主子召见','门口蹲着小监工','罐头工期不能拖','家里还有一份呼噜呼噜的工作等着你。'],
+  ['夜晚归我','今日进度按时存','剩下时光归本人','给今晚留点空白，想怎么填都由你。']
+ ],
+ break:[
+  ['课间十分钟','成年也有下课铃','起身走走就能听','离开座位转一圈，给自己放个课间。'],
+  ['肩膀放假','两肩偷偷爬上山','呼口长气送回家','你瞧，肩膀终于肯离开耳朵了。'],
+  ['茶水间漫游','绕过走廊三五步','恰逢茶香来引路','今天最短的旅行，从工位到茶水间。'],
+  ['暂停有礼','长篇大论留逗号','忙忙碌碌歇个脚','再长的一天也得有几个舒服的停顿。'],
+  ['窗边贵宾','窗外树梢摇两下','请君暂坐看风来','把视线从屏幕挪开，去看看远处吧。'],
+  ['伸腰冠军','双手一举够云端','伸个懒腰再开工','今天这场伸懒腰大赛，你是头号种子。'],
+  ['零食救场','抽屉深处藏惊喜','一块饼干来换班','吃点喜欢的小东西，慢慢嚼，不着急。'],
+  ['花园小路','楼前小径新开花','借来片刻赏春光','给自己几分钟，去找一处没留意过的风景。'],
+  ['歇脚驿站','手头事情告一段','给脚放个短短假','站久了就坐会儿，坐久了就走走。']
+ ],
+ water:[
+  ['干杯时刻','水杯举过键盘线','先敬自己忙半天','第一口敬辛苦的你，第二口随意。'],
+  ['小口慢饮','杯沿碰到一抹光','喝口清水尝日常','把喝水这件小事，过得有点仪式感。'],
+  ['续杯大吉','杯底只余一弯月','接来清泉又一轮','杯子空了，正好顺路活动活动。'],
+  ['温度刚好','热气散成小白云','这一口来得正好','放了好久的那杯水，现在温度怎么样？'],
+  ['随身绿洲','屏幕里面千行字','手边藏着小绿洲','别忘了左手边或右手边那片小水域。'],
+  ['咕嘟乐团','杯盖轻敲开场鼓','咕嘟两声是主歌','今天的工位音乐会，请你担任主唱。'],
+  ['清泉快递','拧开瓶盖签个收','清清凉凉送到口','喝点水，给今天的忙碌按下暂停。'],
+  ['桌角灯塔','桌角灯塔闪银光','指引小船去补给','把水杯挪到看得见的地方吧。'],
+  ['与杯重逢','找遍桌面和书堆','老友原来在手边','你和水杯，有多久没好好见面了？']
+ ],
+ save:[
+  ['愿望添砖','心中画好小房子','今天给它添块砖','哪怕只存一点，愿望也有了新的形状。'],
+  ['远方车票','地图折进小口袋','一程一程攒出来','给想去的地方留个专属小金库。'],
+  ['进度发芽','愿望埋成小种子','攒下一点冒新芽','小芽也算数，按自己的节奏慢慢来。'],
+  ['星光储蓄罐','一颗星星落瓶底','又离星河近一点','看看愿望清单，有没有想优先点亮的那一项？'],
+  ['未来包裹','今天寄出小心意','未来某天拆惊喜','给以后的自己寄一份力所能及的礼物。'],
+  ['积木工匠','一块积木咔哒响','小小梦想高一层','给进度条加点颜色，多少都值得高兴。'],
+  ['心愿路标','沿途插下小旗子','回头才知走多远','偶尔翻翻存入记录，看看自己已经走了多远。'],
+  ['零钱登船','一枚硬币登上船','船头朝着心愿湾','留足日常开销，再给梦想分一点吧。'],
+  ['清单有光','纸上写下心头好','手里慢慢攒底气','喜欢的东西值得等，今天的生活也值得照顾。']
+ ],
+ punch:[
+  ['今日留印','忙碌一天将落幕','轻轻一按盖个章','打个卡，给今天认真生活的自己留个印。'],
+  ['圆满句号','手里长文写到晚','最后一点自己添','今天的句号，记得亲手画上。'],
+  ['收工铃响','钟声一响收行囊','打卡一按脚生风','收好随身物品，也收好今天的好心情。'],
+  ['日历点灯','日历翻开小方格','今天这盏由你点','打卡的时候，顺便对自己说声辛苦啦。'],
+  ['记忆存档','今日关卡已走完','门边还有存档点','退出工作模式之前，记得保存进度。'],
+  ['收尾高手','钥匙耳机随身带','还差打卡这一拍','手机、钥匙、打卡，退场三部曲齐了。'],
+  ['一日一签收','早晨寄来一整天','傍晚签收这一天','日子有了回执，今天就算妥帖收好了。'],
+  ['完工邮戳','夕阳铺好信封纸','打卡盖枚小邮戳','把一天的努力寄给明天的自己。'],
+  ['谢幕时分','工位灯光渐渐暗','今日主角来谢幕','今天这场演出，值得一个漂亮的收尾。']
+ ],
+ relax:[
+  ['放空许可','脑袋暂时空一格','刚好装下一朵云','本签批准你，正大光明地发会儿呆。'],
+  ['云朵鉴赏家','远处一团棉花糖','转眼又成大象鼻','看看窗外，有没有一朵长得很离谱的云？'],
+  ['思绪散步','念头溜出办公室','绕过山川看日落','让脑海里的小人出去兜一圈吧。'],
+  ['空白页','今天留张空白纸','等风替你写两行','这几分钟里，什么都不想也完全可以。'],
+  ['脑内小剧场','身在工位心在野','闭眼就到露营地','想象自己正坐在草地上，风从树梢经过。'],
+  ['慢速播放','时钟滴答走得忙','我看光斑慢慢晃','把今天调成慢动作，哪怕只有一分钟。'],
+  ['神游半径','目光飞过高楼顶','心思绕完地球村','一趟不花路费的旅行，现在可以出发了。'],
+  ['待机模式','屏幕亮着人放空','念头歇在半空中','你也有待机模式，偶尔打开挺好。'],
+  ['浮想列车','思路拐进小岔道','沿途风景还挺好','让思绪自由换乘，终点站暂时保密。']
+ ],
+ focus:[
+  ['一心一事','千头万绪排好队','一次只请一位进','先挑眼前这一件，其他的在门外稍候。'],
+  ['灵感敲门','卡住半天那道题','忽有一束光照来','不妨换个角度，看看最初想解决什么。'],
+  ['首行破冰','白纸一张铺桌上','先写一行就开张','第一稿可以很粗糙，先让它有个开头。'],
+  ['清单瘦身','方框里面添一勾','心上便少一桩事','做完一件事，记得享受划掉它的那一刻。'],
+  ['小步快走','大山分作小台阶','抬脚就能上一阶','把大任务拆小一点，从最顺手的那步开始。'],
+  ['整点潜行','合上多余标签页','留个窗口给正题','挑一段完整的时间，陪一个想法走到底。'],
+  ['思路通车','脑中路口亮绿灯','趁着顺风走一程','手感正好的时候，就顺着这条思路往下写。'],
+  ['细节捕手','标点藏在字缝间','一眼瞧见小破绽','提交前慢慢读一遍，也许会有新发现。'],
+  ['收线能手','散开一桌毛线团','捏住线头绕成球','先理出最重要的那条线，再慢慢收拢。']
+ ],
+ raise:[
+  ['红包叩门','枝头喜鹊叫三声','盼份惊喜来敲门','愿辛苦有人看见，惊喜也记得你的门牌号。'],
+  ['项目开花','一路浇水又松土','等来枝头第一花','项目收尾时，别忘了记下自己出过的力。'],
+  ['彩蛋出没','日常翻到下一页','页脚藏颗小彩蛋','今天多留意一眼，也许就有意外的小开心。'],
+  ['功劳有名','做过难题翻过山','功劳簿上有姓名','把那些漂亮的成果，写进自己的工作记录。'],
+  ['年末许愿','岁末围炉烤橘香','许个红包沉甸甸','年终奖还没消息，愿望可以先许一个。'],
+  ['好事加餐','家常饭菜已上桌','又盼厨房添道菜','额外的惊喜就像加菜，有了记得细细品尝。'],
+  ['锦上添花','平常日子铺成锦','等朵小花来作伴','愿你的努力，偶尔也收到一份额外的回礼。'],
+  ['额外一颗糖','前路辛苦走一趟','盼有人递颗软糖','今天也给默默付出的自己一点掌声。'],
+  ['喜报候场','小鼓小锣排成排','只等喜报来登台','愿下一条好消息，刚好和你有关。']
+ ],
+ friday:[
+  ['周五限定','工位还留着背影','灵魂已经过周末','给今晚留个小计划，哪怕只是换上睡衣。'],
+  ['自由预告片','周五拉开小幕布','周末探头挥挥手','今天的预告片，比正片还让人期待。'],
+  ['晚风开场','这周故事快收尾','晚风接过接力棒','给这一周写句短评，再把时间交给夜晚。'],
+  ['周末导航','鼠标刚刚往右拐','心已到达小吃街','今天下班去哪儿，听听肚子的意见。'],
+  ['周五轻装','本周包袱放一放','空出双手接晚霞','完成必要的交接，剩下的心事先卸一卸。'],
+  ['倒数快乐','分针绕完最后圈','星期五的糖更甜','愿最后一段工作顺利收尾，给周末开个好头。'],
+  ['关群前奏','周报写到最后行','窗外已有笑声来','愿你今天的最后一条工作消息是辛苦了。'],
+  ['周末前排','一周辛苦排长队','周五终于到跟前','无论明天怎么排班，今晚都犒劳自己一下。'],
+  ['快乐交接班','周五交出接力棒','甜点接手好心情','这一周的辛苦，值得换个喜欢的口味。']
+ ],
+ payday:[
+  ['发薪日快乐','盼过月初盼月中','日历翻到这一天','发薪日到了，给这个月的自己点个赞。'],
+  ['余额观景台','日历圈出好日子','等个叮咚看风景','愿今天最甜的提示音，来自你期待的消息。'],
+  ['辛苦有回音','一路风霜一路忙','盼来手机叮咚响','每一次按时出发，都值得被好好记住。'],
+  ['口袋庆典','口袋铺开红地毯','迎接本月老朋友','今天适合认真想想，钱怎么花最让自己开心。'],
+  ['小小仪式','这一月的风和雨','盛进今晚一碗面','再忙也留点时间，庆祝自己又努力了一个月。'],
+  ['生活分装师','柴米油盐分一份','诗和远方留一格','日常和愿望，都可以在计划里占个位置。'],
+  ['账本新章','上月故事先合卷','今朝账本开新篇','实际到账后，记得看看这个月的收支安排。'],
+  ['等一声叮','手机安静躺桌边','耳朵已在等开场','工资到账前，先把今天的好心情签收了。'],
+  ['本月主角','每月此时心里甜','今天自己坐主桌','今天给自己夹第一筷子喜欢的菜。']
+ ],
+ quiet:[
+  ['会议隐身术','日程表上空一块','半日清闲探头来','愿今天的临时会议，悄悄变成一条短消息。'],
+  ['静音结界','远处键盘声细碎','眼前消息静悄悄','留一小段安静的时间，做点想做的事。'],
+  ['一稿清风','初稿乘风送出去','盼回轻轻一声好','愿这一次，文件名里不用再加最终版。'],
+  ['短会有福','三言两语说清楚','茶还温热会已散','愿每一场会都有结论，也都有准点的结尾。'],
+  ['收件箱放晴','未读红点渐渐少','屏幕一角看天晴','愿需要你回复的消息，今天都简单明了。'],
+  ['无人打扰','长廊脚步绕门过','这一刻里只闻风','偷得一小片清静，连呼吸都从容起来。'],
+  ['需求安定','需求文档翻到底','只见句号没转折','今天最想听到的四个字，就按这个。'],
+  ['日程松绑','挤挤挨挨小方块','让出一格晒太阳','给两件事之间留点空隙，也给自己缓口气。'],
+  ['早散有喜','议题逐个落了地','还余片刻喝杯茶','愿省下来的开会时间，刚好够你伸个懒腰。']
+ ],
+ sleep:[
+  ['自然醒','窗帘留条小缝隙','阳光轻轻叫早安','今天的起床铃，可以交给窗外的小鸟。'],
+  ['被窝续租','枕头递来续租单','被子已经签了名','如果没什么急事，就再舒服地躺一会儿。'],
+  ['慢早午餐','鸡蛋锅里翻个身','面包烤出小太阳','给今天做顿慢悠悠的早午餐吧。'],
+  ['沙发常驻客','沙发空出老位置','抱枕列队来欢迎','今天可以把自己安安稳稳放进沙发里。'],
+  ['无事小神仙','日程表里空白多','正好拿来晒被窝','没有特别安排的休息日，也能过得很圆满。'],
+  ['散步无终点','走到路口随风拐','街角小店刚开门','不赶时间的时候，试试走一条没走过的路。'],
+  ['午后小憩','阳光挪到地毯上','猫和我都打个盹','如果眼皮开始打架，就让它们和好一会儿。'],
+  ['睡衣当值','衬衫挂回衣柜里','睡衣今日来当班','今天的着装要求只有一个，怎么舒服怎么来。'],
+  ['慢慢过一天','一壶热茶一本书','从早读到月亮升','休息也有很多种，挑一种让你自在的。']
+ ]
+};
+;
+// Original pixel illustrations. Keep the animated bamboo behind the front rim.
+function fortuneArt(){
+ const ink='#371a2e',dark='#751e2e',red='#c93936',bright='#fc6241',ochre='#c96a2e',gold='#ffbd44',light='#ffe888',shine='#fff7bd';
+ const path=(fill,d)=>'<path fill="'+fill+'" d="'+d+'"/>';
+ const box=(c,x,y,w,h)=>path(c,'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z');
+ const star=(x,y,c)=>path(c,'M'+(x-1)+' '+(y-5)+'h2v3h1v1h3v2h-3v1h-1v3h-2v-3h-1v-1h-3v-2h3v-1h1z')+box(shine,x-1,y-1,2,2);
+ function stick(x,y,drift,lucky=false){
+  let html=lucky?'<g class="luckyStick">':'<g>';
+  const steps=Math.abs(drift)+1;
+  for(let i=0;i<steps;i++){
+   const a=y+Math.floor((32-y)*i/steps),b=y+Math.floor((32-y)*(i+1)/steps);
+   const u=x+Math.sign(drift)*i;
+   html+=box(ink,u-4,a,8,b-a)+box(ochre,u-3,a,6,b-a)+box(lucky?light:gold,u-3,a,4,b-a)+box(shine,u-3,a,1,b-a)
+  }
+  return html+box(ink,x-4,y,8,1)+box(red,x-3,y+1,6,4)+box(bright,x-3,y+1,4,3)+
+   box(light,x-3,y+1,4,1)+box(dark,x-3,y+5,6,1)+(lucky?path(red,'M31 10h2v2h1v2h-1v2h-2v-2h-1v-2h1zM31 18h2v4h-2z'):'')+'</g>'
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true">'+
+  path(ink,'M10 26h3v-2h5v-2h28v2h5v2h3v7H10z')+box(ochre,13,26,38,5)+box(dark,17,24,30,6)+
+  stick(13,12,7)+stick(51,11,-7)+stick(21,7,5)+stick(43,6,-5)+stick(24,13,2)+stick(40,14,-2)+stick(32,2,0,true)+
+  path(ink,'M10 27h5v1h7v1h20v-1h7v-1h5v8h-2v11h-1v11h-2v3h-5v2H20v-2h-5v-3h-2V46h-1V35h-2z')+
+  path(dark,'M14 32h36v14h-1v10h-4v2H19v-2h-4V46h-1z')+
+  path(red,'M16 33h29v13h-1v10H18V46h-2z')+
+  path(bright,'M17 34h5v18h-3v-7h-2zM24 35h2v7h-2z')+
+  path('#ef4932','M27 35h12v18H27zM40 35h2v17h-2z')+
+  path(ochre,'M12 29h5v1h7v1h16v-1h7v-1h5v5h-5v1H17v-1h-5zM15 53h6v1h22v-1h6v4h-5v2H20v-2h-5z')+
+  path(gold,'M12 29h5v1h7v1h16v-1h7v-1h5v2h-5v1h-7v1H24v-1h-7v-1h-5zM15 53h6v1h22v-1h6v2h-6v1H21v-1h-6z')+
+  path(shine,'M15 29h3v1h5v2h-5v-1h-3zM18 53h4v2h-4zM19 36h2v4h-2z')+
+  '<g transform="translate(32 44) rotate(45)">'+box(dark,-9,-8,18,18)+box(gold,-9,-9,18,18)+box(light,-8,-8,16,16)+box(shine,-7,-7,14,14)+'</g>'+
+  path('#ae292f','M31 37h2v2h5v2h-5v1h4v2H27v-2h4v-1h-5v-2h5zM27 45h10v6H27z')+box(shine,29,47,6,2)+
+  star(7,20,light)+star(56,42,gold)+box(light,9,47,2,2)+box(shine,55,24,2,2)+box(gold,24,2,2,2)+box(light,5,33,2,2)+'</svg>'
+}
+
+function personaArt(id){
+ const ink='#251d3e',white='#fff8e4',pink='#ff8b96',gold='#ffca42',sun='#fff390',orange='#e98233';
+ let art='';
+ function path(fill,d){art+='<path fill="'+fill+'" d="'+d+'"/>'}
+ function box(c,x,y,w,h){path(c,'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z')}
+ function pair(c,d){
+  path(c,d);
+  art+='<path fill="'+c+'" transform="translate(40 0) scale(-1 1)" d="'+d+'"/>'
+ }
+ function spark(x,y,c=sun){
+  box(c,x-1,y-3,2,6);box(c,x-3,y-1,6,2);box(white,x-1,y-1,2,2)
+ }
+ function head(base,shade,light){
+  path(ink,'M13 7h14v2h5v3h3v5h2v12h-2v4h-4v2h-5v2H14v-2H9v-2H5v-4H3V17h2v-5h3V9h5z');
+  path(shade,'M13 9h14v2h4v3h2v4h2v10h-2v4h-4v1h-4v2H15v-2h-4v-1H7v-4H5V18h2v-4h2v-3h4z');
+  path(base,'M13 9h13v2h4v3h2v4h1v9h-2v3h-4v2H13v-2H9v-2H7v-3H5v-7h2v-4h2v-3h4z');
+  path(light,'M13 9h10v2H13zM9 11h4v3H9zM7 14h2v3H7z')
+ }
+ function ears(base,inside,round=false){
+  if(round){
+   pair(ink,'M6 5h7v2h3v9H4v-2H2V8h2V6h2z');
+   pair(base,'M6 7h6v2h2v6H4V9h2z');pair(inside,'M6 10h6v4H6z')
+  }else{
+   pair(ink,'M4 4h5v2h4v3h3v8H3V7h1z');
+   pair(base,'M6 6h2v2h4v3h2v5H5V9h1z');pair(inside,'M7 9h2v2h2v4H7z')
+  }
+ }
+ function eyes(kind='open'){
+  if(kind==='closed')pair(ink,'M9 21h2v1h5v-1h1v2h-1v1h-6v-1H9z');
+  else if(kind==='joy')pair(ink,'M9 22h2v-2h4v2h2v2h-2v-1h-4v1H9z');
+  else{
+   pair(ink,'M11 20h4v6h-4z');pair(white,'M11 20h2v2h-2z')
+  }
+ }
+ function cheeks(){pair(pink,'M7 26h5v2H7z')}
+ function smile(){
+  path(ink,'M16 27h2v2h4v-2h2v3h-2v1h-4v-1h-2z')
+ }
+ function muzzle(){
+  path(white,'M16 24h8v2h3v5h-3v2h-8v-2h-3v-5h3z');
+  path(ink,'M17 25h6v2h-2v2h-2v-2h-2zM16 29h3v1h2v-1h3v2h-8z')
+ }
+ function shades(){
+  path(ink,'M5 18h30v3h-2v5h-2v2h-8v-2h-2v-5h-2v5h-2v2H9v-2H7v-5H5z');
+  pair('#4e4783','M9 20h8v4h-2v2h-4v-2H9z');
+  pair('#8fe5fe','M10 20h3v2h-2v2H9v-2h1z');
+  pair(white,'M9 20h2v2H9z')
+ }
+ switch(id){
+  case 'boot': // A rumpled chick with one last snooze left.
+   head('#ffdb65','#e79b45','#fff29a');
+   path(ink,'M16 11V9h-3V6h-2V3h6v1h3V2h7v4h-2v3h-2v2z');
+   path('#ffdb65','M17 12V8h-2V5h2v2h5V4h3v2h-2v4h-2v2z');
+   eyes('closed');cheeks();
+   path(ink,'M16 25h8v1h2v4h-3v1h-6v-1h-3v-4h2z');
+   box(orange,16,27,8,2);box('#ffa738',16,26,6,2);
+   path('#c5bcff','M29 2h9v3h-2v2h-2v2h4v2h-9V8h2V6h2V5h-4z');break;
+  case 'diligent':
+   ears('#ba7555','#efaca1',true);head('#bf7b56','#8a483d','#eda067');
+   pair(ink,'M7 5V2h4v4h5v7h-5v-2H9V9H7z');
+   pair('#ffe3ae','M9 4h1v3h4v4h-2V9h-2V7H9z');
+   path(white,'M16 9h8v5h-2v3h-4v-3h-2z');
+   eyes();pair(ink,'M9 16h4v1h3v2h-4v-1H9z');
+   path('#ffbfaa','M14 24h12v2h3v5h-2v2H13v-2h-2v-5h3z');
+   pair('#893f49','M14 27h3v3h-3z');break;
+  case 'master':
+   ears('#7585ae','#d0d3fe');head('#8697be','#4b5486','#c8d8fc');
+   pair('#464874','M5 18h11v6h-2v4H7v-3H5z');
+   path(white,'M18 16h4v8h3v4h4v3h-3v2H14v-2h-3v-3h4v-4h3z');
+   shades();box(ink,18,27,4,2);path(ink,'M19 30h4v-1h2v2h-6z');spark(34,16);break;
+  case 'money':
+   ears('#ffab52','#ff7773');head('#ffb759','#ec7d3b','#ffe289');
+   pair('#dc6b30','M5 18h4v2H5zM5 23h3v2H5zM14 9h3v5h-3z');
+   box('#dc6b30',19,9,2,7);muzzle();
+   pair(ink,'M9 15h7v2h2v8h-2v2H9v-2H7v-8h2z');
+   pair(orange,'M10 16h5v2h2v6h-2v2h-5v-2H8v-6h2z');
+   pair(gold,'M10 16h5v2h1v5h-2v1h-4v-1H8v-5h2z');
+   pair('#ad5a21','M12 18h2v5h-2z');pair(white,'M9 18h2v2H9z');
+   spark(36,7);break;
+  case 'builder':
+   ears('#d88e57','#874735',true);head('#ca8051','#99503a','#ffc189');
+   muzzle();eyes();cheeks();
+   path(ink,'M2 14h3V9h3V6h5V4h4V2h6v2h4v2h5v3h3v5h3v5H2z');
+   path(orange,'M4 15h3v-5h3V7h5V6h4V4h2v2h4v1h5v3h3v5h3v2H4z');
+   path(gold,'M7 15v-5h3V7h5V6h10v1h5v3h2v5zM4 15h32v1H4z');
+   box(orange,17,5,6,9);box(sun,18,4,3,9);box(white,10,8,4,2);box(sun,8,10,3,3);break;
+  case 'overtime':
+   path(ink,'M14 6h10v2h5v3h3v5h2v8h2v4h3v5h-3v2h-8v-2h-3v3h-3v2h-6v-2h-3v-3h-3v2H4v-3H2v-5h2v-4h2V13h2v-3h3V8h3z');
+   path('#87b6ef','M14 8h10v2h4v3h2v4h2v8h2v4h3v3h-7v-2h-6v3h-3v3h-4v-2h-2v-3H9v2H6v-2H4v-3h2v-4h2V14h2v-3h4z');
+   path('#d6f9fb','M14 8h10v2h4v4h2v10h-2v3h-5v3h-8v-2h-5v-3H8V14h2v-3h4z');
+   pair(ink,'M11 17h5v2h-5z');pair('#8984c5','M12 20h4v2h-4z');
+   box(ink,18,22,4,5);box('#8d577f',19,25,2,2);
+   path(white,'M13 11h6v2h-5v2h-2v-3h1z');box('#a5e6ff',30,4,3,3);box(white,35,1,2,2);break;
+  case 'flash':
+   head('#48cdd0','#2488b0','#90ffe9');
+   path(white,'M9 18h22v2h2v9h-3v3H10v-3H7v-9h2z');
+   pair(gold,'M2 18h6v3h2v4H6v-2H4v-2H2z');eyes();
+   path(orange,'M14 26h12v2h2v2H12v-2h2z');box(gold,15,26,9,2);
+   path(ink,'M19 1h10l-6 7h5L15 21l2-9h-6z');path(gold,'M20 3h5l-5 6h5l-8 8 2-7h-5z');
+   box(sun,19,5,3,2);break;
+  case 'happy':
+   pair(ink,'M7 1h7v3h2v10H5V5h2z');pair(white,'M8 3h5v3h1v7H7V6h1z');
+   pair('#f89bb6','M9 5h3v7H9z');
+   head('#fff6e4','#e6baca','#fff');eyes('joy');cheeks();
+   path(ink,'M16 26h8v4h-2v2h-4v-2h-2z');box('#fb7582',18,29,4,2);
+   path('#ff7582','M17 6h2v1h2V6h2v3h-1v1h-1v1h-2v-1h-1V9h-1z');break;
+  case 'night':
+   ears('#7877c3','#463372');head('#7775c6','#4d437f','#a396e7');
+   pair('#cbc7fd','M8 15h8v2h3v10h-3v2H9v-2H7v-3H6v-6h2z');
+   pair(ink,'M10 17h5v2h2v6h-2v2h-5v-2H8v-6h2z');
+   pair('#ffdb69','M11 18h4v2h1v4h-2v2h-3v-2h-1v-4h1z');pair(ink,'M12 20h2v4h-2z');
+   pair(white,'M10 19h2v2h-2z');path(gold,'M17 25h6v2h-1v2h-1v2h-2v-2h-1v-2h-1z');
+   path(sun,'M19 3h4v1h-2v2h-1v3h2v1h3V9h2v2h-2v1h-6v-1h-2V9h-1V6h1V4h2z');spark(35,4);break;
+  case 'rich':
+   ears(orange,gold,true);head('#fa9444','#a8513c','#feb96d');
+   path('#ffe387','M11 16h18v2h3v10h-3v3h-5v2h-8v-2h-5v-3H8V18h3z');
+   muzzle();eyes('joy');cheeks();
+   path(ink,'M7 4h4v2h3v2h2V5h2V1h4v4h2v3h2V6h3V4h4v6h-2v5H9v-5H7z');
+   path(gold,'M9 6h2v2h3v2h3V7h2V4h2v3h2v3h3V8h3V6h2v3h-2v4H11V9H9z');
+   box(sun,11,12,18,1);box('#ef5265',18,9,4,3);box(white,18,9,2,1);spark(36,14);break;
+  case 'friday':
+   pair(ink,'M4 10h7v2h3v12H4v-2H1V12h3z');pair('#99a5d2','M5 12h6v10H5v-2H3v-6h2z');
+   pair('#ffb5bb','M5 15h5v5H5z');head('#b1bceb','#7380b1','#d5dcff');
+   shades();box(ink,17,25,6,4);smile();
+   path('#ff6684','M28 4h5v4h4v5h-4v4h-5v-4h-4V8h4z');box('#ffbd92',28,5,3,3);box(gold,28,8,5,5);box(sun,28,8,3,2);break;
+  case 'dream':
+   ears('#3d385c','#6d628a',true);head('#fff8e8','#d2c7d5','#fff');
+   pair('#3d385c','M10 17h6v2h2v6h-2v2H9v-2H7v-5h3z');
+   spark(13,22);spark(27,22);cheeks();smile();
+   path('#126d59','M19 12V7h-6V5h-2V1h6v2h3v3h1V4h2V2h7v4h-2v2h-7v4z');
+   path('#7ef2a2','M13 2h4v2h2v2h-4V5h-2zM23 4h2V3h4v2h-2v2h-5V5h1z');break;
+  case 'rest':
+   ears('#bb7d57','#97533c',true);head('#d79a61','#a46040','#f9c481');
+   eyes('closed');path('#985839','M15 23h10v2h2v6H13v-6h2z');
+   pair(ink,'M15 25h3v2h-3z');box(ink,17,29,6,1);
+   path(ink,'M15 3h11v2h2v5h-2v2H15v-2h-2V5h2z');box(orange,15,5,11,5);box('#ffab23',15,5,8,4);box(sun,16,5,3,2);
+   path('#62d788','M20 4V2h3V1h5v2h-3v2h-5z');
+   path('#acdcfc','M3 31h7v2h5v2h10v-2h5v-2h7v6H3z');box('#f1fdff',6,32,4,2);break;
+  case 'sprint':
+   ears('#fa9140',white);head('#fc9540','#be5834','#ffd279');
+   pair(white,'M5 24h7v2h5v3h3v5h-5v-1h-4v-1H7v-4H5z');
+   eyes();box(ink,17,26,6,3);smile();
+   path('#b92c4b','M6 13h26V9h3V7h4v6h-4v2h4v4h-6v-2H6z');
+   box('#ff5460',7,12,26,4);box('#ffafa1',8,12,20,1);box(white,17,12,6,4);
+   pair(ink,'M9 17h4v1h3v2h-4v-1H9z');break;
+  default: // Sloth with a heart-shaped cream mask.
+   head('#ae745d','#765064','#e6a780');
+   path('#ffe6ba','M11 14h6v2h2v1h2v-1h2v-2h6v2h3v3h2v9h-3v3h-5v2H14v-2H9v-3H6v-9h2v-3h3z');
+   pair('#9d6251','M9 18h6v2h2v4h-3v2h-3v2H7v-7h2z');
+   eyes('closed');box(ink,18,24,4,2);smile();cheeks()
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" shape-rendering="crispEdges" aria-hidden="true">'+art+'</svg>'
+}
+;
+// Render only the fields intended for sharing. No DOM capture or user records.
+async function saveDailyPoster(payload){
+ const p=payload,fortune=p.type==='fortune',title=fortune?'今日打工签':'今日打工人格';
+ const svg=fortune?fortuneArt():personaArt(p.id);
+ const art=await new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(Error('插画加载失败，请重新生成图片。'));
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg width="512" height="512" '))
+ });
+ const canvas=document.createElement('canvas');
+ canvas.width=1080;canvas.height=1440;
+ const c=canvas.getContext('2d');
+ if(!c)throw Error('浏览器暂时无法生成图片。');
+ c.scale(2,2);c.textBaseline='middle';
+ const [base,light,paper,line,accent,ink,muted]=fortune?
+  ['#2a0c1a','#8d302f','#481626','#97533e','#ffd382','#fff5d9','#e7b799']:
+  ['#130f2b','#503188','#221d45','#58447e','#d4b5ff','#f4edff','#bdb3df'];
+ const face='"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+ function text(str,x,y,size,fill=ink,weight=600,width=438,align='center'){
+  c.font=weight+' '+size+'px '+face;c.textAlign=align;c.fillStyle=fill;
+  c.fillText(String(str),x,y,width)
+ }
+ function box(x,y,w,h,r,fill,stroke){
+  c.beginPath();c.roundRect(x,y,w,h,r);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.stroke()}
+ }
+ function sparkle(x,y,r,fill=accent){
+  c.fillStyle=fill;
+  for(const [a,b,w,h] of [[-1,-4,2,8],[-2,-2,4,4],[-4,-1,8,2]])c.fillRect(x+a*r,y+b*r,w*r,h*r)
+ }
+ const glow=c.createRadialGradient(270,148,18,270,210,440);
+ glow.addColorStop(0,light);glow.addColorStop(1,base);
+ c.fillStyle=glow;c.fillRect(0,0,540,720);
+ box(15,15,510,690,24,null,line);
+ for(const x of [34,506])for(const y of [34,686])sparkle(x,y,1.25);
+ text(title,53,53,19,ink,700,170,'left');
+ text(p.day.replaceAll('-','.'),487,53,15,muted,600,150,'right');
+ for(const [x,y,r] of [[151,100,1.5],[108,165,2],[175,200,1],[343,88,1],[393,119,2],[362,192,1.5],[457,174,1]]){
+  sparkle(x,y,r,r===1?muted:accent)
+ }
+ for(let i=0;i<2;i++){
+  c.beginPath();c.arc(270,145,71+9*i,0,Math.PI*2);
+  c.strokeStyle=accent+(i?'30':'65');c.stroke()
+ }
+ c.drawImage(art,196,71,148,148);
+ if(fortune){
+  if(p.fulfilled){
+   c.save();c.translate(427,219);c.rotate(-.16);
+   box(-42,-18,84,36,6,'#972d25',accent);box(-39,-15,78,30,4,null,'#f7b567');
+   text('已应验',0,0,17,ink);c.restore()
+  }
+  text(p.grade,270,254,44,accent,700,240);
+  text('「'+p.name+'」',270,300,25);
+  p.lines.slice(0,2).forEach((s,i)=>text(s,270,345+i*30,20,ink,500));
+  box(46,406,448,166,18,paper,line);
+  for(const [label,value,y,fill] of [['宜',p.good,435,accent],['忌',p.avoid,474,muted]]){
+   box(70,y-13,26,26,6,fill);text(label,83,y,16,base,700);
+   text(value,114,y,17,ink,500,348,'left')
+  }
+  c.fillStyle=line;c.fillRect(68,500,404,1);
+  for(const [x,label,value] of [[130,'幸运颜色',p.colorName],[275,'幸运数字',p.number],[410,'幸运时刻',p.time]]){
+   text(label,x,522,13,muted,500);
+   text(value,x+(x===130?10:0),548,18,ink,700,90)
+  }
+  box(130-Math.min(45,c.measureText(p.colorName).width/2)-12,541,14,14,7,p.color,ink)
+ }else{
+  for(let i=0;i<5;i++){
+   c.beginPath();
+   for(let n=0;n<10;n++){
+    const t=n*Math.PI/5-Math.PI/2,r=n%2?4:9;
+    c.lineTo(220+i*25+Math.cos(t)*r,245+Math.sin(t)*r)
+   }
+   c.fillStyle=i<p.stars?'#ffe194':'#64518c';c.fill()
+  }
+  text(p.name,270,288,37,ink,700,420);
+  p.tags.slice(0,2).forEach((tag,i)=>{
+   const x=209+i*122;
+   box(x-57,317,114,31,15,paper,line);text('#'+tag,x,333,15,accent,500,96)
+  });
+  box(46,367,448,205,18,paper,line);
+  p.scores.slice(0,5).forEach(([label,value],i)=>{
+   const y=397+i*36,score=Math.max(0,Math.min(100,Math.round(value)));
+   text(label,72,y,16,ink,500,78,'left');
+   box(160,y-5,256,10,5,'#13102e');
+   const meter=c.createLinearGradient(160,y,416,y);
+   meter.addColorStop(0,'#916dff');meter.addColorStop(1,'#edaff5');
+   if(score)box(160,y-5,256*score/100,10,5,meter);
+   text(score,466,y,17,accent,700,40,'right')
+  })
+ }
+ // Keep closing punctuation with the preceding phrase.
+ const note=[...p.note],rows=[];
+ c.font='500 17px '+face;
+ if(c.measureText(p.note).width<=427)rows.push(p.note);
+ else{
+  let split=Math.ceil(note.length/2);
+  const punctuation=/[，。！？、；…]/;
+  const pause=note.findIndex((ch,i)=>Math.abs(i+1-split)<=4&&punctuation.test(ch));
+  if(pause>=0)split=pause+1;
+  while(split<note.length&&punctuation.test(note[split]))split++;
+  rows.push(note.slice(0,split).join(''),note.slice(split).join(''))
+ }
+ rows.forEach((s,i)=>text(s,270,616+(i-(rows.length-1)/2)*26,17,ink,500,427));
+ c.fillStyle=line;c.fillRect(53,653,204,1);c.fillRect(283,653,204,1);
+ sparkle(270,653,1.25);
+ text('薪跳加速   ·   仅供娱乐',270,678,13,muted,500);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ if(!blob)throw Error('图片生成失败，请重试。');
+ download(blob,'薪跳加速-'+title+'-'+p.day+'.png')
+}
+;
+// Personal extras are keyed by local calendar day. The diary and its mood stay out of this ledger.
+const personaKinds={
+ boot:['开机困难户','慢热','加载中',2,'电脑已经开机，灵魂还在路上。','先给自己一点启动时间，今天也可以从一件小事开始。'],
+ diligent:['自律型牛马','自律','稳扎稳打',3,'今天的你让老板感到安心。','你的专注力值得表扬，记得给眼睛也放个小假。'],
+ sloth:['佛系摸鱼人','松弛感','拒绝内耗',3,'工作可以慢慢做，生活要好好过。','你深知工作的意义是为了生活，所以决定先好好生活。'],
+ master:['摸鱼大师','游刃有余','会休息',4,'工位很小，你的精神世界很大。','忙碌之间还能找到自己的节奏，休息也是一门手艺。'],
+ money:['金钱驱动型','精打细算','数字控',3,'每一秒的坚持都有明确的价格。','你关心每一分钟的去向，也懂得给未来的自己留一份期待。'],
+ builder:['搬砖战神','耐力派','靠谱',4,'今天的砖头都认识你。','这一班的时间已经很长了，剩下的精力也给自己留一些。'],
+ overtime:['灵魂出窍','加班中','盼下班',4,'身体还在坚持，灵魂已经下班。','收尾的时候，别忘了照顾那个还在工位上的自己。'],
+ flash:['闪电下班侠','行动派','准时收工',5,'打卡的手速，连风都追不上。','收工如闪电，生活不迟到。今天剩下的时间归你了。'],
+ happy:['快乐打工人','好心情','自带阳光',4,'今天的阳光格外偏爱你。','你把快乐留在了今天的日记里，平凡的一天也有了高光。'],
+ night:['深夜奋斗者','夜行派','灯火相伴',4,'夜色已深，你的工位还亮着。','夜班辛苦了，愿你忙完能吃上热乎的东西，睡个好觉。'],
+ rich:['短暂的富豪','发薪日','春风得意',5,'今天连工资卡都值得一个拥抱。','到了约定的发薪日，给一直认真生活的自己一点小奖励吧。'],
+ friday:['周末预备役','周五','期待自由',3,'身体还在公司，灵魂已经过周末。','给这周的自己画个句号，再给接下来的生活留点空白。'],
+ dream:['梦想实践家','有目标','在行动',4,'你正一点点靠近想要的生活。','每一次为愿望存入，都是今天的你在给未来的自己寄礼物。'],
+ rest:['躺平艺术家','充电中','自在',3,'今天最大的任务就是好好休息。','给今天留点无所事事的时间，快乐不需要排进日程。'],
+ sprint:['自由追逐者','冲刺中','即将收工',3,'再坚持一下，自由就在门口。','把事情放回该放的位置，准备带着好心情离开工位。']
+};
+const fortuneGrades=['天选之签','上上签','上签','中上签','平安签'];
+const fortuneColors=[['薄荷绿','#55efbd'],['蜜桃粉','#ff9eb3'],['晴空蓝','#74c9ff'],['琥珀金','#ffcf65'],['香芋紫','#c2a4ff'],['橘子橙','#ff985c'],['月光白','#fff5dc']];
+const fortuneThemes={
+ ontime:['准点下班','临走开会','下班后 30 分钟内打卡'],
+ break:['劳逸结合','久坐不动','结束一次休息计时'],
+ water:['喝口水','空杯发呆','完成一次「喝水」计时'],
+ save:['靠近愿望','冲动下单','给愿望存入一笔'],
+ punch:['下班打卡','忘记时间','下班后 30 分钟内打卡'],
+ relax:['放空片刻','瞎操心','完成一次「发呆」计时'],
+ focus:['专心一件事','多线作战','专心完成了一件事'],
+ raise:['查收好消息','假装客气','记一笔今天到账的奖金'],
+ friday:['安排周末','临时加活','今天顺利收尾'],
+ payday:['犒劳自己','冲动消费','工资到账了'],
+ quiet:['安静做事','无效开会','今天少了些打扰'],
+ sleep:['自然醒','早设闹钟','今天休息得不错']
+};
+const fortuneGood=['晒晒太阳','听首老歌','吃顿好的','看看晚霞','随手拍照','出门散步','伸个懒腰','早点睡觉','分享快乐'];
+const fortuneAvoid=['反复内耗','自我怀疑','忘吃午饭','纠结小事','熬夜刷屏','过度客气','肩膀紧绷','拿自己比较'];
+const fortuneManual=['focus','friday','payday','quiet','sleep'];
+const fortuneOn=()=>cfg.fortuneEnabled!==false;
+const personaOn=()=>cfg.personaEnabled!==false;
+function validateDaily(ledger){
+ const integer=(x,limit)=>Number.isInteger(x)&&x>=0&&x<=limit;
+ const known=id=>typeof id==='string'&&Object.hasOwn(personaKinds,id);
+ check(ledger&&typeof ledger==='object'&&!Array.isArray(ledger),'打工签与人格记录不正确');
+ for(const [day,r] of Object.entries(ledger)){
+  check(validDay(day)&&r&&typeof r==='object'&&!Array.isArray(r)&&integer(r.visits??0,3),'每日状态日期或统计次数不正确');
+  if(r.persona!==undefined){
+   const p=r.persona;
+   check(p&&known(p.last)&&integer(p.changes,1e6)&&Array.isArray(p.seen)&&p.seen.every(known)&&
+    new Set(p.seen).size===p.seen.length&&p.seen.includes(p.last),'打工人格记录不正确')
+  }
+  if(r.fortune!==undefined){
+   const f=r.fortune;
+   check(f&&typeof f.theme==='string'&&Object.hasOwn(fortuneThemes,f.theme)&&integer(f.index,fortuneTexts[f.theme].length-1)&&
+    integer(f.grade,4)&&integer(f.good,fortuneGood.length-1)&&integer(f.avoid,fortuneAvoid.length-1)&&integer(f.color,fortuneColors.length-1)&&
+    integer(f.number,9)&&integer(f.minute,1439)&&typeof f.hit==='boolean','打工签记录不正确')
+  }
+ }
+}
+function storeDaily(day,record){
+ if(!persistent||!appStorageCurrent())return false;
+ const previous=data.daily;
+ data.daily={...previous,[day]:record};
+ save();
+ if(!persistent){data.daily=previous;return false}
+ if(cal.recap)cal.recap.daily=dailyReport(cal.recap);
+ return true
+}
+function countReportVisit(){
+ if(!personaOn())return;
+ const day=key(new Date()),r=data.daily?.[day]||{};
+ if((r.visits||0)<3)storeDaily(day,{...r,visits:(r.visits||0)+1})
+}
+function dailyFacts(s){
+ const day=key(now),from=+midnight(now),rest=report(live(),from),done=report(data.sessions,from);
+ const punched=[now,add(now,-1)].some(d=>{
+  if(!data.punches?.includes(key(d)))return false;
+  const end=model.plan(d).at(-1)?.end;
+  return end&&end>=from&&end<=now
+ });
+ const deposit=wishes().some(w=>w.records.some(r=>r.day===day));
+ const payday=cfg.configured&&model.payday(midnight(now))?.when<+add(now);
+ const auto={ontime:punched,punch:punched,water:done.cats.has('喝水'),relax:done.cats.has('发呆'),break:done.count>0,
+  save:deposit,raise:!!data.bonuses?.some(b=>b.day===day)};
+ return {day,s,rest,auto,payday,deposit,punched,visits:data.daily?.[day]?.visits||0}
+}
+function personaRule(f){
+ const {s,rest,auto}=f;
+ if(f.punched)return ['flash','在下班打卡窗口内完成了打卡'];
+ if(s.active?.ot)return ['overtime','当前处于设置的加班时段'];
+ if(s.active&&s.last-now<=5*60000)return ['sprint','这一班进入最后 5 分钟'];
+ if(f.payday)return ['rich','今天是你设置的发薪日'];
+ if(f.deposit)return ['dream','今天给愿望存了一笔'];
+ if(s.active&&(now.getHours()>=22||now.getHours()<6))return ['night','深夜仍在计薪时段'];
+ if(rest.ms>=HOUR)return ['master','今天累计休息满 60 分钟'];
+ if(rest.ms>=HOUR/2)return ['sloth','今天累计休息满 30 分钟'];
+ if(f.visits>=3)return ['money','今天已打开数据统计至少 3 次'];
+ if(!s.p.length)return ['rest','今天没有排班'];
+ if(s.today.ms>=8*HOUR)return ['builder','这一班已累计计薪 8 小时'];
+ if(s.started&&now.getDay()===5&&now.getHours()>=12)return ['friday','周五下午还在当班'];
+ if(s.last<=now)return ['rest','今天的班次已经结束'];
+ if(s.today.ms>=2*HOUR&&!auto.break&&!data.active)return ['diligent','计薪满两小时，还没记录休息'];
+ if(s.today.ms>=HOUR)return ['diligent','这一班已经过了第一个计薪小时'];
+ return ['boot',s.started?'还在本班的第一个计薪小时':'今天的班次还没开始']
+}
+function personaMood(day){
+ if(journalKey||lockRequested||journalIssue)return false;
+ if(cal.personaHappy===undefined){
+  try{
+   const entries=(journalBook||currentJournal()).entries?.[day];
+   cal.personaHappy=[0,1].includes(entries?.findLast(e=>e.mood>=0)?.mood)
+  }catch{cal.personaHappy=false}
+ }
+ return cal.personaHappy
+}
+function personaDetails(f){
+ const [base,reason]=personaRule(f);
+ const happy=personaMood(f.day);
+ const id=happy&&['boot','diligent','rest','friday'].includes(base)?'happy':base;
+ const [name,t1,t2,stars,short,note]=personaKinds[id];
+ const minutes=Math.floor(f.rest.ms/60000),hours=f.s.today.ms/HOUR,off=!f.s.p.length||f.s.last<=now;
+ const why=[id==='happy'?'今天最近一次记录的心情是开心或不错':reason,
+  '今日休息 '+f.rest.count+' 次，共 '+timeText(f.rest.ms),
+  (cfg.configured?'本班计薪 ':'示例排班计薪 ')+timeText(f.s.today.ms)];
+ const scores=[['松弛感',40+minutes*.8+(off?30:0)],['搞钱欲',42+f.visits*12+(f.deposit?18:0)+(f.payday?14:0)],
+  ['专注力',55+Math.min(35,hours*7)-f.rest.paid/60000*.6],['自由度',off||f.punched?99:30+60*f.s.today.ms/(f.s.full||1)],
+  ['快乐值',55+(happy?30:0)+(off?15:0)+(f.deposit?10:0)+(f.punched?12:0)+(f.payday?18:0)]].map(([k,v])=>[k,clamp(Math.round(v),5,100)]);
+ return {type:'persona',id,day:f.day,name,tags:[t1,t2],stars,short,note,scores,why}
+}
+function makeFortune(f){
+ const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+ const topics=['water','relax','break','focus','quiet','save'];
+ if(f.s.p.length){
+  topics.push('raise');
+  if(f.s.last>now-30*60000&&f.s.last<+add(now))topics.push('punch','ontime','ontime')
+ }else topics.push('sleep','sleep');
+ if(now.getDay()===5)topics.push('friday','friday','friday');
+ if(f.payday)topics.push('payday','payday','payday','payday');
+ const theme=pick(topics.filter(t=>!f.auto[t]));
+ const used=new Set(Object.keys(data.daily||{}).sort().reverse().map(d=>data.daily[d].fortune).filter(t=>t?.theme===theme).slice(0,8).map(t=>t.index));
+ const choices=fortuneTexts[theme].map((_,i)=>i).filter(i=>!used.has(i));
+ const roll=Math.random(),index=pick(choices)??0;
+ const n=max=>Math.floor(Math.random()*max);
+ return {theme,index,grade:roll<.03?0:roll<.20?1:roll<.50?2:roll<.80?3:4,
+  good:n(fortuneGood.length),avoid:n(fortuneAvoid.length),color:n(fortuneColors.length),number:n(10),minute:480+n(840),hit:false}
+}
+function fortuneDetails(day){
+ const t=data.daily[day].fortune,[name,a,b,note]=fortuneTexts[t.theme][t.index],[good,avoid,rule]=fortuneThemes[t.theme];
+ const [colorName,color]=fortuneColors[t.color];
+ return {type:'fortune',day,name,grade:fortuneGrades[t.grade],level:t.grade,lines:[a,b],note,rule,manual:fortuneManual.includes(t.theme),
+  good:good+' · '+fortuneGood[t.good],avoid:avoid+' · '+fortuneAvoid[t.avoid],colorName,color,number:t.number,
+  time:pad(Math.floor(t.minute/60))+':'+pad(t.minute%60),fulfilled:t.hit}
+}
+const dailyBtn=(op,label,ic='',cls='tweak')=>button('daily-'+op,label,ic,cls);
+function dailyCards(){
+ if(!fortuneOn()&&!personaOn())return '';
+ return '<section class="dailyPair" aria-label="今日打工状态">'+
+  (fortuneOn()?'<article class="dailyCard fortuneCard"><div class="between"><h2>今日打工签</h2>'+dailyBtn('history','历史签文','history')+'</div><div id="todayFortune"></div></article>':'')+
+  (personaOn()?'<article class="dailyCard personaCard"><div class="between"><h2>今日打工人格</h2><small>随记录变化</small></div><div id="todayPersona"></div></article>':'')+
+  '</section>'
+}
+function paintFortune(day){
+ const target=$('todayFortune');if(!target)return;
+ const drawn=data.daily?.[day]?.fortune;
+ const f=drawn?fortuneDetails(day):null;
+ target.innerHTML='<div class="dayBody"><div class="dayArt">'+fortuneArt()+'</div><div class="dayCopy">'+
+  (f?'<div class="dayName"><span class="grade g'+f.level+'">'+f.grade+'</span><h3>'+f.name+'</h3></div>'+
+    '<p>宜 '+f.good.split(' · ')[0]+'　忌 '+f.avoid.split(' · ')[0]+'</p>':
+    '<h3>今天会抽到什么签？</h3><p>摇一摇签筒，给今天添点好彩头。</p>')+
+  '<div class="dayFoot">'+dailyBtn(f?'read-'+day:'draw',f?'查看签文':'抽一签','','dayCall')+
+  '<small class="'+(f?.fulfilled?'dayHit':'')+'">'+(f?.fulfilled?'✦ 签文应验':f?'今日已抽':'每天一签')+'</small></div></div></div>'
+}
+function paintPersona(p,flip){
+ const el=$('todayPersona');if(!el||el.dataset.person===p.id)return;
+ el.dataset.person=p.id;
+ el.innerHTML='<div class="dayBody"><div class="dayArt">'+personaArt(p.id)+'</div><div class="dayCopy"><h3>'+p.name+'</h3><p>'+p.short+'</p>'+
+  '<div class="dayFoot"><small>#'+p.tags.join('　#')+'</small>'+dailyBtn('analyze','查看分析 ›')+'</div></div></div>';
+ if(flip&&enableEffects())el.querySelector('.dayArt').animate?.([{transform:'perspective(260px) rotateY(-90deg)'},{transform:'perspective(260px) rotateY(0)'}],370)
+}
+let lastShownPersona='',fortuneNotice=null;
+function updateDaily(s){
+ if(!fortuneOn()&&!personaOn()||!$('cover').hidden||document.hidden||view==='backup')return;
+ const slot=Math.floor(+now/10000);
+ if(cal.dailySlot===slot)return;
+ cal.dailySlot=slot;
+ const f=dailyFacts(s),day=f.day,r=data.daily?.[day]||{},next={...r};
+ if(personaOn()){
+  const base=personaRule(f)[0],p=r.persona;
+  if(p?.last!==base)next.persona={last:base,changes:p?p.changes+1:0,seen:[...new Set([...(p?.seen||[]),base])]}
+ }
+ if(fortuneOn()&&r.fortune&&!r.fortune.hit&&f.auto[r.fortune.theme])next.fortune={...r.fortune,hit:true};
+ if(next.persona!==r.persona||next.fortune!==r.fortune){
+  if(storeDaily(day,next)&&next.fortune!==r.fortune)fortuneNotice={day,after:+now+500}
+ }
+ if(view==='home'){
+  if(fortuneOn()&&(!cal.drewCard||next.fortune!==r.fortune)){paintFortune(day);cal.drewCard=true}
+  if(personaOn()){
+   const p=personaDetails(f);
+   paintPersona(p,lastShownPersona&&lastShownPersona!==p.id);
+   lastShownPersona=p.id
+  }
+ }
+}
+function notifyFortune(){
+ if(!fortuneNotice)return;
+ const {day,after}=fortuneNotice;
+ if(day!==key(now)||!fortuneOn()||!data.daily?.[day]?.fortune?.hit){fortuneNotice=null;return}
+ if(+now<after||modal.open||!$('cover').hidden||document.hidden||$('notice').classList.contains('show'))return;
+ fortuneNotice=null;
+ const extra=personaOn()&&data.daily[day].persona?.last==='flash'?' · 闪电下班侠':'';
+ toast('今日签文应验！「'+fortuneDetails(day).name+'」'+extra)
+}
+function dailySparkles(){
+ return '<div class="dayStars" aria-hidden="true">'+Array.from({length:16},(_,i)=>'<i style="--x:'+(i*137%98)+'%;--y:'+(i*59%83+8)+'%;--wait:'+(i%6)*.12+'s"></i>').join('')+'</div>'
+}
+function luckyBursts(){
+ return '<div class="dayStars luckyBursts" aria-hidden="true">'+Array.from({length:3},(_,n)=>
+  Array.from({length:16},(_,i)=>'<i style="--x:'+([18,79,51][n])+'%;--y:'+([51,41,55][n])+'%;--wait:'+n*.35+'s;--angle:'+i*22.5+'deg;--reach:'+(i%2?34:52)+'px"></i>').join('')
+ ).join('')+'</div>'
+}
+async function drawFortune(){
+ const draw=()=>{
+  if(view!=='home'||modal.open||!fortuneOn()||!$('cover').hidden)return;
+  now=new Date();
+  const day=key(now),r=data.daily?.[day]||{};
+  if(r.fortune)return readFortune(day);
+  const next={...r,fortune:makeFortune(dailyFacts(model.state(now)))};
+  if(!storeDaily(day,next)){
+   toast(persistent?'存档已变动，请刷新后查看今天的签':'无法保存签文，请先检查本机存储');return
+  }
+  paintFortune(day);
+  if(!enableEffects())return readFortune(day);
+  popup('今日打工签','<div class="lotShake" role="status">'+dailySparkles()+fortuneArt()+'<p>一支好签正在路上…</p></div>','dayDialog lotDialog');
+  const animation=modal.querySelector('.lotShake');
+  setTimeout(()=>{
+   if(modal.open&&animation.isConnected&&key(new Date())===day&&data.daily?.[day]?.fortune)readFortune(day)
+  },1450)
+ };
+ // Serialize double taps and simultaneous draws in other tabs where Web Locks is available.
+ try{
+  if(navigator.locks?.request)await navigator.locks.request(keyName+'.draw',draw);
+  else draw()
+ }catch(e){
+  if(e.name==='SecurityError'||e.name==='NotSupportedError')return draw();
+  toast('抽签暂时不可用，请刷新后再试')
+ }
+}
+function dailyPosterButton(payload){
+ const btn=$('dayPoster');
+ btn.onclick=async()=>{
+  if(btn.disabled)return;
+  btn.disabled=true;
+  try{
+   await saveDailyPoster(payload);
+   if(btn.isConnected)btn.textContent='已发起下载 · 再次保存'
+  }catch(e){if(btn.isConnected)put('error',e.message)}
+  finally{btn.disabled=false}
+ }
+}
+const dayImageButton=text=>'<button id="dayPoster" class="btn compact">'+icon('download')+text+'</button>';
+function readFortune(day){
+ if(!data.daily?.[day]?.fortune)return;
+ const f=fortuneDetails(day),today=day===key(new Date());
+ const match=f.fulfilled?'✦ 签文已应验':today?(f.manual?'今天发生了这件事吗？':'完成后自动点亮'):'当日未点亮';
+ popup(today?'今日打工签':day+' · 打工签',
+  '<div class="dayReveal">'+(enableEffects()?(f.level===0?luckyBursts():dailySparkles()):'')+
+  '<span class="grade g'+f.level+'">'+f.grade+'</span><h2>'+f.name+'</h2><p>'+f.lines.join('，')+'。</p></div>'+
+  '<div class="lotAdvice"><div><b>宜</b>'+f.good+'</div><div><b>忌</b>'+f.avoid+'</div></div>'+
+  '<div class="lotLuck"><div><small>幸运颜色</small><b><i style="background:'+f.color+'"></i>'+f.colorName+'</b></div>'+
+  '<div><small>幸运数字</small><b>'+f.number+'</b></div><div><small>幸运时刻</small><b>'+f.time+'</b></div></div>'+
+  '<p class="dayNote">'+f.note+'</p><div class="lotProof between wrap"><div><small>'+match+'</small><b>'+f.rule+'</b></div>'+
+  (today&&f.manual?dailyBtn('mark-'+day,f.fulfilled?'撤销点亮':'点亮签文','','dayCall'):'')+'</div>'+
+  '<div class="actions">'+dayImageButton('保存签文图片')+(today?button('close','收下好运','','btn compact primary'):dailyBtn('history','返回历史','','btn compact primary'))+'</div>',
+  'dayDialog lotDialog level'+f.level);
+ dailyPosterButton(f)
+}
+function fortuneHistory(page=0){
+ const days=Object.keys(data.daily||{}).filter(k=>data.daily[k].fortune).sort().reverse();
+ const start=page*12;
+ popup('历史签文','<p class="lotRules">每天可抽一次，按本机时间零点更新。共 108 支签，仅供娱乐。</p><div class="lotHistory">'+(days.length?days.slice(start,start+12).map(d=>{
+  const f=fortuneDetails(d);
+  return dailyBtn('read-'+d,'<small>'+d+'</small><span class="grade g'+f.level+'">'+f.grade+'</span><b>'+f.name+'</b>'+(f.fulfilled?'<span class="dayHit">应验</span>':'')+'<span>›</span>','','lotRow')
+ }).join(''):'<p>抽到的签会按日期保存在这里。</p>')+'</div><div class="actions">'+
+ (page?dailyBtn('history-'+(page-1),'上一页','','btn compact'):'')+
+ (start+12<days.length?dailyBtn('history-'+(page+1),'下一页','','btn compact'):'')+button('close','关闭','','btn compact')+'</div>','dayDialog lotDialog')
+}
+function showPersona(){
+ const p=personaDetails(dailyFacts(model.state(now)));
+ popup('今日打工人格','<div class="personaLead"><div class="dayArt">'+personaArt(p.id)+'</div><div><h2>'+p.name+'</h2><div class="personaStars" aria-label="稀有度 '+p.stars+' 颗星">'+'★'.repeat(p.stars)+'☆'.repeat(5-p.stars)+'</div><small>#'+p.tags.join('　#')+'</small></div></div>'+
+  '<div class="personaScores">'+p.scores.map(([name,n])=>'<div><span>'+name+'</span><div class="track"><i style="width:'+n+'%"></i></div><b>'+n+'</b></div>').join('')+'</div>'+
+  '<h3>为什么是这个人格？</h3><ul>'+p.why.map(reason=>'<li>'+reason+'</li>').join('')+'</ul><p class="dayNote">'+p.note+'</p>'+
+  '<small>根据当前排班和本机记录生成，仅供娱乐。图片不含收入、日记正文和行为明细。</small>'+
+  '<div class="actions">'+dayImageButton('保存人格海报')+button('close','知道了','','btn compact primary')+'</div>','dayDialog personaDialog');
+ dailyPosterButton(p)
+}
+function dailyAction(op){
+ if(!$('cover').hidden)return;
+ if(op==='analyze'&&personaOn())return showPersona();
+ if(!fortuneOn())return;
+ if(op==='draw')return drawFortune();
+ if(op.startsWith('history'))return fortuneHistory(Number(op.split('-')[1]||0));
+ const day=op.slice(5);
+ if(!validDay(day))return;
+ if(op.startsWith('read-'))return readFortune(day);
+ const r=data.daily?.[day];
+ if(op.startsWith('mark-')&&day===key(new Date())&&r?.fortune&&fortuneManual.includes(r.fortune.theme)){
+  const next={...r,fortune:{...r.fortune,hit:!r.fortune.hit}};
+  if(!storeDaily(day,next))return put('error','未能保存，请检查本机存储并刷新后重试。');
+  paintFortune(day);readFortune(day)
+ }
+}
+function dailyReport(r){
+ const occurrences=new Map();
+ let draws=0,top=0,hits=0,changes=0,days=0;
+ for(const [day,item] of Object.entries(data.daily||{})){
+  if(day<r.first||day>r.last)continue;
+  if(fortuneOn()&&item.fortune){
+   draws++;top+=Number(item.fortune.grade===1);hits+=Number(item.fortune.hit)
+  }
+  if(personaOn()&&item.persona){
+   days++;changes+=item.persona.changes;
+   for(const id of item.persona.seen)occurrences.set(id,(occurrences.get(id)||0)+1)
+  }
+ }
+ const [best,count]=ranked(occurrences)[0]||[];
+ const title=best?personaKinds[best][0]:draws?'抽了 '+draws+' 支签':'等待第一条记录';
+ const lines=[],facts=[];
+ if(days)lines.push('出现天数最多的人格是「'+title+'」，共 '+count+' 天。同一人格每天只计一次。');
+ if(fortuneOn()){
+  if(draws)lines.push(r.name+'抽到 '+top+' 支上上签，点亮了 '+hits+' 支签。');
+  facts.push(['抽签',draws+' 次'],['签文应验',hits+' 次'])
+ }
+ if(personaOn())facts.push(['人格变化',changes+' 次']);
+ return [title,lines.join('')||'这段时间还没有记录。回到收入看板，就能找到今天的打工状态。',facts,best]
+}
+window.addEventListener('storage',e=>{
+ if(e.key===journalStore||e.key===null){
+  delete cal.personaHappy;
+  cal.dailySlot=null;
+  if(modal.open&&modal.classList.contains('personaDialog'))modal.close()
+ }
+});
 ;
 let draft,tab,guided=false,exceptionDraft;
 const units={month:'固定月薪',year:'年薪',day:'日薪',hour:'时薪',custom:'自定义周期'};
@@ -3311,6 +4583,7 @@ const check=(b,msg)=>{if(!b)throw Error(msg)};
 const goodPair=p=>Array.isArray(p)&&p.length===2&&p.every(validTime)&&p[0]!==p[1];
 function validateConfig(c){
  check(c.joyEnabled===undefined||typeof c.joyEnabled==='boolean','快乐事件开关不正确');
+ for(const flag of ['fortuneEnabled','personaEnabled'])check(c[flag]===undefined||typeof c[flag]==='boolean','打工签或人格开关不正确');
  check(c&&Object.hasOwn(units,c.unit)&&Object.hasOwn(rules,c.payRule)&&['week','swing','cycle'].includes(c.rota)&&['same','early','late'].includes(c.adjust)&&['actual','fixed','other'].includes(c.basis)&&['税前','税后'].includes(c.tax)&&['当月','上月'].includes(c.cycle),'请检查薪资和日期设置');
  for(let [k,lo,hi,l] of [['salary',0,1e10,'工资'],['divisor',.01,366,'自定义天数'],['bonus',0,1e9,'奖金'],['allowance',0,1e9,'补贴'],['otFactor',0,20,'加班倍率'],['customHours',.01,9000,'周期工时'],['on',1,365,'连续上班天数'],['off',1,365,'连续休息天数'],['payDay',1,31,'每月发薪日'],['payNth',1,23,'第 N 个工作日'],['weekday',0,6,'星期']]){
   check(Number.isFinite(c[k])&&c[k]>=lo&&c[k]<=hi&&(!['on','off','payDay','payNth','weekday'].includes(k)||Number.isInteger(c[k])),l+'应在 '+lo+' 至 '+hi+' 之间')
@@ -3346,13 +4619,14 @@ function validateData(d){
  check(!d.active||valid(d.active)&&d.active.start<Date.now()+60000,'当前计时数据无效');
  check(d.sessions.every(s=>valid(s)&&time(s.end)&&s.start<=s.end&&Array.isArray(s.parts)&&s.parts.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&p[0]>=s.start&&p[1]<=s.end&&p[1]>=p[0]&&p[2]>=0)),'摸鱼记录不完整');
  if(d.joy!==undefined)validateJoy(d.joy);
+ if(d.daily!==undefined)validateDaily(d.daily);
  check(d.sessions.every(s=>s.boosts===undefined||Array.isArray(s.boosts)&&s.boosts.every((pair,i,list)=>
   Array.isArray(pair)&&pair.length===2&&pair.every(time)&&pair[0]>=(i?list[i-1][1]:s.start)&&pair[1]<=s.end&&pair[1]>pair[0]&&pair[1]-pair[0]<=600000)),'双倍鱼币计时不正确');
  check(fishBalance(d)>=0,'鱼币记录不正确');return d
 }
 function openSettings(k){
  guided=k==='guide';exceptionDraft=null;
- draft={effects:true,joyEnabled:true,...JSON.parse(JSON.stringify(cfg))};tab=guided||k==='settings'?'salary':k;showSettings()
+ draft={effects:true,joyEnabled:true,fortuneEnabled:true,personaEnabled:true,...JSON.parse(JSON.stringify(cfg))};tab=guided||k==='settings'?'salary':k;showSettings()
 }
 function field(k,label,type='number',extra=''){
  return '<label>'+label+'<input data-field="'+k+'" type="'+type+'" value="'+safe(draft[k])+'" '+(type==='number'?'step="any" min="0" ':'')+extra+'></label>'
@@ -3390,7 +4664,7 @@ function scheduleForm(){
 function paydayForm(){
  let c=draft,rule=c.payRule;
  return select('payRule','发薪规则',rules)+field('payTime','到账时间','time')+
- ({day:field('payDay','每月几号（1–31）'),nth:field('payNth','第几个工作日（1–23）'),weekly:select('weekday','每周几发薪',{1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六',0:'周日'}),twice:field('payAnchor','基准发薪日','date'),dates:'<div class="field all">添加发薪日期<div class="inputpair"><input type="date" id="paydate" value="'+key(now)+'">'+button('dateadd','添加','add','btn compact')+'</div><div class="row wrap">'+c.payDates.map(d=>button('datedel-'+d,d,'close','btn compact')).join('')+'</div></div>'}[rule]||'')+
+ ({day:field('payDay','每月几号（1–31）'),nth:field('payNth','第几个工作日（1–23）'),weekly:select('weekday','每周几发薪',{1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六',0:'周日'}),twice:field('payAnchor','基准发薪日','date'),dates:'<div class="field all">添加发薪日期<div class="inputpair"><input type="date" id="paydate" aria-label="添加发薪日期" value="'+key(now)+'">'+button('dateadd','添加','add','btn compact')+'</div><div class="row wrap">'+c.payDates.map(d=>button('datedel-'+d,d,'close','btn compact')).join('')+'</div></div>'}[rule]||'')+
  select('adjust','遇周末或节假日',{same:'原日照发',early:'提前至上一工作日',late:'顺延至下一工作日'})+
  select('cycle','工资所属月份',{上月:'发上月工资',当月:'发当月工资'})+
  hint('短月份自动取月底或最后一个工作日。这里的工作日默认是周一至周五，并按「上班时间」中手动标记的节假日、调休和调班调整。')+
@@ -3400,6 +4674,8 @@ function personalForm(){
  return box('hidden','隐藏收入金额')+select('mask','隐藏时显示',{stars:'星号遮挡',coins:'虚拟金币（每元 10 枚）'})+box('motion','水族馆动画')+box('sound','投喂和计时音效')+
  box('effects','工资动画、下班烟花与金币雨')+box('joyEnabled','随机快乐事件')+
  hint('每天随机安排 2～4 次惊喜，打开看板、摸鱼中心或水族馆时静音送达。关闭后不再送来新事件，已获得的奖励保留。')+
+ box('fortuneEnabled','每日打工签')+box('personaEnabled','今日打工人格')+
+ hint('每日一签，零点更新。人格随排班、休息和打卡等记录变化。未加锁日记的好心情只影响即时展示。关闭后暂停对应功能，已保存的历史仍会保留。')+
  hint('按 B 可切换到空白工作表，再按 B 或 Esc 返回。全屏可通过右上角按钮切换。')+
  '<hr class="all"><div class="all">'+button('vault-open','数据管理中心','shield','btn primary')+'</div>'+
  hint('换设备请使用完整备份，包含日记和信件。请先保存对设置的修改，再进入数据管理中心。')+
@@ -3421,7 +4697,9 @@ function showSettings(keep=false){
  popup(guided?'首次设置 · '+(index+1)+' / 3':'个性设置','<div class="tabbar">'+nav.map(k=>button('tab-'+k,tabs[k],'',tab===k?'active':'')).join('')+'</div><div class="formgrid">'+({salary:salaryForm,schedule:scheduleForm,payday:paydayForm,personal:personalForm})[tab]()+'</div><div class="actions">'+back+next+'</div>','settings');
  if(exceptionDraft&&$('exdate')){
   modal.querySelector('.advanced').open=exceptionDraft.open;
-  for(const id of ['exdate','extype','exstart','exend'])$(id).value=exceptionDraft[id];
+  for(const id of ['exdate','extype','exstart','exend']){
+   $(id).value=exceptionDraft[id];pickerFields.get($(id)).sync()
+  }
   $('extime').hidden=exceptionDraft.extype!=='ot'
  }
  payPreview();schedulePreview();modal.scrollTop=sc;
@@ -3480,6 +4758,7 @@ function settingsAction(k){
    case 'export':download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'薪跳加速备份-'+key(now)+'.json');return;
    case 'offline':{
     let dom=document.documentElement.cloneNode(true);
+    dom.querySelectorAll('dialog[data-picker]').forEach(el=>el.remove());
     for(let id of ['nav','tools','main','storage','modal','notice','sheet'])dom.querySelector('#'+id).replaceChildren();
     dom.querySelector('dialog').removeAttribute('open');dom.querySelector('#notice').className='';dom.querySelector('title').textContent='薪跳加速';
     download(new Blob(['<!doctype html>\n'+dom.outerHTML],{type:'text/html;charset=utf-8'}),'薪跳加速.html');return
